@@ -1,25 +1,332 @@
 {
-  "updated_at": "2026-11-28T08:46:51Z",
-  "period_start": "2026-11-21",
-  "period_end": "2026-11-28",
+  "updated_at": "2026-11-29T08:31:04Z",
+  "period_start": "2026-11-22",
+  "period_end": "2026-11-29",
   "summary": [
-    "- **[key4hep/k4FWCore#459](https://github.com/key4hep/k4FWCore/pull/459)** — OverlayTiming selects background SimCalorimeterHits relative to time of flight, like signal and tracker hits, and adds ApplyTimeOfFlight; calorimeter TimeWindows tuned for the old behaviour may need revisiting.",
-    "- **[key4hep/k4ActsTracking#157](https://github.com/key4hep/k4ActsTracking/pull/157)** — Multi-pass CKF tracking for CLD runs five passes tuned on CLD_o2_v08, using new UnusedHitsAlg and SplitTrackRemovalAlg to recover soft and displaced tracks missed by single-pass seeding.",
-    "- **[key4hep/k4ActsTracking#151](https://github.com/key4hep/k4ActsTracking/pull/151)** — The ACTS blueprint builds CLD and ILD_FCCee sensor surfaces on the sensitive silicon rather than the passive module, restoring CLD endcap hits that tracking had been dropping.",
-    "- **[key4hep/k4ActsTracking#143](https://github.com/key4hep/k4ActsTracking/pull/143)** — Adds material receivers and a CLD_o2_v08 material map"
+    "- **[key4hep/k4FWCore#459](https://github.com/key4hep/k4FWCore/pull/459)** — OverlayTiming selects background SimCalorimeterHits relative to time of flight, consistent with signal and tracker hits, and adds ApplyTimeOfFlight; calorimeter TimeWindows tuned on old behaviour may need revisiting.",
+    "- **[hep-fcc/FCCAnalyses#591](https://github.com/HEP-FCC/FCCAnalyses/pull/591)** — TMVAHelper builds with ROOT 6.42, where tmva_helper_xgb loads XGBoost models from JSON files saved via Booster.save_model, replacing removed RBDT ROOT I/O; older ROOT keeps previous behaviour.",
+    "- **[hep-fcc/FCCAnalyses#557](https://github.com/HEP-FCC/FCCAnalyses/pull/557)** — fccanalysis run and submit grid share one input resolver for local, EOS and XRootD paths, converting EOS paths to XRootD by default, with new --use-eos-mount and renamed sample options.",
+    "- **[hep-fcc/FCCAnalyses#564](https://github.com/HEP-FCC/FCCAnalyses/pull/564)** — Vertexing fixes on the pre-edm4hep1 branch correct the SV pointing angle, SV angles relative to jets and invariant-mass pairs, changing physics outputs for analyses using them.",
+    "- **[key4hep/KKMCee#2](https://github.com/key4hep/KKMCee/pull/2)** — KKMCee uses the direct Gaussian mapping for beam energy spread so the upstream spread fix takes effect, as required for the FCC-ee Autumn 2026 production campaign.",
+    "- **[key4hep/k4geo#685](https://github.com/key4hep/k4geo/pull/685)** — ALLEGRO and IDEA world volumes shrink from 25 m half-length cubes to the detector extent plus 50 cm, preventing charged particles curling back through the return field.",
+    "- **[key4hep/k4ActsTracking#157](https://github.com/key4hep/k4ActsTracking/pull/157)** — CLD ACTS tracking runs five tuned CKF passes with new UnusedHitsAlg and SplitTrackRemovalAlg, recovering soft and displaced tracks that single-pass CKF missed.",
+    "- **[key4hep/k4ActsTracking#143](https://github.com/key4hep/k4ActsTracking/pull/143)** — CLD_o2_v07/v08 gain an ACTS material receiver designation and a CLD_o2_v08 material map, giving CKF tracking realistic detector material (see also **key4hep/k4ActsTracking#154**).",
+    "- **[key4hep/k4ActsTracking#151](https://github.com/key4hep/k4ActsTracking/pull/151)** — ACTS sensor surfaces build on the silicon rather than the passive module for CLD and ILD_FCCee, restoring endcap hits that were all dropped from CLD tracking.",
+    "- **[key4hep/k4ActsTracking#147](https://github.com/key4hep/k4ActsTracking/pull/147)** — MaterialMappingAlg and ActsGeoSvc switch to ACTS' versioned JSON material format, requiring ACTS ≥ 48.1; existing JSON maps must be converted with ActsMaterialMapMigrate or regenerated."
   ],
-  "omitted": [],
+  "omitted": [
+    {
+      "pr": "key4hep/k4SimDelphes#182",
+      "url": "https://github.com/key4hep/k4SimDelphes/pull/182",
+      "reason": "Fixes the order of REQUIRED in the podio find_package call; build-system change."
+    },
+    {
+      "pr": "key4hep/k4ActsTracking#166",
+      "url": "https://github.com/key4hep/k4ActsTracking/pull/166",
+      "reason": "Adds a selecting track state creator that speeds up CKF; output is unchanged and the description demonstrates the gain only for MAIA, so FCC relevance is not shown."
+    },
+    {
+      "pr": "key4hep/key4hep-images#41",
+      "url": "https://github.com/key4hep/key4hep-images/pull/41",
+      "reason": "Reduces the size of the AlmaLinux 9/10 and Ubuntu 24/26 build images; packaging/CI change."
+    },
+    {
+      "pr": "key4hep/k4MLJetTagger#19",
+      "url": "https://github.com/key4hep/k4MLJetTagger/pull/19",
+      "reason": "Adds missing standard headers in Helpers.cpp so the package builds with ROOT 6.42; build fix."
+    },
+    {
+      "pr": "key4hep/k4Bench#310",
+      "url": "https://github.com/key4hep/k4Bench/pull/310",
+      "reason": "Dependabot bump of pymdown-extensions for the docs."
+    },
+    {
+      "pr": "hep-fcc/FCC-config#423",
+      "url": "https://github.com/HEP-FCC/FCC-config/pull/423",
+      "reason": "The ALLEGRO steering drops CaloHitMCLinks and muon tagger cells when cells are not saved; lower priority."
+    },
+    {
+      "pr": "key4hep/key4hep-spack#957",
+      "url": "https://github.com/key4hep/key4hep-spack/pull/957",
+      "reason": "Adds new Clupatra, MarlinReco and k4RecTracker tags to Spack; packaging change."
+    },
+    {
+      "pr": "key4hep/key4hep-doc#179",
+      "url": "https://github.com/key4hep/key4hep-doc/pull/179",
+      "reason": "Dependabot bump of the setup-uv GitHub action."
+    },
+    {
+      "pr": "key4hep/k4ActsTracking#156",
+      "url": "https://github.com/key4hep/k4ActsTracking/pull/156",
+      "reason": "Adds GreedyAmbiguityResolutionAlg, which runs ACTS greedy ambiguity resolution on edm4hep tracks; lower priority."
+    },
+    {
+      "pr": "key4hep/key4hep-images#40",
+      "url": "https://github.com/key4hep/key4hep-images/pull/40",
+      "reason": "Adds openssl to the AlmaLinux 10 image to fix torch compilation in CI; packaging change."
+    },
+    {
+      "pr": "key4hep/k4PFHitML#10",
+      "url": "https://github.com/key4hep/k4PFHitML/pull/10",
+      "reason": "Moves HitPF truth linking into a separate Hungarian-matching Gaudi algorithm usable on PandoraPFOs; lower priority."
+    },
+    {
+      "pr": "key4hep/DDML#38",
+      "url": "https://github.com/key4hep/DDML/pull/38",
+      "reason": "Adds a framework for running AllShowers inference in DDML, plus documentation; lower priority."
+    },
+    {
+      "pr": "key4hep/DDML#41",
+      "url": "https://github.com/key4hep/DDML/pull/41",
+      "reason": "Removes unused methods and helper structs; minor cleanup."
+    },
+    {
+      "pr": "key4hep/DDML#40",
+      "url": "https://github.com/key4hep/DDML/pull/40",
+      "reason": "Adds version information to CMake; build-system change."
+    },
+    {
+      "pr": "hep-fcc/FCC-config#421",
+      "url": "https://github.com/HEP-FCC/FCC-config/pull/421",
+      "reason": "Adds track validation of ALLEGRO conformal tracks against truth-hit conformal tracks; lower priority."
+    },
+    {
+      "pr": "AIDASoft/podio#1091",
+      "url": "https://github.com/AIDASoft/podio/pull/1091",
+      "reason": "Removes redundant schema-evolution and JSON output tests; test infrastructure."
+    },
+    {
+      "pr": "key4hep/k4geo#693",
+      "url": "https://github.com/key4hep/k4geo/pull/693",
+      "reason": "Removes obsolete legacy example files outside FCC paths; cleanup."
+    },
+    {
+      "pr": "key4hep/k4RecCalorimeter#299",
+      "url": "https://github.com/key4hep/k4RecCalorimeter/pull/299",
+      "reason": "CreateTruthLinks links the first hit of a backscattered or tracker-born originator correctly; lower priority."
+    },
+    {
+      "pr": "key4hep/k4ActsTracking#165",
+      "url": "https://github.com/key4hep/k4ActsTracking/pull/165",
+      "reason": "Drops the track-uncertainty calibration from the CLD vertexing test options; example configuration change."
+    },
+    {
+      "pr": "key4hep/k4PFHitML#11",
+      "url": "https://github.com/key4hep/k4PFHitML/pull/11",
+      "reason": "Releases unused ONNX Runtime arena memory after each inference and exposes the intra-op thread count; lower priority."
+    },
+    {
+      "pr": "key4hep/k4Bench#308",
+      "url": "https://github.com/key4hep/k4Bench/pull/308",
+      "reason": "Distinguishes benchmark runs of two releases filed on the same date; benchmarking infrastructure."
+    },
+    {
+      "pr": "key4hep/k4Bench#307",
+      "url": "https://github.com/key4hep/k4Bench/pull/307",
+      "reason": "Retries EOS reads and reports triples that stay unreadable in regression reports; benchmarking infrastructure."
+    },
+    {
+      "pr": "key4hep/k4Bench#306",
+      "url": "https://github.com/key4hep/k4Bench/pull/306",
+      "reason": "Replaces a re-run's EOS files and caches a run only after its upload finishes; benchmarking infrastructure."
+    },
+    {
+      "pr": "key4hep/k4Bench#309",
+      "url": "https://github.com/key4hep/k4Bench/pull/309",
+      "reason": "The dashboard's Reliable only view hides failed runs; benchmarking infrastructure."
+    },
+    {
+      "pr": "key4hep/k4Bench#303",
+      "url": "https://github.com/key4hep/k4Bench/pull/303",
+      "reason": "Skips the timed program when its setup script fails; benchmarking infrastructure."
+    },
+    {
+      "pr": "key4hep/k4Bench#304",
+      "url": "https://github.com/key4hep/k4Bench/pull/304",
+      "reason": "Takes a failed night's CI run and geometry from its run_info.json; benchmarking infrastructure."
+    },
+    {
+      "pr": "key4hep/k4Bench#305",
+      "url": "https://github.com/key4hep/k4Bench/pull/305",
+      "reason": "Removes the PR-Agent pull request review workflow; CI change."
+    },
+    {
+      "pr": "key4hep/k4Bench#302",
+      "url": "https://github.com/key4hep/k4Bench/pull/302",
+      "reason": "Reviews all pull requests selected in one blame window in a single call; benchmarking infrastructure."
+    },
+    {
+      "pr": "hep-fcc/ALLEGRO#70",
+      "url": "https://github.com/HEP-FCC/ALLEGRO/pull/70",
+      "reason": "Fixes the sampling-fraction recipe in the README; documentation."
+    },
+    {
+      "pr": "AIDASoft/podio#1090",
+      "url": "https://github.com/AIDASoft/podio/pull/1090",
+      "reason": "Uses python3 in Python script shebangs; minor cleanup."
+    },
+    {
+      "pr": "key4hep/k4geo#694",
+      "url": "https://github.com/key4hep/k4geo/pull/694",
+      "reason": "Wraps the antisolenoid field in a fields environment in the v02 MDI collections; lower priority."
+    },
+    {
+      "pr": "key4hep/EDM4hep#563",
+      "url": "https://github.com/key4hep/EDM4hep/pull/563",
+      "reason": "Removes leftover commented ExtraCode; minor cleanup."
+    },
+    {
+      "pr": "key4hep/key4hep-spack#955",
+      "url": "https://github.com/key4hep/key4hep-spack/pull/955",
+      "reason": "Adds new LCFIPlus and MarlinTrk tags for the Autumn2026 release; packaging change."
+    },
+    {
+      "pr": "key4hep/k4Gen#72",
+      "url": "https://github.com/key4hep/k4Gen/pull/72",
+      "reason": "Adds HepMC3 ROOT-tree output to HepMCFileWriter and format detection to HepMCFileReader; lower priority."
+    },
+    {
+      "pr": "key4hep/k4RecCalorimeter#306",
+      "url": "https://github.com/key4hep/k4RecCalorimeter/pull/306",
+      "reason": "Uses only ASCII in the truth link tests; test cleanup."
+    },
+    {
+      "pr": "key4hep/k4RecCalorimeter#298",
+      "url": "https://github.com/key4hep/k4RecCalorimeter/pull/298",
+      "reason": "Adds a CreateTruthLinks ctest with 27 synthetic cases; test infrastructure."
+    },
+    {
+      "pr": "key4hep/k4ActsTracking#163",
+      "url": "https://github.com/key4hep/k4ActsTracking/pull/163",
+      "reason": "Fixes the seeding space-point rho variance Jacobian and adds a variance scale property; lower priority."
+    },
+    {
+      "pr": "key4hep/k4ActsTracking#176",
+      "url": "https://github.com/key4hep/k4ActsTracking/pull/176",
+      "reason": "Splits the deprecation-warning check into a separate job in the ACTS master workflow; CI change."
+    },
+    {
+      "pr": "key4hep/k4ActsTracking#144",
+      "url": "https://github.com/key4hep/k4ActsTracking/pull/144",
+      "reason": "Attaches endcap layer gaps towards the IP on both sides, which requires regenerating material maps; lower priority."
+    },
+    {
+      "pr": "key4hep/k4ActsTracking#164",
+      "url": "https://github.com/key4hep/k4ActsTracking/pull/164",
+      "reason": "VertexFindingAlg uses the public EDM4hepUtil::readTrackState with identical output; mechanical API migration."
+    },
+    {
+      "pr": "key4hep/k4ActsTracking#162",
+      "url": "https://github.com/key4hep/k4ActsTracking/pull/162",
+      "reason": "Adds best-predecessor and mean-edge-score options to GNN cc-and-walk track building; targets Muon Collider."
+    },
+    {
+      "pr": "key4hep/k4RecTracker#124",
+      "url": "https://github.com/key4hep/k4RecTracker/pull/124",
+      "reason": "Updates TrackMerger to fit combinations, keep unmatched forward tracks and add track states for ILD tracking; lower priority."
+    },
+    {
+      "pr": "key4hep/k4Bench#301",
+      "url": "https://github.com/key4hep/k4Bench/pull/301",
+      "reason": "Withdraws blame comment claims whose step moved before the PR's window; benchmarking infrastructure."
+    },
+    {
+      "pr": "key4hep/k4Bench#300",
+      "url": "https://github.com/key4hep/k4Bench/pull/300",
+      "reason": "Lists only attributed rows in blame PR comments and compares rivals within one ranking; benchmarking infrastructure."
+    },
+    {
+      "pr": "key4hep/k4Opt#152",
+      "url": "https://github.com/key4hep/k4Opt/pull/152",
+      "reason": "Dependabot bump of optuna to 5.1.0."
+    },
+    {
+      "pr": "key4hep/k4geo#690",
+      "url": "https://github.com/key4hep/k4geo/pull/690",
+      "reason": "Sets the IDEA parallel-world tracking volume to vacuum and disconnected to avoid material overlap; lower priority."
+    },
+    {
+      "pr": "key4hep/k4Gen#70",
+      "url": "https://github.com/key4hep/k4Gen/pull/70",
+      "reason": "PythiaInterface prints statistics once at finalize and deprecates printPythiaStatistics; lower priority."
+    },
+    {
+      "pr": "key4hep/k4ActsTracking#169",
+      "url": "https://github.com/key4hep/k4ActsTracking/pull/169",
+      "reason": "Matches seed hits by handle instead of ObjectID in CKFTrackingFromSeedsAlg and GNNTrackFinder; lower priority."
+    },
+    {
+      "pr": "key4hep/KKMCee#1",
+      "url": "https://github.com/key4hep/KKMCee/pull/1",
+      "reason": "Adds AlmaLinux 10 to the CI workflow matrix; CI change."
+    },
+    {
+      "pr": "hep-fcc/fcc-tutorials#221",
+      "url": "https://github.com/HEP-FCC/fcc-tutorials/pull/221",
+      "reason": "Fixes CERN and FNAL links on the tutorial prerequisites page; documentation."
+    },
+    {
+      "pr": "hep-fcc/ALLEGRO#68",
+      "url": "https://github.com/HEP-FCC/ALLEGRO/pull/68",
+      "reason": "Adds a multi-particle gun generation script for ML reconstruction studies; lower priority."
+    },
+    {
+      "pr": "PandoraPFAOrg/PandoraSDK#43",
+      "url": "https://github.com/PandoraPFAOrg/PandoraSDK/pull/43",
+      "reason": "Fixes swapped arguments in the new Pandora macros; internal implementation fix."
+    },
+    {
+      "pr": "key4hep/k4Opt#147",
+      "url": "https://github.com/key4hep/k4Opt/pull/147",
+      "reason": "Dependabot bump of platformdirs."
+    },
+    {
+      "pr": "key4hep/k4Opt#148",
+      "url": "https://github.com/key4hep/k4Opt/pull/148",
+      "reason": "Dependabot bump of narwhals in the dashboard."
+    },
+    {
+      "pr": "key4hep/k4Opt#149",
+      "url": "https://github.com/key4hep/k4Opt/pull/149",
+      "reason": "Dependabot bump of virtualenv."
+    },
+    {
+      "pr": "key4hep/k4Opt#144",
+      "url": "https://github.com/key4hep/k4Opt/pull/144",
+      "reason": "Dependabot bump of optuna in the pre-commit configuration."
+    },
+    {
+      "pr": "key4hep/k4Opt#150",
+      "url": "https://github.com/key4hep/k4Opt/pull/150",
+      "reason": "Dependabot bump of python-multipart in the dashboard."
+    },
+    {
+      "pr": "key4hep/k4Opt#145",
+      "url": "https://github.com/key4hep/k4Opt/pull/145",
+      "reason": "Dependabot bump of ruff-pre-commit."
+    },
+    {
+      "pr": "key4hep/k4Opt#151",
+      "url": "https://github.com/key4hep/k4Opt/pull/151",
+      "reason": "Dependabot bump of filelock."
+    },
+    {
+      "pr": "key4hep/k4Opt#146",
+      "url": "https://github.com/key4hep/k4Opt/pull/146",
+      "reason": "Dependabot bump of numpy in the dashboard."
+    }
+  ],
   "usage": {
     "cache_creation": "CacheCreation(ephemeral_1h_input_tokens=0, ephemeral_5m_input_tokens=0)",
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "us",
-    "input_tokens": 53076,
-    "output_tokens": 8,
-    "output_tokens_details": null,
+    "input_tokens": 49896,
+    "output_tokens": 9945,
+    "output_tokens_details": "OutputTokensDetails(thinking_tokens=4362)",
     "server_tool_use": null,
     "service_tier": "standard",
     "speed": "standard"
   },
-  "cost_usd": 0.212464
+  "cost_usd": 0.398484
 }
