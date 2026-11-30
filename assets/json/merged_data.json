@@ -1,6 +1,394 @@
 {
-    "updated_at": "2026-11-29T14:55:03Z",
+    "updated_at": "2026-11-30T18:01:45Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 958,
+            "title": "Bump endersonmenezes/free-disk-space from 4.0.2 to 4.1.0",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/958",
+            "author": "dependabot",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "jmcarcell",
+            "labels": [
+                "dependencies",
+                "github_actions"
+            ],
+            "body": "Bumps [endersonmenezes/free-disk-space](https://github.com/endersonmenezes/free-disk-space) from 4.0.2 to 4.1.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/endersonmenezes/free-disk-space/releases\">endersonmenezes/free-disk-space's releases</a>.</em></p>\n<blockquote>\n<h2>v4.1.0</h2>\n<p><strong>Added:</strong></p>\n<ul>\n<li>\ud83d\udd12 Add optional <code>rmz_sha256</code> input for explicit checksum verification of custom rmz versions and overrides</li>\n</ul>\n<p><strong>Changed:</strong></p>\n<ul>\n<li>\u2b06\ufe0f Upgrade the default <code>rmz</code> version from 3.2.0 to 3.2.1 while retaining pinned checksums for both versions</li>\n<li>\u26a0\ufe0f Return status 1 when the temporary <code>bc</code> directory or helper cannot be created, making setup failures visible instead\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/docker-build-push-template.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 959,
+            "title": "Bump int128/docker-manifest-create-action from 2.30.0 to 2.31.0",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/959",
+            "author": "dependabot",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "jmcarcell",
+            "labels": [
+                "dependencies",
+                "github_actions"
+            ],
+            "body": "Bumps [int128/docker-manifest-create-action](https://github.com/int128/docker-manifest-create-action) from 2.30.0 to 2.31.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/int128/docker-manifest-create-action/releases\">int128/docker-manifest-create-action's releases</a>.</em></p>\n<blockquote>\n<h2>v2.31.0</h2>\n<pre lang=\"yaml\"><code>uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af # v2.31.0\n</code></pre>\n<h2>What's Changed</h2>\n<ul>\n<li>chore(deps): update int128/release-typescript-action action to v1.88.0 by <a href=\"https://github.com/renovate\"><code>@\u200brenovate</code></a>[bot] in <a href=\"https://redirect.github.com/int128/docker-manifest-create-action/pull/1282\">int128/docker-manifest-create-action#1282</a></l\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/image-template.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4SimDelphes",
+            "num": 179,
+            "title": "Fix/mc mother daughter relations",
+            "url": "https://github.com/key4hep/k4SimDelphes/pull/179",
+            "author": "davidlange6",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "Combines #173 and #177, which overlap in the mother / daughter handling. Fixes #164.\n  \n  - Output (setMotherDaughterRelations, from #177): the relations are now built for the whole collection at once. A relation is only kept if both sides reference each other, the daughter references the mother explicitly, or the daughter has no mothers. This handles the ranges that HEPEVT, Pythia8 and the Delphes HepMC readers cannot represent exactly.\n  - Input (convertToDelphesArrays, from #173): M1/M2/D1/D2 are now set from the MCParticle relations (Pythia conventions), which Delphes modules such as TauTagging and JetFlavorAssociation need. Each particle's daughters are stored contiguously.\n  \n  With 2000 Whizard + Pythia6 e+e- \u2192 \u03bd\u03bd\u0304H(bb\u0304) events:\n  - the standalone STDHEP and HepMC3 outputs go from i\u2026",
+            "diff": {
+                "additions": 1059,
+                "deletions": 91,
+                "files": 7
+            },
+            "files": [
+                "CMakeLists.txt",
+                "converter/include/k4SimDelphes/DelphesEDM4HepConverter.h",
+                "converter/include/k4SimDelphes/k4GenParticlesDelphesConverter.h",
+                "converter/src/DelphesEDM4HepConverter.cc",
+                "tests/src/compare_delphes_converter_outputs.cpp",
+                "tests/unittests/CMakeLists.txt",
+                "tests/unittests/tests_edm4hepdelphesconverter.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "tmadlener",
+                    "body": "I *think* the Ubuntu26 test failures should be fixed with the bump of the Catch2 version as well as ensuring that it actually uses the library we built instead of falling back to one from the environment during tests.\n\nStill have to look at the rest."
+                },
+                {
+                    "author": "davidlange6",
+                    "body": "Addressed in 0c7575f:\r\n  \r\n  1. Roundtrip adds relations. Agreed. Some relations can't be stored exactly in the Delphes index pairs, so decoding the indices alone can't make the roundtrip exact. In framework mode the converter now gets the input MCParticles from the externalMCParticles map and copie\u2026"
+                },
+                {
+                    "author": "tmadlener",
+                    "body": "Claude is still complaining about a few things, but I made it run a few examples on some physics cases to see whether those are actually relevant. Everything seems to work there, so my suggestion for this would be to merge this as it is, as the concerns seem mostly relevant for broken or very strang\u2026"
+                }
+            ],
+            "comments_total": 3,
+            "reviews": [
+                {
+                    "author": "tmadlener",
+                    "state": "COMMENTED",
+                    "body": "I let Claude do a first pass to see what it finds. I did some very cursory filtering and I think some of them do not directly apply. First iteration had a few performance concerns that I think mainly apply to potential hadron collision environments. Specifically prompting it to review this under lep\u2026"
+                }
+            ],
+            "reviews_total": 6
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Gen",
+            "num": 75,
+            "title": "PythiaInterface: store the weight names in the HepMC3 run info",
+            "url": "https://github.com/key4hep/k4Gen/pull/75",
+            "author": "kjvbrt",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "Hi,\n\n`PythiaInterface` already fills all event weights into the HepMC3 event, but without their names. This PR adds them alongside the Pythia version info.\n\nBEGINRELEASENOTES\n- PythiaInterface: store the event weight names and the Pythia8 version in the HepMC3 run info\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 19,
+                "deletions": 1,
+                "files": 2
+            },
+            "files": [
+                "k4Gen/src/components/PythiaInterface.cpp",
+                "k4Gen/src/components/PythiaInterface.h"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4ActsTracking",
+            "num": 167,
+            "title": "Optional mini-doublet requirement for seeding on double layers",
+            "url": "https://github.com/key4hep/k4ActsTracking/pull/167",
+            "author": "jburzy",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "Adds an optional requirement in `CKFTrackingAlg` which keeps a seeding space point on a double layer only if a hit on the other sensor forms a mini-doublet with it, pointing to the luminous region and consistent with pT above `MiniDoublet_PtMin`. Configured with `MiniDoublet_Layers` (`\"<seeding sensors>;<partner sensors>\"` entries). Empty by default, which leaves the seeding unchanged.\r\n\r\nOn MAIA with full BIB this gives 6 times fewer seeds at the same seed efficiency.\r\n\r\nBEGINRELEASENOTES\r\n- Add an optional mini-doublet requirement for seeding space points on double layers (`MiniDoublet_Layers`)\r\n\r\nENDRELEASENOTES",
+            "diff": {
+                "additions": 149,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "k4ActsTracking/src/components/CKFTrackingAlg.cpp"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "tmadlener",
+                    "state": "COMMENTED",
+                    "body": "I have a few more very minor things. The main points to fix would be to give some of the magic constants some names (or at least a comment) as to why they were chosen such."
+                }
+            ],
+            "reviews_total": 12
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4RecTracker",
+            "num": 131,
+            "title": "Add missing include <fstream> in DCHdigi_v01.h",
+            "url": "https://github.com/key4hep/k4RecTracker/pull/131",
+            "author": "jmcarcell",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Add missing `#include <fstream>` in `DCHdigi_v01.h`, needed for `std::ifstream`. It was previously included transitively through ROOT, which no longer happens with ROOT 6.42.0.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 1,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "WireTrackerDigi/include/DCHdigi_v01.h"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 593,
+            "title": "Bump version to 0.14.0",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/593",
+            "author": "kjvbrt",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "bndikt",
+            "labels": [],
+            "body": "Prepares the v0.14.0 release.",
+            "diff": {
+                "additions": 15,
+                "deletions": 15,
+                "files": 15
+            },
+            "files": [
+                "CMakeLists.txt",
+                "bin/fccanalysis",
+                "man/man1/fccanalysis-build.1",
+                "man/man1/fccanalysis-combine.1",
+                "man/man1/fccanalysis-final.1",
+                "man/man1/fccanalysis-pin.1",
+                "man/man1/fccanalysis-plots.1",
+                "man/man1/fccanalysis-run.1",
+                "man/man1/fccanalysis-submit.1",
+                "man/man1/fccanalysis-test.1",
+                "man/man1/fccanalysis.1",
+                "man/man7/fccanalysis-combine-script.7",
+                "man/man7/fccanalysis-final-script.7",
+                "man/man7/fccanalysis-plots-script.7",
+                "man/man7/fccanalysis-script.7"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 590,
+            "title": "Vertexing: fix out-of-bounds reads, uninitialised fields, the SV pointing angle and fits with a dropped track",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/590",
+            "author": "kjvbrt",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "bndikt",
+            "labels": [],
+            "body": "Port of #564 from `pre-edm4hep1` (original author @defranchis). The `get_relTheta_SV`/`get_relPhi_SV` changes were adapted to the `std::size_t` loop variables on `master`.\n\nSee #564 for the details",
+            "diff": {
+                "additions": 61,
+                "deletions": 9,
+                "files": 4
+            },
+            "files": [
+                "analyzers/dataframe/FCCAnalyses/VertexFinderLCFIPlus.h",
+                "analyzers/dataframe/FCCAnalyses/VertexingUtils.h",
+                "analyzers/dataframe/src/VertexFinderLCFIPlus.cc",
+                "analyzers/dataframe/src/VertexingUtils.cc"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 589,
+            "title": "Vertexing: fix the per-jet track selection of get_V0s_jet and get_SV_jets",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/589",
+            "author": "kjvbrt",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "bndikt",
+            "labels": [],
+            "body": "Port of #565 from `pre-edm4hep1` (original author @defranchis).\n\nSee #565 for the details",
+            "diff": {
+                "additions": 10,
+                "deletions": 5,
+                "files": 1
+            },
+            "files": [
+                "analyzers/dataframe/src/VertexFinderLCFIPlus.cc"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 588,
+            "title": "Primary vertex: fix get_PrimaryTracks and the beam-spot ndf",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/588",
+            "author": "kjvbrt",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "bndikt",
+            "labels": [],
+            "body": "Port of #569 from `pre-edm4hep1` (original author @defranchis).\n\nSee #569 for the details",
+            "diff": {
+                "additions": 8,
+                "deletions": 8,
+                "files": 4
+            },
+            "files": [
+                "analyzers/dataframe/src/VertexFitterSimple.cc",
+                "examples/FCCee/vertex/analysis.py",
+                "examples/FCCee/vertex_lcfiplus/analysis_SV.py",
+                "examples/FCCee/vertex_lcfiplus/analysis_V0.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "bndikt",
+                    "state": "APPROVED",
+                    "body": "Reran the failed test. Looks good now."
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 587,
+            "title": "Replace deprecated RVersion.h include with ROOT/RVersion.hxx",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/587",
+            "author": "jmcarcell",
+            "mergedAt": "2026-11-30",
+            "mergedBy": "kjvbrt",
+            "labels": [],
+            "body": "Fixes the following warning with recent ROOT versions:\n\n```\nIn file included from addons/TMVAHelper/TMVAHelper.h:6,\n                 from addons/TMVAHelper/src/TMVAHelper.cc:1:\n/usr/local/include/RVersion.h:4:2: warning: #warning \"RVersion.h is deprecated and will be removed in a future release, please include ROOT/RVersion.hxx instead\" [-Wcpp]\n```",
+            "diff": {
+                "additions": 2,
+                "deletions": 2,
+                "files": 2
+            },
+            "files": [
+                "addons/TMVAHelper/TMVAHelper.h",
+                "addons/TMVAHelper/src/TMVAHelper.cc"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "kjvbrt",
+                    "state": "APPROVED",
+                    "body": "Thanks :)"
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCC-config",
+            "num": 425,
+            "title": "add FCNC Bs to lep decays",
+            "url": "https://github.com/HEP-FCC/FCC-config/pull/425",
+            "author": "zuoxunwu",
+            "mergedAt": "2026-11-29",
+            "mergedBy": "zuoxunwu",
+            "labels": [],
+            "body": "tested locally",
+            "diff": {
+                "additions": 62,
+                "deletions": 0,
+                "files": 3
+            },
+            "files": [
+                "FCCee/Generator/EvtGen/Bs2EMu.dec",
+                "FCCee/Generator/EvtGen/Bs2TauE.dec",
+                "FCCee/Generator/EvtGen/Bs2TauMu.dec"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 69,
+            "title": "mva calibration small improvements",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/69",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-11-29",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "MVA calibration:\n- Update old README\n- make it possible to modify some configuration options via CLI rather than editing the .py files\n- save, together with the onnx file of the model, a json file containing detailed information about the model training settings",
+            "diff": {
+                "additions": 383,
+                "deletions": 26,
+                "files": 4
+            },
+            "files": [
+                "mva_cluster_calibrations/README.md",
+                "mva_cluster_calibrations/getMetaData.sh",
+                "mva_cluster_calibrations/test_calibration.py",
+                "mva_cluster_calibrations/train_calibration.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4Opt",
@@ -2600,58 +2988,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4geo",
-            "num": 690,
-            "title": "[IDEA] Set parallelWorld to disconnected in order to avoid material overlap during simulation and reconstruction",
-            "url": "https://github.com/key4hep/k4geo/pull/690",
-            "author": "andread3vita",
-            "mergedAt": "2026-11-23",
-            "mergedBy": "BrieucF",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\r\n- Updated the `tracking_volume` in the parallel world geometry: changed the material from `Air` to `Vacuum` and set `connected` to `false` instead of `true`. This ensures the tracking volume is defined as a vacuum region and is no longer connected to the surrounding geometry.\r\n- Add `tracking_volume` to IDEA_o2_v01\r\n\r\nENDRELEASENOTES\r\n\r\nDear all,\r\nThis PR addresses the issue described [here](https://github.com/key4hep/k4geo/issues/687), where the parallel world geometry was affecting the reconstruction due to overlapping materials. The proposed changes aim to resolve this issue by correcting the material and connectivity settings of the tracking volume.\r\n\r\nCheers,  \r\nAndrea",
-            "diff": {
-                "additions": 40,
-                "deletions": 6,
-                "files": 4
-            },
-            "files": [
-                "FCCee/IDEA/compact/IDEA_o1_v03/IDEA_o1_v03.xml",
-                "FCCee/IDEA/compact/IDEA_o1_v04/IDEA_o1_v04.xml",
-                "FCCee/IDEA/compact/IDEA_o2_v01/IDEA_o2_v01.xml",
-                "FCCee/IDEA/compact/IDEA_o2_v01_CI/IDEA_o2_v01_CI.xml"
-            ],
-            "comments": [
-                {
-                    "author": "BrieucF",
-                    "body": "Shall we profit from this PR to add a comment about what `parallelworld_volume` does?"
-                },
-                {
-                    "author": "andread3vita",
-                    "body": "> Shall we profit from this PR to add a comment about what `parallelworld_volume` does?\r\n\r\n@armin-ilg could you help in this?"
-                },
-                {
-                    "author": "armin-ilg",
-                    "body": "> > Shall we profit from this PR to add a comment about what `parallelworld_volume` does?\r\n> \r\n> @armin-ilg could you help in this?\r\n\r\nIf I may, I would forward this question to @Zehvogel who likely understands better what it does."
-                },
-                {
-                    "author": "Zehvogel",
-                    "body": "> > > Shall we profit from this PR to add a comment about what `parallelworld_volume` does?\r\n> > \r\n> > \r\n> > @armin-ilg could you help in this?\r\n> \r\n> If I may, I would forward this question to @Zehvogel who likely understands better what it does.\r\n\r\nThere is not much to say? It introduces a volume \u2026"
-                },
-                {
-                    "author": "andread3vita",
-                    "body": "@BrieucF I have added a comment on the xml based on @Zehvogel's comment. Do you think we can merge this PR?"
-                },
-                {
-                    "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 suite=reco window=2026-11-21..2026-11-24 -->\n<!-- k4bench-blame-facts:143db55b43637510 -->\n<!-- k4bench-blame-cumulative:v2 eNrFkUEOgjAQRe_SNTUtAQJLE5W4c6EuJGQC9UsaoZC2QY9vuYPobv5LJm_yp6rYcbff0ihpFgmL2DvPKEs4-oJ3SsmMj5MPeMoJoFvbEtRQyEDaxqHXBmEc0BjyegC5kFiUpxsRMYtZ4wUbUC\u2026"
-                }
-            ],
-            "comments_total": 6,
-            "reviews": [],
-            "reviews_total": 2
-        },
-        {
-            "org": "key4hep",
             "repo": "k4Gen",
             "num": 70,
             "title": "PythiaInterface: print statistics once at finalize, not per event",
@@ -2682,147 +3018,6 @@
                 }
             ],
             "reviews_total": 9
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4ActsTracking",
-            "num": 169,
-            "title": "Match seed hits by handle instead of ObjectID",
-            "url": "https://github.com/key4hep/k4ActsTracking/pull/169",
-            "author": "jmcarcell",
-            "mergedAt": "2026-11-23",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Hits at the same index in different collections can have identical `ObjectID`s before the collections are written. Use EDM4hep handles in `CKFTrackingFromSeedsAlg` and `GNNTrackFinder` so a seed cannot pick up another hit's measurement. This is the same failure mode as key4hep/k4DetectorPerformance#15.\n\nThe regression test checks both seed input types: four assertions fail with the old lookup, and all pass with the handle lookup. All 17 unit tests passed locally (and failed before the changes).\n\nBEGINRELEASENOTES\n - Fix seed hit matching in CKFTrackingFromSeedsAlg and GNNTrackFinder when hits come from multiple collections created in the same job.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 71,
-                "deletions": 27,
-                "files": 5
-            },
-            "files": [
-                "GNNTrackFinding/src/GNNTrackFinder.cpp",
-                "k4ActsTracking/include/k4ActsTracking/RunnerCommon.hxx",
-                "k4ActsTracking/src/components/CKFTrackingFromSeedsAlg.cpp",
-                "test/unittests/CMakeLists.txt",
-                "test/unittests/SeedHitTests.cpp"
-            ],
-            "comments": [
-                {
-                    "author": "madbaron",
-                    "body": "scary stuff!"
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "I'll take the \ud83d\udc4d as a go ahead"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "KKMCee",
-            "num": 1,
-            "title": "Added AlmaLinux 10 to the workflows actions matrix.",
-            "url": "https://github.com/key4hep/KKMCee/pull/1",
-            "author": "JacekHoleczek",
-            "mergedAt": "2026-11-23",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\nAdded AlmaLinux 10 to the workflows actions matrix.\nENDRELEASENOTES",
-            "diff": {
-                "additions": 1,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/build.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "fcc-tutorials",
-            "num": 221,
-            "title": "Fix links to CERN and FNAL in prerequisites page",
-            "url": "https://github.com/HEP-FCC/fcc-tutorials/pull/221",
-            "author": "michmx",
-            "mergedAt": "2026-11-23",
-            "mergedBy": "michmx",
-            "labels": [],
-            "body": "Related to #183",
-            "diff": {
-                "additions": 2,
-                "deletions": 2,
-                "files": 1
-            },
-            "files": [
-                "1-first-steps/prerequisites.md"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "ALLEGRO",
-            "num": 68,
-            "title": "utils: add script to generate particle gun with several particles per event",
-            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/68",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-11-23",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "generate_multiparticle_gun.py: Python reimplementation of the gun of the MLPF studies (D. Garcia, M. Selvaggi et al.). Creates a particle gun with several particles per event written as a HepMC3 ASCII file for ddsim (--inputFiles <file>.hepmc3), e.g. to produce \"particle soups\" for machine-learning reconstruction studies. It is a Python reimplementation of the gun used in the MLPF studies, with the same configuration file format and logic: number of particles uniform in a range, particle types drawn from a list of PDG codes, momentum uniform in log(p), and optionally the particles grouped in a cone around an axis drawn for each event, to mimic a jet. In addition it has a random seed, for reproducible productions, an optional uniform cos(theta) sampling (costheta_range), to cover the endcap\u2026",
-            "diff": {
-                "additions": 285,
-                "deletions": 0,
-                "files": 3
-            },
-            "files": [
-                "test/CMakeLists.txt",
-                "test/ctest_multiparticle_gun.sh",
-                "utils/generate_multiparticle_gun.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "PandoraPFAOrg",
-            "repo": "PandoraSDK",
-            "num": 43,
-            "title": "Address macro argument mismatch",
-            "url": "https://github.com/PandoraPFAOrg/PandoraSDK/pull/43",
-            "author": "AndyChappell",
-            "mergedAt": "2026-11-23",
-            "mergedBy": "AndyChappell",
-            "labels": [],
-            "body": "This PR addresses an issue that swapped parameters in the new Pandora macros.",
-            "diff": {
-                "additions": 37,
-                "deletions": 33,
-                "files": 7
-            },
-            "files": [
-                "include/Pandora/StatusCodes.h",
-                "src/Objects/OrderedCaloHitList.cc",
-                "src/Pandora/PandoraSettings.cc",
-                "src/Persistency/EventReadingAlgorithm.cc",
-                "src/Persistency/EventWritingAlgorithm.cc",
-                "src/Plugins/EnergyCorrectionsPlugin.cc",
-                "src/Plugins/ParticleIdPlugin.cc"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
         }
     ]
 }
