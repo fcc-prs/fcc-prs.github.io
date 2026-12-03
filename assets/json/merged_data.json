@@ -1,6 +1,240 @@
 {
-    "updated_at": "2026-12-02T00:54:04Z",
+    "updated_at": "2026-12-03T06:03:27Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 956,
+            "title": "Add BHWIDE generator",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/956",
+            "author": "ktht",
+            "mergedAt": "2026-12-02",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "- Add BHWIDE generator\n\nThis PR adds [BHWIDE package](https://github.com/KrakowHEPSoft/BHWIDE), which is state-of-the-art software for generating Bhabha events ([link](https://inspirehep.net/literature/3109788) to the paper). There's a patch which makes all parameters configurable from a text file and saves the generated events in the LHE format. There's also a wrapper script, which allows us to specify all these options via command line interface. I have verified that both the wrapper script as well as the standalone program generate identical events for the same set of input parameters.\n\nI've tested the integration with spack locally.",
+            "diff": {
+                "additions": 480,
+                "deletions": 0,
+                "files": 3
+            },
+            "files": [
+                "packages/bhwide/BHWIDE",
+                "packages/bhwide/bhwide-1.08-minimal.patch",
+                "packages/bhwide/package.py"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "What is the context (who is going to use it, for what)? What is the difference with bhlumi? Can the patch (or as much as possible from it) be merged upstream?"
+                },
+                {
+                    "author": "ktht",
+                    "body": "Sorry for not providing more context. So here's more: the topic of Bhabha generation came up in the context of tau reconstruction at FCC-ee. We need to generate ee background sample in order to develop and evaluate tau reconstruction software. However, there's no good way to simulate Bhabha with the\u2026"
+                },
+                {
+                    "author": "jmcarcell",
+                    "body": "Can you comment on what the patch does and why it is needed? Idem with the BHWIDE wrapper"
+                },
+                {
+                    "author": "ktht",
+                    "body": "The patch changes two major things:\r\n\r\n* it reads the generator parameters (like the c.o.m. energy, minimum and maximum opening angles, order of corrections, etc) from a text file, one parameter per line, similarly to how Pythia8 or MadGraph do. At the moment, all these values are hardcoded in the s\u2026"
+                },
+                {
+                    "author": "jmcarcell",
+                    "body": "It will appear in the nightlies when https://gitlab.cern.ch/sft/stacks/lcgcmake/-/merge_requests/5038 is merged, we are not using this spack repository anymore for building them."
+                },
+                {
+                    "author": "jmcarcell",
+                    "body": "It is now available in the nightlies, I'll merge the recipe although it won't get used."
+                }
+            ],
+            "comments_total": 6,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4SimDelphes",
+            "num": 181,
+            "title": "k4SimDelphesAlg example: write the EventHeader",
+            "url": "https://github.com/key4hep/k4SimDelphes/pull/181",
+            "author": "kjvbrt",
+            "mergedAt": "2026-12-02",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- `k4simdelphesalg_pythia.py`: write the `EventHeader` with `HepMCToEDMConverter`.\n- Add a test that the generator event weights and their names reach the output.\n\nENDRELEASENOTES\n\nHi, this just adds tests for weight propagation.\n\n- [x] Needs https://github.com/key4hep/k4Gen/pull/76",
+            "diff": {
+                "additions": 15,
+                "deletions": 0,
+                "files": 2
+            },
+            "files": [
+                "framework/k4SimDelphes/CMakeLists.txt",
+                "framework/k4SimDelphes/examples/options/k4simdelphesalg_pythia.py"
+            ],
+            "comments": [
+                {
+                    "author": "tmadlener",
+                    "body": "Does this depend on another PR that is not yet in the nightlies? CI fails with\r\n\r\nedit: yes, see top level comment for the k4Gen PR that is necessary.\r\n\r\n```\r\n Traceback (most recent call last):\r\n    File \"/cvmfs/sft-nightlies.cern.ch/lcg/views/devkey-head/Thu/x86_64-el10-gcc16-opt/bin/k4run\", line \u2026"
+                },
+                {
+                    "author": "tmadlener",
+                    "body": "Tomorrows nightlies should bring the https://github.com/key4hep/k4Gen/pull/76. Re-running CI tomorrow and merging if succesful."
+                },
+                {
+                    "author": "tmadlener",
+                    "body": "CI is broken due to unrelated reasons (not picking up a recent enough nightly). I have built this against a nightly from today outside of github runners and everything works there. Merging this, so that we can make a tag."
+                }
+            ],
+            "comments_total": 3,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4RecCalorimeter",
+            "num": 300,
+            "title": "Create truth links sim hit in several calo hits",
+            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/300",
+            "author": "dudarboh",
+            "mergedAt": "2026-12-02",
+            "mergedBy": "scott-snyder",
+            "labels": [],
+            "body": "Depends on #299.\n\nA sim hit shared by several calo hits (e.g. split by the digitiser) was linked only to the first calo hit; the others got no link. All of them are now linked.\n\nFixes test case 18.\n\nBEGINRELEASENOTES\n\n- `CreateTruthLinks`: all calo hits made from one sim hit are linked.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 2,
+                "deletions": 8,
+                "files": 2
+            },
+            "files": [
+                "RecCalorimeter/src/components/CreateTruthLinks.cpp",
+                "RecCalorimeter/tests/scripts/check_truth_links.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Reco",
+            "num": 86,
+            "title": "Don't crash when too many tracks are found in ConformalTracking",
+            "url": "https://github.com/key4hep/k4Reco/pull/86",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-02",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - ConformalTracking: when too many tracks are created in a step, skip the remaining steps and keep the tracks found so far, as in the Marlin version, instead of throwing and stopping the job. Fixes #69\n - Use a dedicated exception for too many tracks so that other `std::runtime_error`s are not caught\n\nENDRELEASENOTES\n\nIn Marlin the exception is caught for each step and the remaining steps are skipped (https://github.com/iLCSoft/ConformalTracking/blob/82fbb275ffa6e8eed5d8c8030032c6b6dd270e88/src/ConformalTracking.cc#L595-L601), but this was not ported, so the exception rethrown in `runStep` (https://github.com/iLCSoft/ConformalTracking/blob/82fbb275ffa6e8eed5d8c8030032c6b6dd270e88/src/ConformalTracking.cc#L2995-L3003) stops the job:\n\n```\nConformalTracking    ERROR Too man\u2026",
+            "diff": {
+                "additions": 17,
+                "deletions": 7,
+                "files": 1
+            },
+            "files": [
+                "k4Reco/ConformalTracking/components/ConformalTracking.cpp"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Reco",
+            "num": 84,
+            "title": "ConformalTracking: fill the subdetector hit numbers as in LCIO",
+            "url": "https://github.com/key4hep/k4Reco/pull/84",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-02",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Store the numbers of hits per subdetector of the pattern recognition and of the fit, as TruthTrackFinder and RefitFinal do, with the same vector length for all tracks. The comparison with Marlin ConformalTracking, which only stores the total, checks the totals.\n\n\nBEGINRELEASENOTES\n- Store the numbers of hits per subdetector of the pattern recognition and of the fit\nENDRELEASENOTES",
+            "diff": {
+                "additions": 43,
+                "deletions": 21,
+                "files": 3
+            },
+            "files": [
+                "k4Reco/ConformalTracking/components/ConformalTracking.cpp",
+                "k4Reco/ConformalTracking/scripts/compare-tracks.py",
+                "test/CMakeLists.txt"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "I would not add `minSubdetectors` and would keep the default for ConformalTracking too. TruthTrackFinder and RefitFinal call this function with the default (20), so now ConformalTracking gives 64 entries and the other two 40. With the default all three algorithms use the same convention as MarlinTrk\u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "> I would not add `minSubdetectors` and would keep the default for ConformalTracking too. TruthTrackFinder and RefitFinal call this function with the default (20), so now ConformalTracking gives 64 entries and the other two 40. With the default all three algorithms use the same convention as MarlinT\u2026"
+                },
+                {
+                    "author": "jmcarcell",
+                    "body": "Looks good, I reduced the help string a bit in the test file."
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "alma10 tests timed out.."
+                }
+            ],
+            "comments_total": 4,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "PandoraPFAOrg",
+            "repo": "PandoraSDK",
+            "num": 44,
+            "title": "Macro updates",
+            "url": "https://github.com/PandoraPFAOrg/PandoraSDK/pull/44",
+            "author": "AndyChappell",
+            "mergedAt": "2026-12-02",
+            "mergedBy": "AndyChappell",
+            "labels": [],
+            "body": "This PR makes the macros shorter, and more specific: 90% of our use cases are dealt with \"throw or return if not success\", so added specific macros for that, and the remaining bits are sorted with XML specific helpers (XML Required/Optional/Optional with default).",
+            "diff": {
+                "additions": 720,
+                "deletions": 596,
+                "files": 38
+            },
+            "files": [
+                "CMakeLists.txt",
+                "ChangeLog.txt",
+                "include/Helpers/XmlHelper.h",
+                "include/Pandora/StatusCodes.h",
+                "include/Persistency/BinaryFileWriter.h",
+                "src/Api/PandoraContentApiImpl.cc",
+                "src/Helpers/XmlHelper.cc",
+                "src/Managers/AlgorithmManager.cc",
+                "src/Managers/AlgorithmObjectManager.cc",
+                "src/Managers/CaloHitManager.cc",
+                "src/Managers/ClusterManager.cc",
+                "src/Managers/GeometryManager.cc",
+                "src/Managers/InputObjectManager.cc",
+                "src/Managers/MCManager.cc",
+                "src/Managers/Manager.cc",
+                "src/Managers/Metadata.cc",
+                "src/Managers/ParticleFlowObjectManager.cc",
+                "src/Managers/PluginManager.cc",
+                "src/Managers/TrackManager.cc",
+                "src/Managers/VertexManager.cc",
+                "src/Objects/Cluster.cc",
+                "src/Objects/Helix.cc",
+                "src/Objects/Histograms.cc",
+                "src/Objects/OrderedCaloHitList.cc",
+                "src/Objects/ParticleFlowObject.cc",
+                "src/Pandora/Pandora.cc",
+                "src/Pandora/PandoraImpl.cc",
+                "src/Pandora/PandoraSettings.cc",
+                "src/Persistency/BinaryFileReader.cc",
+                "src/Persistency/BinaryFileWriter.cc"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "key4hep-spack",
@@ -893,9 +1127,13 @@
                 {
                     "author": "tmadlener",
                     "body": "> since getAvailableCategories() returns string_views, which can't be inserted into the set directly.\n\nFair enough, missed that bit entirely.\n\n> On keeping several configuration_metadata frames: I'd rather try keep the current behavior, i.e. one frame for the job that wrote the file. Code reading en\u2026"
+                },
+                {
+                    "author": "k4bench-bot",
+                    "body": "<!-- k4bench-blame-comment:v1 suite=reco window=2026-11-26..2026-12-01 -->\n<!-- k4bench-blame-facts:3262f4d46538ed67 -->\n<!-- k4bench-blame-cumulative:v2 eNrNkk9LAzEQxb9LzhtJgi7do6xahAVF1IOlDNl0WkLzZ0nCVv30jqgHKYrCYr3NPJj5vcnLYsFOu-58fnMFUcEoJKvY46yG-pija_jGGFnzOBSSsw0bh4AcpJjjPSm9zuhsQCo96gDFeoRMHa\u2026"
                 }
             ],
-            "comments_total": 2,
+            "comments_total": 3,
             "reviews": [
                 {
                     "author": "tmadlener",
@@ -2167,647 +2405,6 @@
             "comments": [],
             "comments_total": 0,
             "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4geo",
-            "num": 685,
-            "title": "[ALLEGRO][IDEA] Reduce the world volume to the detector extent plus 50 cm",
-            "url": "https://github.com/key4hep/k4geo/pull/685",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\r\n- ALLEGRO_o1_v04, ALLEGRO_o2_v01, IDEA_o1_v04, IDEA_o2_v01: reduce the world volume from a cube of 25 m half-length to the extent of the outermost volumes plus a 50 cm margin.\r\n\r\nENDRELEASENOTES\r\n\r\n## Summary\r\n\r\nThe ALLEGRO and IDEA world volumes are cubes of 25 m half-length (50 m side), while the outermost volumes end at r = 5.0\u20135.6 m (muon system) and |z| = 6.0 m (beam pipe). The world is filled with air, the DD4hep default, and the solenoid return field, which is defined by `outer_radius` only, extends radially to the world edge for |z| < `zmax`. Particles leaving the detector thus cross up to 20 m of air in a \u22121 T (ALLEGRO) or \u22121.7 T (IDEA) field, in which charged particles can curl back into the detector.\r\n\r\nThis PR sets the world half-lengths to the extent of the \u2026",
-            "diff": {
-                "additions": 109,
-                "deletions": 28,
-                "files": 9
-            },
-            "files": [
-                "FCCee/ALLEGRO/compact/ALLEGRO_o1_v03/ALLEGRO_o1_v03.xml",
-                "FCCee/ALLEGRO/compact/ALLEGRO_o1_v04/ALLEGRO_o1_v04.xml",
-                "FCCee/ALLEGRO/compact/ALLEGRO_o2_v01/ALLEGRO_o2_v01.xml",
-                "FCCee/IDEA/compact/IDEA_o1_v03/IDEA_o1_v03.xml",
-                "FCCee/IDEA/compact/IDEA_o1_v04/IDEA_o1_v04.xml",
-                "FCCee/IDEA/compact/IDEA_o2_v01/IDEA_o2_v01.xml",
-                "FCCee/IDEA/compact/IDEA_o2_v01_CI/IDEA_o2_v01_CI.xml",
-                "test/CMakeLists.txt",
-                "utils/world_extrusion_check.py"
-            ],
-            "comments": [
-                {
-                    "author": "jacofan",
-                    "body": "Hi @jbeirer, thanks, could you include also other ALLEGRO versions (AFAIK at least o1_v03 is still the baseline for most studies)? Also, perhaps we can move the block defining the world size after the `DectDimensions.xml` include and compute it from the largest extent of any volume in each direction\u2026"
-                },
-                {
-                    "author": "jbeirer",
-                    "body": "> Hi @jbeirer, thanks, could you include also other ALLEGRO versions (AFAIK at least o1_v03 is still the baseline for most studies)? Also, perhaps we can move the block defining the world size after the `DectDimensions.xml` include and compute it from the largest extent of any volume in each directi\u2026"
-                },
-                {
-                    "author": "BrieucF",
-                    "body": "Thanks Joshua! If no one complains I'll merge tomorrow"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [],
-            "reviews_total": 4
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4geo",
-            "num": 693,
-            "title": "Remove obsolete example files",
-            "url": "https://github.com/key4hep/k4geo/pull/693",
-            "author": "jmcarcell",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Closes #664.\n\nBEGINRELEASENOTES\n - Remove legacy simulation and reconstruction examples that are no longer referenced. Keep the steering files and visualization macro used by tests and scripts.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 0,
-                "deletions": 4347,
-                "files": 23
-            },
-            "files": [
-                "CaloTB/CaloTB_EPT_AHCAL/TBModel2015_steering.py",
-                "example/BCPhys.xml",
-                "example/BCSeq.xml",
-                "example/DDG4_sequences.xml",
-                "example/ced2go-template.xml",
-                "example/field.xml",
-                "example/gear_CLIC_o2_v01_dd4hep.xml",
-                "example/gear_ILD_o1_v05_ORG.xml",
-                "example/gear_ILD_o1_v05_dd4hep.xml",
-                "example/gps.mac",
-                "example/guineapig_to_lcio.py",
-                "example/gun.mac",
-                "example/ild_dd4hep_stdreco.xml",
-                "example/lcio_particle_gun.py",
-                "example/mcparticles.slcio",
-                "example/physics.xml",
-                "example/run.mac",
-                "example/run_refit.xml",
-                "example/run_refit_aidaTT.xml",
-                "example/run_sid_reco.xml",
-                "example/run_sitracking.xml",
-                "example/sequences.xml",
-                "example/simple_lcio.slcio"
-            ],
-            "comments": [
-                {
-                    "author": "tmadlener",
-                    "body": "This looks reasonable to me. We might want to wait for a bit to see if there are objections."
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "One week has passed, merging"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4RecCalorimeter",
-            "num": 299,
-            "title": "Create truth links originator of tracker born particles",
-            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/299",
-            "author": "dudarboh",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "scott-snyder",
-            "labels": [],
-            "body": "Depends on #298.\r\n\r\nIn originator cases 2 (backscatter) and 3 (parent decayed in the tracker), the originator was stored in `remap_as_you_go` but `index_mcp` was not updated. The first hit of such a particle was therefore linked to the shower particle; later hits were linked correctly through the map.\r\n\r\nThe original RecoMCTruthLinker code has it:\r\n\r\nhttps://github.com/iLCSoft/MarlinReco/blob/88448e9f671cd814f20b53def132f55589942994/Analysis/RecoMCTruthLink/src/RecoMCTruthLinker.cc#L777-L778\r\n\r\nhttps://github.com/iLCSoft/MarlinReco/blob/88448e9f671cd814f20b53def132f55589942994/Analysis/RecoMCTruthLink/src/RecoMCTruthLinker.cc#L788-L789\r\n\r\nFixes test cases 4 and 6.\r\n\r\nBEGINRELEASENOTES\r\n\r\n- `CreateTruthLinks`: the first hit of a backscattered or tracker-born originator is linked to that ori\u2026",
-            "diff": {
-                "additions": 3,
-                "deletions": 1,
-                "files": 2
-            },
-            "files": [
-                "RecCalorimeter/src/components/CreateTruthLinks.cpp",
-                "RecCalorimeter/tests/scripts/check_truth_links.py"
-            ],
-            "comments": [
-                {
-                    "author": "scott-snyder",
-                    "body": "Merged; thanks."
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4ActsTracking",
-            "num": 165,
-            "title": "CLD_Vertexing.py: drop the track-uncertainty calibration",
-            "url": "https://github.com/key4hep/k4ActsTracking/pull/165",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "From #136: `CLD_Vertexing.py` enlarged CLD's track uncertainties (`TrackCovarianceScale` 1.08, `ImpactParameterErrorTerm` 1.8 \u00b5m) because the d0/z0 errors were too small at high momentum. The cause was in MarlinTrk and is fixed by iLCSoft/MarlinTrk#31, which is in the nightlies since 19 November. With the fix the calibration overcorrects, so this removes it. The two properties stay in `VertexFindingAlg` for other inputs.\n\nACTS AMVF with the CLD settings, on CLD tracks with MarlinTrk#31, vertexing test samples:\n\n| | without calibration | with calibration |\n|---|---|---|\n| \u00b5 gun (240 GeV): PV pulls x / z | 1.17 / 1.06 | 0.85 / 0.80 |\n| Z \u2192 bb: PV efficiency | 83.2 % | 82.3 % |\n| Z \u2192 bb: PV pulls x / z | 1.12 / 1.19 | 1.08 / 1.10 |\n| Z \u2192 uu/dd: PV pulls x / z | 1.06 / 1.07 | 0.96 / 0.94 |\n\nTh\u2026",
-            "diff": {
-                "additions": 0,
-                "deletions": 6,
-                "files": 1
-            },
-            "files": [
-                "test/options/CLD_Vertexing.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "> I suppose we want to keep the properties as part of the algorighm even if we don't need them any more for CLD?\r\n\r\nYes, I would say so, I think those could come in handy in the future..."
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [
-                {
-                    "author": "tmadlener",
-                    "state": "COMMENTED",
-                    "body": "I suppose we want to keep the properties as part of the algorighm even if we don't need them any more for CLD?"
-                }
-            ],
-            "reviews_total": 2
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4ActsTracking",
-            "num": 156,
-            "title": "Add GreedyAmbiguityResolutionAlg",
-            "url": "https://github.com/key4hep/k4ActsTracking/pull/156",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n\n- New `GreedyAmbiguityResolutionAlg`: ACTS' `GreedyAmbiguityResolution` on an edm4hep track collection. The output is a subset collection.\n\nENDRELEASENOTES\n\nWhen several CKF branches or passes pick up the same hits, `ACTSDuplicateRemoval` compares tracks pairwise by their fraction of shared hits. ACTS' greedy ambiguity resolution looks at all tracks of the event at once: it removes the track with the largest fraction of shared hits (for equal fraction and hit count, the one with the higher \u03c7\u00b2/ndf) and repeats until no track shares more than `MaximumSharedHits` hits. This algorithm runs it on edm4hep tracks; hits are identified by their ObjectID, and \u03c7\u00b2 and ndf are taken from the track.\n\nProperties: `MaximumSharedHits` (default 0), `MaximumIterations`, `NMeasurementsMin` \u2026",
-            "diff": {
-                "additions": 330,
-                "deletions": 118,
-                "files": 6
-            },
-            "files": [
-                "k4ActsTracking/CMakeLists.txt",
-                "k4ActsTracking/src/components/GreedyAmbiguityResolutionAlg.cpp",
-                "test/CMakeLists.txt",
-                "test/options/ambiguity_resolution.py",
-                "test/scripts/ambiguity_resolution_tracks.py",
-                "test/scripts/duplicate_removal_tracks.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "@tmadlener Added one: greedy_ambiguity_resolution runs the algorithm on five events of synthetic tracks (dummy hits, the track id in the type) and checks which tracks survive. The larger fraction of shared hits goes even with the better chi2/ndf, at equal fraction and length the larger chi2/ndf goes\u2026"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "Sorry to be a such a pain here, but would it make sense to have the same inputs for the ACTSDuplicateRemoval and the greedy resolution here? That would document the potential difference in behavior and would also cut down on some of the currently introduced code duplication. It might be worth introd\u2026"
-                },
-                {
-                    "author": "jbeirer",
-                    "body": "@tmadlener I agree that's better, should be done now"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "Unless someone stops me, I would merge this soon, and rebase #157 to also get that merged still today, ideally."
-                }
-            ],
-            "comments_total": 4,
-            "reviews": [
-                {
-                    "author": "tmadlener",
-                    "state": "COMMENTED",
-                    "body": "Is there an easy way to add a simple test for this? That would also immediately serve as documentation, I think."
-                },
-                {
-                    "author": "tmadlener",
-                    "state": "COMMENTED",
-                    "body": "This is very nice now, I think. Pretty much at the point where one could start completely over-engineering it and reading the cases from some input file ;). But let's not do that. I have really only two minor things left."
-                }
-            ],
-            "reviews_total": 6
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4PFHitML",
-            "num": 11,
-            "title": "Release unused ONNX Runtime arena memory after each inference call",
-            "url": "https://github.com/key4hep/k4PFHitML/pull/11",
-            "author": "davidlange6",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "herrmannlena",
-            "labels": [],
-            "body": "ONNX Runtime's CPU arena grows in power-of-two chunks to fit the largest activations seen and by default keeps that memory for the whole job. On CLD Z->inclusive events the clustering model alone makes it reserve ~1.9 GiB (512 MiB + 1 GiB + smaller chunks within the first ~150 events), which stays resident.\n\nAdd the OnnxArenaShrink property (default: on) that sets the run option memory.enable_memory_arena_shrinkage for this algorithm's sessions, so fully free chunks are returned after every Run(). Measured on 150 CLD Z->inclusive events (standalone PerformMLPF.py, 1 thread): peak RSS 3.74 -> 2.72 GB, PFHitML CPU time +1%, output bit-identical. \n\nAlso expose the intra-op thread count (OnnxIntraOpThreads, default 1, previously hard-coded) and add --onnx_intra_op_threads / --no_onnx_arena_shr\u2026",
-            "diff": {
-                "additions": 48,
-                "deletions": 11,
-                "files": 5
-            },
-            "files": [
-                "README.md",
-                "k4PF-HitML/options/PerformMLPF.py",
-                "k4PF-HitML/src/components/ONNXHelper.cpp",
-                "k4PF-HitML/src/components/ONNXHelper.h",
-                "k4PF-HitML/src/components/PFHitML.cpp"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 308,
-            "title": "fix(analysis): tell apart runs of two releases filed on one date",
-            "url": "https://github.com/key4hep/k4Bench/pull/308",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A triple's report window spans every release directory (`runs/{suite}/\u2026/{stack}/{sample}/{date}/`), but every trend frame set `run_id` to the date directory's name alone. When two releases are benchmarked on one date, both runs got the same `run_id`, and every join keyed on it mixed them.\n\nThis has happened: the store holds **22 such collisions**, all in sim on the gcc14 platform between 2026-07-03 and 2026-09-03. In each one, release D-1 and release D were both filed under date D, for example:\n\n```\nALLEGRO_o1_v03 / p8_ee_Zbb_ecm91: key4hep-2026-07-20/\u2026/2026-07-21 and key4hep-2026-07-21/\u2026/2026-07-21\nILD_FCCee_v02  / p8_ee_Zbb_ecm91: key4hep-2026-09-02/\u2026/2026-09-03 and key4hep-2026-09-03/\u2026/2026-09-03\n```\n\nThere have been none since, but it can still happen: dispatching a pinned older releas\u2026",
-            "diff": {
-                "additions": 752,
-                "deletions": 179,
-                "files": 31
-            },
-            "files": [
-                ".github/scripts/regression_report.py",
-                ".github/scripts/regression_report.sh",
-                "dashboard/stats.py",
-                "dashboard/tabs/_reliability.py",
-                "dashboard/tabs/reports/_blame.py",
-                "dashboard/tabs/reports/_metric_trend.py",
-                "dashboard/tabs/trends.py",
-                "docs/reference/file-formats.md",
-                "k4bench/analysis/loader.py",
-                "k4bench/analysis/trend.py",
-                "k4bench/regression/components.py",
-                "k4bench/regression/history.py",
-                "k4bench/regression/models.py",
-                "k4bench/regression/regions.py",
-                "k4bench/regression/render.py",
-                "k4bench/regression/report_builder.py",
-                "k4bench/results/reliability_evidence.py",
-                "tests/integration/test_regression_report.py",
-                "tests/unit/test_analysis_loader.py",
-                "tests/unit/test_blame_evidence.py",
-                "tests/unit/test_dashboard_blame.py",
-                "tests/unit/test_dashboard_reco_apptest.py",
-                "tests/unit/test_dashboard_section_dispatch.py",
-                "tests/unit/test_dashboard_stability.py",
-                "tests/unit/test_dashboard_stack_changes.py",
-                "tests/unit/test_dashboard_trends_flags.py",
-                "tests/unit/test_regression_history.py",
-                "tests/unit/test_regression_regions.py",
-                "tests/unit/test_regression_render.py",
-                "tests/unit/test_regression_report.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/308?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 307,
-            "title": "fix(report): retry EOS reads and report a triple that stays unreadable",
-            "url": "https://github.com/key4hep/k4Bench/pull/307",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The nightly regression report reads each `(detector, platform, sample)` triple's trailing run window over WebEOS. Most of those reads were lenient, and a lenient read that WebEOS does not answer is left out without a trace. A cold WebEOS listing takes 15\u201325 s or returns a `504` at 30 s, and `k4bench.remote` retries each request only once. So, on main:\n\n- **A stack listing that times out drops that release's nights from the series.** `_fetch_run_dirs` calls `list_run_dates_all_stacks` without `strict`. The triple is then judged against a shorter history, which is a different baseline: a step can confirm, fail to confirm, or re-anchor differently from the night before, and nothing in the report says why.\n- **A run download that times out drops that night the same way** (`fetch_runs_windowed`\u2026",
-            "diff": {
-                "additions": 1050,
-                "deletions": 56,
-                "files": 10
-            },
-            "files": [
-                ".github/scripts/regression_report.py",
-                "dashboard/tabs/reports/overview/_data.py",
-                "docs/architecture/data-flow.md",
-                "docs/reference/file-formats.md",
-                "docs/user-guide/features/dashboard.md",
-                "k4bench/regression/models.py",
-                "k4bench/regression/report_builder.py",
-                "tests/integration/test_regression_report.py",
-                "tests/unit/test_dashboard_detectors_overview.py",
-                "tests/unit/test_regression_report.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/307?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 306,
-            "title": "fix(nightly): replace a re-run's EOS files and cache a run only once its upload finished",
-            "url": "https://github.com/key4hep/k4Bench/pull/306",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A run directory on EOS is named for its detector, platform, release, sample and the day its job started. A re-run of the same job against the same release on the same day, for example \"Re-run failed jobs\", lands in the same directory. Two things go wrong there today.\n\n**The earlier attempt's files survive.** The nightly creates the directory (`xrdfs mkdir -p`) and copies its files over it one by one with `xrdcp --force`. Nothing removes a file the new attempt did not produce. Say attempt 1 uploads 27 result CSVs and its `run_info.json`, and attempt 2 then fails earlier, before writing some of its CSVs. EOS now holds attempt 2's `run_info.json` beside CSVs, logs and per-event files that only attempt 1 wrote. The report judges that mix as one night, and the configurations attempt 2 never fin\u2026",
-            "diff": {
-                "additions": 689,
-                "deletions": 24,
-                "files": 11
-            },
-            "files": [
-                ".github/scripts/benchmark_job.py",
-                ".github/scripts/nightly_benchmark.sh",
-                ".github/scripts/run_info.py",
-                "docs/architecture/data-flow.md",
-                "docs/faq.md",
-                "docs/reference/file-formats.md",
-                "docs/user-guide/features/dashboard.md",
-                "k4bench/remote.py",
-                "tests/unit/test_nightly_upload.py",
-                "tests/unit/test_remote.py",
-                "tests/unit/test_run_info_writer.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/306?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 309,
-            "title": "feat(dashboard): hide failed runs under Reliable only",
-            "url": "https://github.com/key4hep/k4Bench/pull/309",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Every historical dashboard view has one run-scope selector, **Reliable only** (the default) or **All runs**. It only ever applied to runs that failed the host-reliability check. Failed configs (non-zero, missing or invalid return code) were drawn as \u274c markers at their partial values whatever the choice, so the default \"trustworthy measurements only\" view still showed values that are not measurements of a finished job. The selector was also drawn only when an unreliable run was in view, so there was no way to hide a failure.\n\n### What changes\n- **Reliable only hides failed configs too.** This applies to Run Trends, the Overview's Performance Trends, the Regression Status trend preview and the regression drill-down. **All runs** brings them back as \u274c markers, as before.\n- **The selector appe\u2026",
-            "diff": {
-                "additions": 324,
-                "deletions": 108,
-                "files": 10
-            },
-            "files": [
-                "dashboard/tabs/_reliability.py",
-                "dashboard/tabs/reports/_metric_trend.py",
-                "dashboard/tabs/reports/overview/__init__.py",
-                "dashboard/tabs/reports/overview/status.py",
-                "dashboard/tabs/trends.py",
-                "docs/user-guide/features/dashboard.md",
-                "tests/unit/test_dashboard_detectors_overview.py",
-                "tests/unit/test_dashboard_overview_apptest.py",
-                "tests/unit/test_dashboard_stack_changes.py",
-                "tests/unit/test_dashboard_trends_flags.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/309?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 303,
-            "title": "fix(runner): never run the timed program after its setup script fails",
-            "url": "https://github.com/key4hep/k4Bench/pull/303",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "`timed_shell_command` built every timed run as `source <setup_script>` followed by the timed program, with nothing in between to check that the source worked. Bash carries on after a failed `source`, so a setup script that is missing, or that fails partway, still let `ddsim` or `k4run` run. It then ran in whatever environment the calling shell had. If another Key4hep stack was already on `PATH`, the run succeeded and its timings, memory and outputs were recorded under the stack the configuration named, though they were measured on a different one.\n\nFor example: a library caller passes `setup_script=/cvmfs/.../2026-11-24/.../setup.sh` from a shell that already sourced the 2026-11-20 view. The 11-24 view is half-published, so sourcing it fails. The sweep still completes with returncode 0 for\u2026",
-            "diff": {
-                "additions": 92,
-                "deletions": 9,
-                "files": 3
-            },
-            "files": [
-                "docs/user-guide/configuration.md",
-                "k4bench/runner/process.py",
-                "tests/unit/test_process.py"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/303?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 304,
-            "title": "fix(report): take a failed night's CI run and geometry from its run_info.json",
-            "url": "https://github.com/key4hep/k4Bench/pull/304",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A benchmark job can fail before it writes any result CSV and still upload its `run_info.json`, for example when geometry preparation fails. The report builder already handles such a night: the roster in `run_info.json` turns every configured label into a `config '\u2026' produced no results tonight` failure, and the release is taken from `run_info.json` too. The group's CI run and geometry, however, were read only from result rows, so that group carried `github_run_url = None` and an empty `geometry_path`.\n\nWhen that happens to every job of a fan-out, the nightly publishes nothing:\n\n1. Every group of tonight's report has `github_run_url = None`.\n2. `report_covers_run(report, <fan-out run id>)` finds no group naming the fan-out and returns `False`.\n3. `regression_report.py` concludes the fan-out\u2026",
-            "diff": {
-                "additions": 125,
-                "deletions": 7,
-                "files": 5
-            },
-            "files": [
-                "docs/architecture/data-flow.md",
-                "docs/reference/file-formats.md",
-                "k4bench/regression/report_builder.py",
-                "tests/integration/test_regression_report.py",
-                "tests/unit/test_regression_report.py"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/304?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 305,
-            "title": "chore(ci): remove the PR-Agent pull request review",
-            "url": "https://github.com/key4hep/k4Bench/pull/305",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The PR-Agent review (`review`, `describe` and `improve` on every pull request, on the self-hosted runners against the CERN AI gateway) has not been useful enough to keep, so this removes it.\n\n### What changes\n- Deleted: the `AI PR Review` workflow (`.github/workflows/ai-pr-review.yml`), its driver (`.github/scripts/ai_pr_review.py`, `.github/scripts/ai_pr_review.sh`), its configuration (`.pr_agent.toml`, `.github/ai-review-instructions.md`) and its tests (`tests/unit/test_ai_pr_review.py`).\n- The detector-bump PR checklist (`bump_detectors.py`), the comment in `detector-bump.yml` and the detector-bump section of `docs/reference/file-formats.md` no longer mention PR-Agent. Marking a bump draft ready for review now starts CI alone.\n\nThe regression-attribution model behind the blame PR commen\u2026",
-            "diff": {
-                "additions": 7,
-                "deletions": 575,
-                "files": 9
-            },
-            "files": [
-                ".github/ai-review-instructions.md",
-                ".github/scripts/ai_pr_review.py",
-                ".github/scripts/ai_pr_review.sh",
-                ".github/scripts/bump_detectors.py",
-                ".github/workflows/ai-pr-review.yml",
-                ".github/workflows/detector-bump.yml",
-                ".pr_agent.toml",
-                "docs/reference/file-formats.md",
-                "tests/unit/test_ai_pr_review.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/305?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 302,
-            "title": "feat(blame): review every pull request selected in one window in a single call",
-            "url": "https://github.com/key4hep/k4Bench/pull/302",
-            "author": "jbeirer",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "When several pull requests are selected in one change window, the cross-configuration review used to run once per pull request: independent model calls over the same evidence, which can contradict each other.\n\nOn 2026-11-21, `k4geo#683` and `AIDASoft/DD4hep#1715` were both selected in the sim window 2026-11-16 \u2192 2026-11-20:\n\n- `k4geo#683`'s review said the ILD slowdowns \"align with \u2026 `AIDASoft/DD4hep#1715`\".\n- `AIDASoft/DD4hep#1715`'s own review, the same night and over the same 484 rows, scored it 4\u20136%, reasoning that `std::call_once` \"runs once per field instance\" (it runs on every field evaluation), and withdrew its comment.\n\nIt was posted correctly a night later. One reading of a window cannot both blame and clear the same change.\n\n### What changes\nNew module `k4bench/blame/joint_revie\u2026",
-            "diff": {
-                "additions": 1935,
-                "deletions": 10,
-                "files": 9
-            },
-            "files": [
-                "docs/user-guide/features/pr-comments.md",
-                "k4bench/blame/attribute.py",
-                "k4bench/blame/comment/build.py",
-                "k4bench/blame/comment/competitors.py",
-                "k4bench/blame/comment/digest.py",
-                "k4bench/blame/comment/render.py",
-                "k4bench/blame/comment/state.py",
-                "k4bench/blame/joint_review.py",
-                "tests/unit/test_blame_comment.py"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/302?dropdown=cover\u2026"
-                },
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                },
-                {
-                    "author": "github-actions",
-                    "body": "Failed to generate code suggestions for PR"
-                }
-            ],
-            "comments_total": 9,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "podio",
-            "num": 1090,
-            "title": "Use python3 in shebangs for python scripts",
-            "url": "https://github.com/AIDASoft/podio/pull/1090",
-            "author": "t-debajyoti",
-            "mergedAt": "2026-11-25",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "Hardcoding 'python' shebangs causes test and execution failures on modern linux distributions where 'python' is not symlinked by default such as in Ubuntu 24.04. This PR updates the remaining Python script shebangs to explicitly use 'python3'\nBEGINRELEASENOTES\n- Use 'python3' in shebangs for python scripts\nENDRELEASENOTES",
-            "diff": {
-                "additions": 3,
-                "deletions": 3,
-                "files": 3
-            },
-            "files": [
-                "python/podio_gen/test_ClassDefinitionValidator.py",
-                "python/podio_gen/test_MemberParser.py",
-                "python/podio_schema_evolution.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "jmcarcell",
-                    "state": "APPROVED",
-                    "body": "As explained in https://peps.python.org/pep-0394/#for-python-script-publishers"
-                }
-            ],
             "reviews_total": 1
         }
     ]
