@@ -1,349 +1,314 @@
 {
-  "updated_at": "2026-12-04T01:54:29Z",
-  "period_start": "2026-11-27",
-  "period_end": "2026-12-04",
+  "updated_at": "2026-12-05T08:54:36Z",
+  "period_start": "2026-11-28",
+  "period_end": "2026-12-05",
   "summary": [
-    "- **[AIDASoft/DD4hep#1733](https://github.com/AIDASoft/DD4hep/pull/1733)** — Geant4EventSeed uses a distinct random seed for primary-particle generation, removing spurious correlations between generated kinematics and simulated showers in DDG4/ddsim productions.",
-    "- **[AIDASoft/DD4hep#1741](https://github.com/AIDASoft/DD4hep/pull/1741)** — Geant4Output2EDM4hep copies the scalar event weight from EDM4hep input EventHeaders to the output, fixing weights previously written as zero in ddsim samples with weighted input.",
-    "- **[key4hep/k4FWCore#458](https://github.com/key4hep/k4FWCore/pull/458)** — New IOSvc.CopyInputCategories property, enabled by default, copies extra input frame categories such as ddsim's runs provenance frame to the output, preserving simulation provenance through later processing.",
-    "- **[key4hep/k4Gen#76](https://github.com/key4hep/k4Gen/pull/76)** — HepMCToEDMConverter can optionally write an EventHeader carrying generator event weights, storing weight names and generator tools in metadata for weighted Pythia8 and HepMC3 samples (see also **[key4hep/k4Gen#75](https://github.com/key4hep/k4Gen/pull/75)**).",
-    "- **[key4hep/k4SimDelphes#179](https://github.com/key4hep/k4SimDelphes/pull/179)** — Delphes–EDM4hep converter rebuilds MCParticle mother–daughter relations consistently for input and output, fixing broken genealogies and providing indices needed by Delphes TauTagging and JetFlavorAssociation.",
-    "- **[hep-fcc/FCC-config#424](https://github.com/HEP-FCC/FCC-config/pull/424)** — ALLEGRO reconstruction recovers Si wrapper hits on conformal tracks through retuned pattern-recognition and Kalman-fit settings, notably improving momentum resolution for low-momentum tracks (see also **[key4hep/k4Reco#85](https://github.com/key4hep/k4Reco/pull/85)**).",
-    "- **[key4hep/k4Reco#86](https://github.com/key4hep/k4Reco/pull/86)** — ConformalTracking skips the remaining steps and keeps tracks found so far when a step produces too many tracks, matching Marlin behaviour instead of aborting the job.",
-    "- **[hep-fcc/FCCAnalyses#590](https://github.com/HEP-FCC/FCCAnalyses/pull/590)** — Vertexing utilities fix out-of-bounds reads, uninitialised fields, the secondary-vertex pointing angle and fits with dropped tracks, affecting LCFIPlus-based flavour and vertex analyses.",
-    "- **[hep-fcc/FCCAnalyses#591](https://github.com/HEP-FCC/FCCAnalyses/pull/591)** — TMVAHelper supports ROOT 6.42, where tmva_helper_xgb loads XGBoost models from JSON files via RBDT::LoadXGBoost, requiring analyses to export models with Booster.save_model.",
-    "- **[key4hep/k4ActsTracking#157](https://github.com/key4hep/k4ActsTracking/pull/157)** — Multi-pass CKF tracking for CLD adds UnusedHitsAlg and SplitTrackRemovalAlg, running five tuned passes to recover soft and displaced tracks previously found only by conformal tracking."
+    "- **[AIDASoft/DD4hep#1733](https://github.com/AIDASoft/DD4hep/pull/1733)** — Geant4EventSeed uses a separate random seed for primary-particle generation, which removes correlations between generated kinematics and simulated Geant4 showers in ddsim productions.",
+    "- **[AIDASoft/DD4hep#1748](https://github.com/AIDASoft/DD4hep/pull/1748)** — Geant4Output2EDM4hep fills EventHeader weights and stores weight names in file metadata for multi-weight HepMC3 input, taking weights from the first weighted input (see also **AIDASoft/DD4hep#1742**, **AIDASoft/DD4hep#1741**).",
+    "- **[key4hep/k4Gen#76](https://github.com/key4hep/k4Gen/pull/76)** — HepMCToEDMConverter can optionally write an EDM4hep EventHeader with generator event weights, and stores weight names and generator tool information in the file metadata (see also **key4hep/k4Gen#75**).",
+    "- **[key4hep/k4FWCore#458](https://github.com/key4hep/k4FWCore/pull/458)** — New IOSvc.CopyInputCategories property, enabled for all categories by default, copies extra input frame categories such as the ddsim provenance \"runs\" frame into downstream outputs.",
+    "- **[key4hep/k4SimDelphes#179](https://github.com/key4hep/k4SimDelphes/pull/179)** — The Delphes–EDM4hep converter builds consistent MCParticle mother/daughter relations and sets Pythia-style input indices, enabling the Delphes TauTagging and JetFlavorAssociation modules.",
+    "- **[HEP-FCC/FCCAnalyses#590](https://github.com/HEP-FCC/FCCAnalyses/pull/590)** — Vertexing fixes out-of-bounds reads, uninitialised fields, the secondary-vertex pointing angle and fits with dropped tracks, ported from pre-edm4hep1 for release 0.14.0 (see also **HEP-FCC/FCCAnalyses#589**, **HEP-FCC/FCCAnalyses#588**).",
+    "- **[HEP-FCC/FCC-config#424](https://github.com/HEP-FCC/FCC-config/pull/424)** — ALLEGRO reconstruction recovers Si wrapper hits in conformal tracks by adjusting pattern recognition and the Kalman fit, which improves momentum resolution for low-momentum tracks in particular (see also **key4hep/k4Reco#85**).",
+    "- **[key4hep/k4Reco#86](https://github.com/key4hep/k4Reco/pull/86)** — ConformalTracking now keeps the tracks found so far and skips the remaining steps when one step produces too many tracks, matching the Marlin behaviour instead of aborting the job.",
+    "- **[HEP-FCC/FCCAnalyses#591](https://github.com/HEP-FCC/FCCAnalyses/pull/591)** — TMVAHelper supports ROOT 6.42: tmva_helper_xgb now loads XGBoost models from JSON files saved with Booster.save_model, because ROOT removed RBDT file I/O.",
+    "- **[key4hep/k4RecCalorimeter#300](https://github.com/key4hep/k4RecCalorimeter/pull/300)** — CreateTruthLinks now links every calorimeter hit built from a shared sim hit, including digitiser-split hits, so calorimeter truth associations are complete."
   ],
   "omitted": [
     {
+      "pr": "key4hep/key4hep-spack#983",
+      "url": "https://github.com/key4hep/key4hep-spack/pull/983",
+      "reason": "Removes the CI workflows and Dockerfile that published the unused Ubuntu 24 dev-external images."
+    },
+    {
+      "pr": "key4hep/k4ActsTracking#180",
+      "url": "https://github.com/key4hep/k4ActsTracking/pull/180",
+      "reason": "Mechanical migration from the deprecated ACTS eBoundPhi/eBoundTheta symbols to eBoundDir0/eBoundDir1."
+    },
+    {
+      "pr": "key4hep/k4EDM4hep2LcioConv#139",
+      "url": "https://github.com/key4hep/k4EDM4hep2LcioConv/pull/139",
+      "reason": "Links the TestUtils test library against EDM4HEP::utils to fix undefined references."
+    },
+    {
+      "pr": "key4hep/k4Reco#87",
+      "url": "https://github.com/key4hep/k4Reco/pull/87",
+      "reason": "Links k4RecoPlugins against streamlog and the ROOT graphics libraries (build-system fix)."
+    },
+    {
+      "pr": "HEP-FCC/k4DTF#1",
+      "url": "https://github.com/HEP-FCC/k4DTF/pull/1",
+      "reason": "Completes the initial setup of the decay tree fitter package, adding test samples and validation tools; still early development, lower priority."
+    },
+    {
       "pr": "key4hep/key4hep-spack#956",
       "url": "https://github.com/key4hep/key4hep-spack/pull/956",
-      "reason": "Adds a Spack recipe for the BHWIDE Bhabha generator with an LHE-output patch and wrapper; packaging change, and nightlies are no longer built from this recipe."
+      "reason": "Adds a Spack recipe for the BHWIDE Bhabha generator; packaging only, since the nightlies are now built outside this repository."
     },
     {
       "pr": "key4hep/k4SimDelphes#181",
       "url": "https://github.com/key4hep/k4SimDelphes/pull/181",
-      "reason": "Example k4simdelphesalg_pythia.py writes the EventHeader and adds a weight-propagation test; example and test change."
-    },
-    {
-      "pr": "key4hep/k4RecCalorimeter#300",
-      "url": "https://github.com/key4hep/k4RecCalorimeter/pull/300",
-      "reason": "CreateTruthLinks links every calo hit derived from a shared sim hit, not just the first; lower priority."
+      "reason": "Example option file now writes the EventHeader, plus a test for weight propagation."
     },
     {
       "pr": "key4hep/k4Reco#84",
       "url": "https://github.com/key4hep/k4Reco/pull/84",
-      "reason": "ConformalTracking stores per-subdetector hit numbers of pattern recognition and fit, as TruthTrackFinder and RefitFinal do; lower priority."
+      "reason": "ConformalTracking stores per-subdetector hit numbers for pattern recognition and fit, as in LCIO; lower priority."
     },
     {
       "pr": "PandoraPFAOrg/PandoraSDK#44",
       "url": "https://github.com/PandoraPFAOrg/PandoraSDK/pull/44",
-      "reason": "Shortens and specialises PandoraSDK status-code macros and adds XML helper functions; internal refactoring."
+      "reason": "Refactors the status-code macros into shorter, more specific variants and adds XML helpers; internal cleanup."
     },
     {
       "pr": "key4hep/key4hep-spack#981",
       "url": "https://github.com/key4hep/key4hep-spack/pull/981",
-      "reason": "Adds generalbrokenlines 4.1.0, 4.0.9 and 4.0.8 recipes; packaging."
+      "reason": "Adds generalbrokenlines versions 4.1.0, 4.0.9 and 4.0.8 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#982",
       "url": "https://github.com/key4hep/key4hep-spack/pull/982",
-      "reason": "Stops adding release notes to automated new-version PRs; CI change."
+      "reason": "Stops adding release notes to the automated new-version pull requests."
     },
     {
       "pr": "key4hep/key4hep-spack#980",
       "url": "https://github.com/key4hep/key4hep-spack/pull/980",
-      "reason": "New-version workflow checks all packages in the k4 repository except a few; CI change."
+      "reason": "The new-version workflow now checks all packages in the repository except a few."
     },
     {
       "pr": "key4hep/key4hep-spack#962",
       "url": "https://github.com/key4hep/key4hep-spack/pull/962",
-      "reason": "Adds Spack audit and concretization CI and fixes recipe audit issues; CI and packaging."
+      "reason": "Adds CI recipe audits and environment concretization, and fixes the recipe issues the audit found."
     },
     {
       "pr": "key4hep/key4hep-spack#976",
       "url": "https://github.com/key4hep/key4hep-spack/pull/976",
-      "reason": "Adds raida 1.13 and 1.12.1; packaging."
+      "reason": "Adds raida versions 1.13 and 1.12.1 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#975",
       "url": "https://github.com/key4hep/key4hep-spack/pull/975",
-      "reason": "Adds kaldet 1.15.1; packaging."
+      "reason": "Adds kaldet version 1.15.1 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#974",
       "url": "https://github.com/key4hep/key4hep-spack/pull/974",
-      "reason": "Adds forwardtracking 1.15; packaging."
+      "reason": "Adds forwardtracking version 1.15 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#973",
       "url": "https://github.com/key4hep/key4hep-spack/pull/973",
-      "reason": "Adds conddbmysql 0-10; packaging."
+      "reason": "Adds conddbmysql version 0-10 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#972",
       "url": "https://github.com/key4hep/key4hep-spack/pull/972",
-      "reason": "Adds k4rectracker 0.9.1; packaging."
+      "reason": "Adds k4rectracker version 0.9.1 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#971",
       "url": "https://github.com/key4hep/key4hep-spack/pull/971",
-      "reason": "Adds marlinreco 1.38.4; packaging."
+      "reason": "Adds marlinreco version 1.38.4 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#970",
       "url": "https://github.com/key4hep/key4hep-spack/pull/970",
-      "reason": "Adds marlintrkprocessors 2.13; packaging."
+      "reason": "Adds marlintrkprocessors version 2.13 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#969",
       "url": "https://github.com/key4hep/key4hep-spack/pull/969",
-      "reason": "Adds fccanalyses 0.14.0; packaging."
+      "reason": "Adds fccanalyses version 0.14.0 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#966",
       "url": "https://github.com/key4hep/key4hep-spack/pull/966",
-      "reason": "Adds lccd 1.6; packaging."
+      "reason": "Adds lccd version 1.6 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#965",
       "url": "https://github.com/key4hep/key4hep-spack/pull/965",
-      "reason": "Adds marlinfastjet 0.5.4; packaging."
+      "reason": "Adds marlinfastjet version 0.5.4 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#977",
       "url": "https://github.com/key4hep/key4hep-spack/pull/977",
-      "reason": "Adds k4mljettagger 0.1.4; packaging."
+      "reason": "Adds k4mljettagger version 0.1.4 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#967",
       "url": "https://github.com/key4hep/key4hep-spack/pull/967",
-      "reason": "Adds ddkaltest 1.7.3; packaging."
+      "reason": "Adds ddkaltest version 1.7.3 to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#979",
       "url": "https://github.com/key4hep/key4hep-spack/pull/979",
-      "reason": "Runs required checks on merge-queue events; CI change."
+      "reason": "Runs the required CI checks on merge-queue events."
     },
     {
       "pr": "key4hep/key4hep-spack#978",
       "url": "https://github.com/key4hep/key4hep-spack/pull/978",
-      "reason": "New-version workflow commits only the recipe file; CI change."
+      "reason": "The new-version workflow now commits only the recipe file."
     },
     {
       "pr": "key4hep/key4hep-spack#964",
       "url": "https://github.com/key4hep/key4hep-spack/pull/964",
-      "reason": "Adds a daily workflow opening PRs for new package tags; CI change."
+      "reason": "Adds a daily workflow that opens pull requests for new package versions."
     },
     {
       "pr": "key4hep/key4hep-spack#961",
       "url": "https://github.com/key4hep/key4hep-spack/pull/961",
-      "reason": "Adds k4geo v00-27 to the recipe; packaging."
+      "reason": "Adds the k4geo v00-27 tag to the Spack recipe."
     },
     {
       "pr": "key4hep/key4hep-spack#960",
       "url": "https://github.com/key4hep/key4hep-spack/pull/960",
-      "reason": "Adds k4ActsTracking v00-08 to the recipe; packaging."
+      "reason": "Adds the k4ActsTracking v00-08 tag to the Spack recipe."
     },
     {
       "pr": "key4hep/k4ActsTracking#177",
       "url": "https://github.com/key4hep/k4ActsTracking/pull/177",
-      "reason": "Fixes the ILD SET ladder pickup regex in blueprint construction; non-FCC detector."
+      "reason": "Fixes the regex that picks up ILD SET ladders; ILD-specific."
     },
     {
       "pr": "key4hep/k4Reco#82",
       "url": "https://github.com/key4hep/k4Reco/pull/82",
-      "reason": "Preserves distinct tracker hits with colliding ObjectIDs in BIB filtering utilities; lower priority, primarily Muon Collider BIB tooling."
+      "reason": "BIBUtils filters now preserve distinct tracker hits with colliding ObjectIDs and their truth links; lower priority."
     },
     {
-      "pr": "hep-fcc/FCC-config#423",
-      "url": "https://github.com/HEP-FCC/FCC-config/pull/423",
-      "reason": "ALLEGRO drops calo-cell and muon-tagger MC links when cells are not saved, avoiding dangling references; lower priority."
-    },
-    {
-      "pr": "hep-fcc/ALLEGRO#71",
+      "pr": "HEP-FCC/ALLEGRO#71",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/71",
-      "reason": "Photon/pi0 BDT training script gains input and device options plus training metadata; lower priority."
+      "reason": "The photon/pi0 BDT training script gains configurable input files and device, plus training metadata and bug fixes; analysis tooling."
     },
     {
       "pr": "AIDASoft/DD4hep#1734",
       "url": "https://github.com/AIDASoft/DD4hep/pull/1734",
-      "reason": "MultiPoleField initialises at creation, fixing a runtime-overhead regression; lower priority."
+      "reason": "MultiPoleField now initialises at object creation, fixing a runtime-overhead regression; lower priority."
     },
     {
       "pr": "AIDASoft/DD4hep#1747",
       "url": "https://github.com/AIDASoft/DD4hep/pull/1747",
-      "reason": "DDTest uses Python_EXECUTABLE to run test scripts; test infrastructure."
+      "reason": "DD4hep tests now use Python_EXECUTABLE instead of the unset PYTHON_EXECUTABLE; test infrastructure."
     },
     {
       "pr": "key4hep/key4hep-spack#958",
       "url": "https://github.com/key4hep/key4hep-spack/pull/958",
-      "reason": "Bumps free-disk-space action to 4.1.0; dependency bump."
+      "reason": "Dependabot bump of the free-disk-space action to 4.1.0."
     },
     {
       "pr": "key4hep/key4hep-spack#959",
       "url": "https://github.com/key4hep/key4hep-spack/pull/959",
-      "reason": "Bumps docker-manifest-create-action to 2.31.0; dependency bump."
+      "reason": "Dependabot bump of docker-manifest-create-action to 2.31.0."
     },
     {
       "pr": "key4hep/k4ActsTracking#167",
       "url": "https://github.com/key4hep/k4ActsTracking/pull/167",
-      "reason": "Optional mini-doublet requirement for double-layer seeding, validated on MAIA; targeted at Muon Collider."
+      "reason": "Adds an optional mini-doublet seeding requirement for double layers, targeted at MAIA (Muon Collider)."
     },
     {
       "pr": "key4hep/k4RecTracker#131",
       "url": "https://github.com/key4hep/k4RecTracker/pull/131",
-      "reason": "Adds missing fstream include for ROOT 6.42 builds; build fix."
+      "reason": "Adds a missing fstream include in DCHdigi_v01.h for ROOT 6.42 compatibility."
     },
     {
-      "pr": "hep-fcc/FCCAnalyses#593",
+      "pr": "HEP-FCC/FCCAnalyses#593",
       "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/593",
-      "reason": "Bumps FCCAnalyses version to 0.14.0; release housekeeping."
+      "reason": "Bumps the FCCAnalyses version to 0.14.0 for the release."
     },
     {
-      "pr": "hep-fcc/FCCAnalyses#589",
-      "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/589",
-      "reason": "Fixes per-jet track selection in get_V0s_jet and get_SV_jets; lower priority."
-    },
-    {
-      "pr": "hep-fcc/FCCAnalyses#588",
-      "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/588",
-      "reason": "Fixes get_PrimaryTracks and beam-spot ndf in primary vertexing; lower priority."
-    },
-    {
-      "pr": "hep-fcc/FCCAnalyses#587",
+      "pr": "HEP-FCC/FCCAnalyses#587",
       "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/587",
-      "reason": "Replaces deprecated RVersion.h include; mechanical cleanup."
+      "reason": "Replaces the deprecated RVersion.h include with ROOT/RVersion.hxx."
     },
     {
-      "pr": "hep-fcc/FCC-config#425",
+      "pr": "HEP-FCC/FCC-config#425",
       "url": "https://github.com/HEP-FCC/FCC-config/pull/425",
-      "reason": "Adds EvtGen decay files for FCNC Bs to lepton decays; lower priority."
+      "reason": "Adds EvtGen decay files for the FCNC Bs to lepton-pair decays; lower priority."
     },
     {
-      "pr": "hep-fcc/ALLEGRO#69",
+      "pr": "HEP-FCC/ALLEGRO#69",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/69",
-      "reason": "MVA cluster calibration gains CLI options, training metadata and an updated README; lower priority."
+      "reason": "MVA calibration scripts gain CLI options, an updated README and training metadata output."
     },
     {
       "pr": "key4hep/k4Opt#159",
       "url": "https://github.com/key4hep/k4Opt/pull/159",
-      "reason": "Bumps charset-normalizer to 3.5.3; dependency bump."
+      "reason": "Dependabot bump of charset-normalizer to 3.5.3."
     },
     {
       "pr": "key4hep/k4Opt#160",
       "url": "https://github.com/key4hep/k4Opt/pull/160",
-      "reason": "Bumps pyyaml to 6.0.4 in dashboard; dependency bump."
+      "reason": "Dependabot bump of pyyaml to 6.0.4 in the dashboard requirements."
     },
     {
       "pr": "key4hep/k4Opt#157",
       "url": "https://github.com/key4hep/k4Opt/pull/157",
-      "reason": "Bumps filelock to 4.3.1; dependency bump."
+      "reason": "Dependabot bump of filelock to 4.3.1."
     },
     {
       "pr": "key4hep/k4Opt#162",
       "url": "https://github.com/key4hep/k4Opt/pull/162",
-      "reason": "Bumps certifi to 2026.11.20; dependency bump."
+      "reason": "Dependabot bump of certifi to 2026.11.20."
     },
     {
       "pr": "key4hep/k4Opt#158",
       "url": "https://github.com/key4hep/k4Opt/pull/158",
-      "reason": "Bumps pyyaml to 6.0.4; dependency bump."
+      "reason": "Dependabot bump of pyyaml to 6.0.4."
     },
     {
       "pr": "key4hep/k4Opt#154",
       "url": "https://github.com/key4hep/k4Opt/pull/154",
-      "reason": "Bumps plotly to 7.2.0; dependency bump."
+      "reason": "Dependabot bump of plotly to 7.2.0."
     },
     {
       "pr": "key4hep/k4Opt#161",
       "url": "https://github.com/key4hep/k4Opt/pull/161",
-      "reason": "Bumps virtualenv to 21.15.13; dependency bump."
+      "reason": "Dependabot bump of virtualenv to 21.15.13."
     },
     {
       "pr": "key4hep/k4Opt#156",
       "url": "https://github.com/key4hep/k4Opt/pull/156",
-      "reason": "Bumps platformdirs to 4.14.8; dependency bump."
+      "reason": "Dependabot bump of platformdirs to 4.14.8."
     },
     {
       "pr": "key4hep/k4Opt#153",
       "url": "https://github.com/key4hep/k4Opt/pull/153",
-      "reason": "Bumps ruff-pre-commit to 0.17.6; dependency bump."
+      "reason": "Dependabot bump of the ruff-pre-commit hook to 0.17.6."
     },
     {
       "pr": "key4hep/k4Opt#155",
       "url": "https://github.com/key4hep/k4Opt/pull/155",
-      "reason": "Bumps packaging to 26.4; dependency bump."
+      "reason": "Dependabot bump of packaging to 26.4."
     },
     {
       "pr": "key4hep/k4SimDelphes#182",
       "url": "https://github.com/key4hep/k4SimDelphes/pull/182",
-      "reason": "Fixes REQUIRED ordering in the podio find_package call; build-system change."
+      "reason": "Fixes the REQUIRED ordering in the podio find_package call so the version is enforced."
     },
     {
       "pr": "key4hep/k4ActsTracking#166",
       "url": "https://github.com/key4hep/k4ActsTracking/pull/166",
-      "reason": "Faster CKF measurement selection via a custom track-state creator, benchmarked on MAIA; lower priority, FCC impact not demonstrated."
+      "reason": "Speeds up CKF measurement selection, motivated by MAIA (Muon Collider) tracking with full BIB."
     },
     {
       "pr": "key4hep/key4hep-images#41",
       "url": "https://github.com/key4hep/key4hep-images/pull/41",
-      "reason": "Reduces AlmaLinux and Ubuntu build image sizes; infrastructure."
+      "reason": "Reduces the size of the AlmaLinux and Ubuntu Docker build images."
     },
     {
       "pr": "key4hep/k4MLJetTagger#19",
       "url": "https://github.com/key4hep/k4MLJetTagger/pull/19",
-      "reason": "Adds missing standard headers for ROOT 6.42 builds; build fix."
+      "reason": "Adds missing standard headers in Helpers.cpp for ROOT 6.42 builds."
     },
     {
       "pr": "key4hep/k4Bench#310",
       "url": "https://github.com/key4hep/k4Bench/pull/310",
-      "reason": "Updates pymdown-extensions requirement; dependency bump."
+      "reason": "Dependabot update of the pymdown-extensions requirement in the docs."
     },
     {
-      "pr": "key4hep/key4hep-spack#957",
-      "url": "https://github.com/key4hep/key4hep-spack/pull/957",
-      "reason": "Adds clupatra 1.5, marlinreco 1.38.3 and k4rectracker 0.9.0 recipes; packaging."
-    },
-    {
-      "pr": "key4hep/key4hep-doc#179",
-      "url": "https://github.com/key4hep/key4hep-doc/pull/179",
-      "reason": "Bumps setup-uv action to 10.4.0; dependency bump."
-    },
-    {
-      "pr": "key4hep/key4hep-images#40",
-      "url": "https://github.com/key4hep/key4hep-images/pull/40",
-      "reason": "Adds openssl to the alma10 image for torch compilation; infrastructure."
-    },
-    {
-      "pr": "key4hep/k4PFHitML#10",
-      "url": "https://github.com/key4hep/k4PFHitML/pull/10",
-      "reason": "Moves HitPF truth linking into a standalone Hungarian-matching Gaudi algorithm usable on Pandora PFOs; lower priority."
-    },
-    {
-      "pr": "key4hep/DDML#38",
-      "url": "https://github.com/key4hep/DDML/pull/38",
-      "reason": "Adds an AllShowers multi-particle ML shower model framework and documentation to DDML; lower priority."
-    },
-    {
-      "pr": "key4hep/DDML#41",
-      "url": "https://github.com/key4hep/DDML/pull/41",
-      "reason": "Removes unused methods and helper structs; cleanup."
-    },
-    {
-      "pr": "key4hep/DDML#40",
-      "url": "https://github.com/key4hep/DDML/pull/40",
-      "reason": "Adds version information to CMake; build-system change."
-    },
-    {
-      "pr": "hep-fcc/FCC-config#421",
-      "url": "https://github.com/HEP-FCC/FCC-config/pull/421",
-      "reason": "ALLEGRO adds track validation comparing conformal tracks with truth-hit conformal tracks; lower priority."
-    },
-    {
-      "pr": "AIDASoft/podio#1091",
-      "url": "https://github.com/AIDASoft/podio/pull/1091",
-      "reason": "Removes redundant schema-evolution and JSON output tests; test infrastructure."
+      "pr": "HEP-FCC/FCC-config#423",
+      "url": "https://github.com/HEP-FCC/FCC-config/pull/423",
+      "reason": "ALLEGRO steering drops calo-cell and muon-tagger MC links when cells are not saved; lower priority."
     }
   ],
   "usage": {
@@ -351,12 +316,12 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "us",
-    "input_tokens": 38258,
-    "output_tokens": 9522,
-    "output_tokens_details": "OutputTokensDetails(thinking_tokens=3557)",
+    "input_tokens": 36860,
+    "output_tokens": 8426,
+    "output_tokens_details": "OutputTokensDetails(thinking_tokens=2918)",
     "server_tool_use": null,
     "service_tier": "standard",
     "speed": "standard"
   },
-  "cost_usd": 0.343472
+  "cost_usd": 0.31596
 }
