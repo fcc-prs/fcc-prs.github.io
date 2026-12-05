@@ -1,6 +1,680 @@
 {
-    "updated_at": "2026-12-04T06:43:57Z",
+    "updated_at": "2026-12-05T15:03:10Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 174,
+            "title": "Studies own the statistics: events and seed move from the problem to the study",
+            "url": "https://github.com/key4hep/k4Opt/pull/174",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-05",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A problem now defines the scientific workflow (geometry, parameters and bindings, samples and their stages, evaluators). How many events of each sample a candidate is evaluated on, and the seed of their random numbers, belong to the **study**. The same problem then serves a 200-event search and a 2000-event check of one candidate, unchanged: the groundwork for k4OptHub and for strategies that choose the statistics of an evaluation.\n\n```yaml\nproblem: problems/cld-pi0.yaml\nseed: 42                   # evaluation seed: every stage's seed derives from it\nevents: {pi0_50gev: 200}\noptimization: {...}        # optional; without it the study evaluates one candidate\n```\n\n## What changes\n\n- **Problem:** stages refuse `events` and `seed`, and the error points to the study. `Statistics`, `check_statis\u2026",
+            "diff": {
+                "additions": 3980,
+                "deletions": 1702,
+                "files": 130
+            },
+            "files": [
+                "README.md",
+                "dashboard/tables.py",
+                "docs/dashboard.md",
+                "docs/ddsim.md",
+                "docs/evaluators.md",
+                "docs/execution.md",
+                "docs/k4run.md",
+                "docs/optimization.md",
+                "docs/problem.md",
+                "docs/record.md",
+                "examples/standalone/check.yaml",
+                "examples/standalone/problem.yaml",
+                "examples/standalone/study.yaml",
+                "examples/workspace/problems/cld-ecal-bindings.yaml",
+                "examples/workspace/problems/cld-ecal-granularity.yaml",
+                "examples/workspace/problems/cld-ecal-photon-energies.yaml",
+                "examples/workspace/problems/cld-ecal-pi0-reco.yaml",
+                "examples/workspace/problems/cld-ecal-pi0-rejection.yaml",
+                "examples/workspace/problems/cld-pi0-pandora.yaml",
+                "examples/workspace/problems/cld-pi0.yaml",
+                "examples/workspace/samples/pi0.yaml",
+                "examples/workspace/studies/cld-ecal-bindings.yaml",
+                "examples/workspace/studies/cld-ecal-granularity.yaml",
+                "examples/workspace/studies/cld-ecal-photon-energies.yaml",
+                "examples/workspace/studies/cld-ecal-pi0-reco.yaml",
+                "examples/workspace/studies/cld-ecal-pi0-rejection.yaml",
+                "examples/workspace/studies/cld-pi0-check.yaml",
+                "examples/workspace/studies/cld-pi0-compass.yaml",
+                "examples/workspace/studies/cld-pi0-cost.yaml",
+                "examples/workspace/studies/cld-pi0-evolution.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 173,
+            "title": "tests: two integration tests of main that expected what no longer holds",
+            "url": "https://github.com/key4hep/k4Opt/pull/173",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-05",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The nightly integration run of main (615f06a) failed in two tests:\n\n- `test_a_grid_scans_the_cell_size_in_order_without_optuna`: since #169 `values: [5, 10]` keeps the ints, so the grid preview says `ecal_cell_size 5, 10` and the candidates are `5` and `10` (`5*mm` in the geometry). The test still expected `5.0, 10.0`.\n- `test_each_stage_says_what_it_used`: on the current nightly (ROOT 6.42.00), cling searches every library on `LD_LIBRARY_PATH` for a symbol while DDG4 parses the DD4hep headers. It reads ~2200 libraries, `.a` archives and `/usr/lib64` included, so the simulation's footprint now names `marlin` (284 packages). The footprint is right: these files were read, and the library the search settles on decides what runs. The assertion described the stack, not k4opt, and the rule it st\u2026",
+            "diff": {
+                "additions": 5,
+                "deletions": 3,
+                "files": 2
+            },
+            "files": [
+                "tests/integration/execution/test_evaluate_reco.py",
+                "tests/integration/optimization/test_optimize_cld.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 171,
+            "title": "Each optimization level has its own strategy (#95)",
+            "url": "https://github.com/key4hep/k4Opt/pull/171",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-05",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Closes #95.\n\n## What changes\n\nEach optimization level states its own strategy, with one syntax at every level:\n\n```yaml\noptimization:\n  parameters: {ecal_cell_size: {range: [2.5, 10.0]}}\n  strategy: {name: optuna, seed: 42}\n  trials: 20\n  inner:\n    parameters: {ecal_mip_threshold: {values: [0.1, 0.5, 1.0, 2.0, 4.0]}}\n    objective: pi0.resolved\n    strategy: {name: grid}          # no trials: every point of the grid\n```\n\n- `strategy: {name | implementation, seed, settings}`. `seed` belongs to k4opt and is accepted by Optuna and by strategies of one's own; a grid refuses it. Optuna's `settings: {seed}` is gone.\n- An inner level without a `strategy` inherits the level above's declaration whole, including its seed. A level that states one replaces it; settings are never merged.\n- Budgets: th\u2026",
+            "diff": {
+                "additions": 2497,
+                "deletions": 933,
+                "files": 53
+            },
+            "files": [
+                "README.md",
+                "dashboard/tables.py",
+                "docs/dashboard.md",
+                "docs/optimization.md",
+                "examples/workspace/studies/cld-ecal-bindings.yaml",
+                "examples/workspace/studies/cld-ecal-granularity.yaml",
+                "examples/workspace/studies/cld-ecal-photon-energies.yaml",
+                "examples/workspace/studies/cld-ecal-pi0-reco.yaml",
+                "examples/workspace/studies/cld-ecal-pi0-rejection.yaml",
+                "examples/workspace/studies/cld-pi0-cost.yaml",
+                "examples/workspace/studies/cld-pi0-explore.yaml",
+                "examples/workspace/studies/cld-pi0-focused.yaml",
+                "examples/workspace/studies/cld-pi0-nested.yaml",
+                "examples/workspace/studies/cld-pi0-physics.yaml",
+                "k4opt/optimization/_config.py",
+                "k4opt/optimization/_custom.py",
+                "k4opt/optimization/_grid.py",
+                "k4opt/optimization/_keep.py",
+                "k4opt/optimization/_optuna.py",
+                "k4opt/optimization/_outline.py",
+                "k4opt/optimization/_proposal.py",
+                "k4opt/optimization/_results.py",
+                "k4opt/optimization/_run.py",
+                "k4opt/optimization/_scope.py",
+                "k4opt/optimization/_show.py",
+                "k4opt/optimization/_spec.py",
+                "k4opt/optimization/_strategy.py",
+                "k4opt/optimization/_study.py",
+                "k4opt/optimization/_tree.py",
+                "k4opt/optimization/_trials.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4FWCore",
+            "num": 462,
+            "title": "Fix overlinking of libk4FWCore and add missing ROOT::MathCore to the test plugins",
+            "url": "https://github.com/key4hep/k4FWCore/pull/462",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Link the dependencies of the `k4FWCore` library as `INTERFACE`, since they are only needed by the headers and not by the library itself, and remove the ROOT libraries that are not used. `libk4FWCore.so` goes from 30 to 4 `NEEDED` entries.\n - Do not link `k4FWCorePlugins` against `ROOT::RIO` and `ROOT::Tree`, which are not used.\n - Link `k4FWCoreTestPlugins` against `ROOT::MathCore`, needed for `TRandom3`. Found when linking with `-Wl,-z,defs`:\n   ```\n   Undefined symbol TRandom3::TRandom3(unsigned int), referenced by ...\n   ```\n\nENDRELEASENOTES\n\nFound with `ldd -u`. There are many other entries reported, but most of them are false positives or come from the interface link libraries of other targets (ROOT, Gaudi, podio), so it would be hard to put a check like this in C\u2026",
+            "diff": {
+                "additions": 3,
+                "deletions": 3,
+                "files": 2
+            },
+            "files": [
+                "k4FWCore/CMakeLists.txt",
+                "test/k4FWCoreTest/CMakeLists.txt"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "It seems nothing is failing downstream because of this so I'll go ahead"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 985,
+            "title": "Bug fix in KKMCee wrapper: wrong modulo arithmetic for -t / --taudec",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/985",
+            "author": "mkazan93",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Bug fix in KKMCee wrapper: wrong modulo arithmetic for -t / --taudec",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "packages/kkmcee/KKMCee"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "Can you give a bit more context? How was this found, what is the impact (who are you?)?"
+                },
+                {
+                    "author": "mkazan93",
+                    "body": "> Can you give a bit more context? How was this found, what is the impact (who are you?)?\r\n\r\nHi, I am Michal Kazanecki, I'm working on LFV in tau decays at FCCee. I found this when tried to simulate tau->e gamma using this wrapper for KKMCee. According to documentation setting -t 161000 should give \u2026"
+                },
+                {
+                    "author": "jmcarcell",
+                    "body": "Thanks! Note that for KKMCee versions newer than 5.00.02 the wrapper installed is the one from the KKMCee sources, so in the future changes to it should go to https://github.com/key4hep/KKMCee (it's where we maintain the sources plus patches that are coming). I already opened (and merged) https://gi\u2026"
+                }
+            ],
+            "comments_total": 3,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Bench",
+            "num": 311,
+            "title": "chore(deps): update mkdocs-material requirement from >=9.8.1 to >=9.8.2",
+            "url": "https://github.com/key4hep/k4Bench/pull/311",
+            "author": "dependabot",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Updates the requirements on [mkdocs-material](https://github.com/squidfunk/mkdocs-material) to permit the latest version.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/squidfunk/mkdocs-material/releases\">mkdocs-material's releases</a>.</em></p>\n<blockquote>\n<h2>mkdocs-material-9.8.2</h2>\n<ul>\n<li>Fixed a security vulnerability in the privacy plugin (<a href=\"https://github.com/squidfunk/mkdocs-material/security/advisories/GHSA-wxw8-4jgj-q85j\">GHSA-wxw8-4jgj-q85j</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG\">mkdocs-material's changelog</a>.</em></p>\n<blockquote>\n<p>mkdocs-material-9.8.2 (2026-11-19)</p>\n<ul>\n<li>Fixed\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "docs/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 172,
+            "title": "tests: expect the last domain messages as range and values say them",
+            "url": "https://github.com/key4hep/k4Opt/pull/172",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The Pipeline on main fails in three unit tests (since #169) that still expect the old wording: 'duplicate choice', 'at least one choice', 'searched by its choices'. They now expect 'value(s)', as the messages say since #169. Test-only.",
+            "diff": {
+                "additions": 3,
+                "deletions": 3,
+                "files": 2
+            },
+            "files": [
+                "tests/unit/optimization/test_optimize.py",
+                "tests/unit/optimization/test_study_config.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 170,
+            "title": "tests: expect the domain messages as range and values say them",
+            "url": "https://github.com/key4hep/k4Opt/pull/170",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Follow-up to #169, which renamed what a domain is checked at in its messages (`at its end`, `at its value` instead of `at its bound`, `at its choice`) but left four tests matching the old wording.",
+            "diff": {
+                "additions": 8,
+                "deletions": 8,
+                "files": 4
+            },
+            "files": [
+                "tests/unit/optimization/test_study_config.py",
+                "tests/unit/problem/test_config_parameters.py",
+                "tests/unit/problem/test_config_reconstruction.py",
+                "tests/unit/problem/test_domains.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 169,
+            "title": "Studies search a parameter in a range or among values",
+            "url": "https://github.com/key4hep/k4Opt/pull/169",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A study's search domain is now written with `range` or `values`, in place of `bounds` and `choices`:\n\n```yaml\noptimization:\n  parameters:\n    ecal_cell_size:\n      range: [2.5, 10.0]\n\n  inner:\n    parameters:\n      ecal_mip_threshold:\n        values: [0.1, 0.5, 1.0, 2.0, 4.0]\n```\n\nIt reads as what it is, with no optimization term to learn, and leaves room for later keys beside it (`step`, `scale: log`).\n\n- `Domain` follows: `Domain.range` / `Domain.values`, and its JSON form `{\"range\": [...]}` / `{\"values\": [...]}`. Recorded studies with the old keys are not read (pre-release, no shim).\n- The problem's `choices:` of a categorical parameter (the values that exist) is unchanged; a study's `values:` is all of them or a subset.\n- Messages, docs, README, the example strategies (`compass.py`, `e\u2026",
+            "diff": {
+                "additions": 779,
+                "deletions": 449,
+                "files": 80
+            },
+            "files": [
+                "README.md",
+                "dashboard/tables.py",
+                "docs/execution.md",
+                "docs/k4run.md",
+                "docs/optimization.md",
+                "docs/problem.md",
+                "examples/standalone/problem.yaml",
+                "examples/standalone/study.yaml",
+                "examples/workspace/parameters/cld/geometry.yaml",
+                "examples/workspace/parameters/cld/pandora.yaml",
+                "examples/workspace/problems/cld-ecal-bindings.yaml",
+                "examples/workspace/problems/cld-ecal-granularity.yaml",
+                "examples/workspace/problems/cld-ecal-photon-energies.yaml",
+                "examples/workspace/problems/cld-ecal-pi0-reco.yaml",
+                "examples/workspace/problems/cld-ecal-pi0-rejection.yaml",
+                "examples/workspace/problems/cld-pi0-pandora.yaml",
+                "examples/workspace/problems/cld-pi0.yaml",
+                "examples/workspace/samples/pi0.yaml",
+                "examples/workspace/strategies/compass.py",
+                "examples/workspace/strategies/evolution.py",
+                "examples/workspace/studies/cld-ecal-bindings.yaml",
+                "examples/workspace/studies/cld-ecal-granularity.yaml",
+                "examples/workspace/studies/cld-ecal-photon-energies.yaml",
+                "examples/workspace/studies/cld-ecal-pi0-reco.yaml",
+                "examples/workspace/studies/cld-ecal-pi0-rejection.yaml",
+                "examples/workspace/studies/cld-pi0-compass.yaml",
+                "examples/workspace/studies/cld-pi0-cost.yaml",
+                "examples/workspace/studies/cld-pi0-evolution.yaml",
+                "examples/workspace/studies/cld-pi0-explore.yaml",
+                "examples/workspace/studies/cld-pi0-focused.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 168,
+            "title": "Problems and studies: workspace root, composable YAML, study files, criteria and domains in studies (#106)",
+            "url": "https://github.com/key4hep/k4Opt/pull/168",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Closes #106.\n\n## What changes\n\nA problem now says what can be evaluated and how it is measured. A study says what to optimize of it, and how. Running a study is execution; what it records is the results.\n\n### Problem (`k4opt.problem/v1alpha1`)\n- Parameters have a `type`, `unit`, `targets` and an optional `default`. `default: geometry` takes the value the compact XML holds at the parameter's geometry destinations (a plain `number*unit` in the parameter's unit, the same at every one), read when the problem is loaded with its geometry and recorded as a number. Where the geometry holds none (an expression, another unit, destinations that disagree), only a candidate or a study that needs the default is refused. A categorical parameter's `choices` are the values that exist. Search bounds are gon\u2026",
+            "diff": {
+                "additions": 12009,
+                "deletions": 5898,
+                "files": 216
+            },
+            "files": [
+                ".pre-commit-config.yaml",
+                "CONTRIBUTING.md",
+                "README.md",
+                "dashboard/labels.py",
+                "dashboard/study.py",
+                "dashboard/tables.py",
+                "dashboard/trial.py",
+                "dashboard/views/overview.py",
+                "dashboard/views/trade_offs.py",
+                "docs/dashboard.md",
+                "docs/evaluation.md",
+                "docs/evaluators.md",
+                "docs/execution.md",
+                "docs/geometry.md",
+                "docs/k4run.md",
+                "docs/optimization.md",
+                "docs/problem.md",
+                "docs/publication.md",
+                "docs/record.md",
+                "docs/visualization.md",
+                "examples/nested/cld-pi0-nested.yaml",
+                "examples/standalone/evaluator.py",
+                "examples/standalone/problem.yaml",
+                "examples/standalone/study.yaml",
+                "examples/workspace/.k4opt-root",
+                "examples/workspace/evaluators/calo_photon.py",
+                "examples/workspace/evaluators/ecal_channels.py",
+                "examples/workspace/evaluators/pfo_pi0.py",
+                "examples/workspace/evaluators/separation.py",
+                "examples/workspace/evaluators/shower_shape.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 167,
+            "title": "Parameters set values in XML files of a reconstruction ({file, xpath} targets)",
+            "url": "https://github.com/key4hep/k4Opt/pull/167",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Parameters can now set values in XML configuration files of a reconstruction's job directory (Pandora's settings first), as a new kind of stage target:\n\n```yaml\nparameters:\n  photon_cone_separation:\n    type: continuous\n    bounds: [50.0, 1000.0]\n    targets:\n      reconstruction:\n        file: PandoraSettingsCLD/PandoraSettingsDefault.xml\n        xpath: //algorithm[@description='PhotonClusterFormation']/ConeApproachMaxSeparation\n```\n\nA target is an element's text, or an attribute via `/@name`. It may name `samples` and mix with options in one list, and one parameter may set the geometry, options and files at once. The mechanism is generic (`Executor.editable`, `_Runner.root`): nothing Pandora-specific is in the framework.\n\n## How it works\n\n- **Model.** `FileDestination`. `configure()` wri\u2026",
+            "diff": {
+                "additions": 3845,
+                "deletions": 698,
+                "files": 52
+            },
+            "files": [
+                "CONTRIBUTING.md",
+                "docs/evaluation.md",
+                "docs/execution.md",
+                "docs/k4run.md",
+                "docs/optimization.md",
+                "docs/problem.md",
+                "docs/record.md",
+                "examples/problem/cld-pi0-pandora.yaml",
+                "k4opt/errors.py",
+                "k4opt/execution/_baseline.py",
+                "k4opt/execution/_binding.py",
+                "k4opt/execution/_command.py",
+                "k4opt/execution/_conditions.py",
+                "k4opt/execution/_preflight.py",
+                "k4opt/execution/_reconstruction.py",
+                "k4opt/execution/_session.py",
+                "k4opt/execution/_stages.py",
+                "k4opt/execution/_tasks.py",
+                "k4opt/execution/_work.py",
+                "k4opt/execution/cli.py",
+                "k4opt/geometry/materialize.py",
+                "k4opt/geometry/overrides.py",
+                "k4opt/geometry/xmlio.py",
+                "k4opt/k4run/__init__.py",
+                "k4opt/k4run/command.py",
+                "k4opt/k4run/run.py",
+                "k4opt/optimization/_identity.py",
+                "k4opt/optimization/_study.py",
+                "k4opt/problem/__init__.py",
+                "k4opt/problem/_parameters.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 166,
+            "title": "tests: faster unit runs on many cores (one test per interrupted ledger line; tmp_path removed as tests pass)",
+            "url": "https://github.com/key4hep/k4Opt/pull/166",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Unit test runs on many cores were bounded by two things. This PR removes both and changes no product code.\n\n1. **`test_interrupted_writes` ran serially within each test.**\n   - Each of its 20 main tests ran a study and its resume once per ledger line, one line after another. That took 80\u2013165 s per test, and those tests set the wall time of the whole optimization suite.\n   - Now each line is a test of its own, with the uninterrupted reference study made once per process, so xdist runs them at once.\n   - The lines are capped at 12 per study. The most any problem and strategy writes is 10, and the reference refuses more than 12.\n2. **pytest's temp-dir cleanup.**\n   - pytest keeps the last 3 runs' temporary directories and, at the start of each run, deletes the oldest one file by file. After a\u2026",
+            "diff": {
+                "additions": 96,
+                "deletions": 35,
+                "files": 2
+            },
+            "files": [
+                "pyproject.toml",
+                "tests/unit/optimization/test_interrupted_writes.py"
+            ],
+            "comments": [
+                {
+                    "author": "jbeirer",
+                    "body": "Timings on lxplus (256 cores, -n auto), measured after this change:\n- A run of two trivial tests takes 13 s, down from 28\u201342 s. What remains is starting 256 workers.\n- `test_interrupted_writes.py` alone took 147 s. Before splitting it took 110 s; split, without the retention change, it took 84\u2013110 s\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 165,
+            "title": "Structured feedback for strategies: every measurement and task of a trial, from one checked reading of its record",
+            "url": "https://github.com/key4hep/k4Opt/pull/165",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A strategy can now learn from everything an evaluation measured, not only its objectives and constraints. It reads typed, immutable measurements from `feedback.result` and does not need to open `summary.json` itself. This is roadmap PR 3, structured feedback for strategies. The data model is extended; no second feedback system is added.\n\n```python\ndef tell(self, trial, feedback):\n    result = feedback.result\n    for ref, m in result.measurements.items():  # every valid evaluation's, named by the problem or not\n        ref.label, ref.sample, ref.evaluator, m.value, m.unit, m.uncertainty\n    hits = result.measurement(\"gamma_10gev/calo.photon/simulation/ecal_barrel.fired_cells\")  # None, never 0\n    for label, task in result.tasks.items():  # how each task ended\n        task.status, task.requ\u2026",
+            "diff": {
+                "additions": 2077,
+                "deletions": 514,
+                "files": 53
+            },
+            "files": [
+                "dashboard/tables.py",
+                "docs/evaluation.md",
+                "docs/optimization.md",
+                "docs/publication.md",
+                "docs/record.md",
+                "examples/strategies/compass.py",
+                "examples/strategies/compass.yaml",
+                "k4opt/optimization/__init__.py",
+                "k4opt/optimization/_proposal.py",
+                "k4opt/optimization/_results.py",
+                "k4opt/optimization/_show.py",
+                "k4opt/optimization/_study.py",
+                "k4opt/problem/contract.py",
+                "k4opt/problem/plan.py",
+                "k4opt/publication/exposure.py",
+                "k4opt/publication/write.py",
+                "k4opt/record/__init__.py",
+                "k4opt/record/assess.py",
+                "k4opt/record/read.py",
+                "k4opt/record/results.py",
+                "k4opt/record/write.py",
+                "k4opt/visualization/graph.py",
+                "tests/integration/execution/test_evaluate_ddsim.py",
+                "tests/integration/optimization/test_optimize_cld.py",
+                "tests/support/evaluators.py",
+                "tests/support/partial.py",
+                "tests/unit/dashboard/test_tables.py",
+                "tests/unit/examples/test_compass.py",
+                "tests/unit/execution/session/test_descriptions.py",
+                "tests/unit/execution/session/test_levels.py"
+            ],
+            "comments": [
+                {
+                    "author": "jbeirer",
+                    "body": "Both reviews are addressed in `89dfd84` and `91099d9`.\n\n**Fixed**\n- **Published snapshots always read back.** `publish` now reads the snapshot back with `StudyResults.from_dict` before writing anything, so a reader such as the dashboard is never given a study it would refuse, whether it would hit th\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 164,
+            "title": "ci: required unit tests; integration shards (pytest-split) nightly and by hand",
+            "url": "https://github.com/key4hep/k4Opt/pull/164",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The `test` job runs the unit and integration tests one after the other on one runner. It took 31\u201336 min on green runs, close to its old 45 min limit, which #163 hit. This PR runs them as parallel jobs, removes no test, and makes only the unit tests required.\n\n## What changes\n\n- **Two jobs instead of one, each test job on a runner of its own:**\n  - `unit`: `tests/unit`, with `-n auto` as before.\n  - `integration (1/6)` \u2026 `integration (6/6)`: `tests/integration`, split by [pytest-split](https://github.com/jerry-git/pytest-split) into shards of about equal time, using `tests/integration/durations.json`. The number of shards is taken from the matrix (`strategy.job-total`), so it cannot drift from the list.\n- **The container setup is written once**, in `.github/scripts/pytest-in-key4hep.sh`. Bo\u2026",
+            "diff": {
+                "additions": 193,
+                "deletions": 43,
+                "files": 8
+            },
+            "files": [
+                ".github/scripts/pytest-in-key4hep.sh",
+                ".github/workflows/ci.yml",
+                ".github/workflows/dependabot-auto-merge.yml",
+                "CONTRIBUTING.md",
+                "README.md",
+                "pyproject.toml",
+                "requirements.txt",
+                "tests/integration/durations.json"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 163,
+            "title": "Strategy checkpoints: optional checkpoint()/restore() committed through the ledger",
+            "url": "https://github.com/key4hep/k4Opt/pull/163",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A strategy of one's own may keep a state its ledger's events cannot rebuild: a random number generator it draws from as it proposes, an adaptive model, an agent's memory, or a `tell` that gives another result when called again. It hands that state to the study with two optional methods, `checkpoint()` and `restore(state)`. k4opt commits the state through the ledger, so a resume restores exactly what was committed. Replay-only strategies (TPE, grid, compass) are unchanged.\n\n## Design\n\n- **Optional capability.** A strategy with both `checkpoint()` and `restore(state)` is detected by their presence (the `Checkpointing` protocol, exported for typing). `load_strategy` refuses a class with only one of them. `checkpoint()` and `exhausted` must have no side effects. k4opt makes no round-trip compa\u2026",
+            "diff": {
+                "additions": 2434,
+                "deletions": 164,
+                "files": 24
+            },
+            "files": [
+                ".github/workflows/ci.yml",
+                "docs/optimization.md",
+                "docs/publication.md",
+                "examples/strategies/evolution.py",
+                "examples/strategies/evolution.yaml",
+                "k4opt/jsonio.py",
+                "k4opt/optimization/__init__.py",
+                "k4opt/optimization/_checkpoint.py",
+                "k4opt/optimization/_custom.py",
+                "k4opt/optimization/_keep.py",
+                "k4opt/optimization/_ledger.py",
+                "k4opt/optimization/_proposal.py",
+                "k4opt/optimization/_run.py",
+                "k4opt/optimization/_study.py",
+                "k4opt/optimization/_tree.py",
+                "k4opt/optimization/_trials.py",
+                "tests/unit/examples/test_evolution.py",
+                "tests/unit/optimization/conftest.py",
+                "tests/unit/optimization/test_checkpoint.py",
+                "tests/unit/optimization/test_interrupted_writes.py",
+                "tests/unit/optimization/test_ledger.py",
+                "tests/unit/optimization/test_resume.py",
+                "tests/unit/publication/test_publish.py",
+                "tests/unit/test_jsonio.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "KKMCee",
+            "num": 4,
+            "title": "Fix the modulo arithmetic for -t / --taudec in the KKMCee wrapper",
+            "url": "https://github.com/key4hep/KKMCee/pull/4",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "With `-t t1*1000+t2`, `Jak2` was computed as `taudec/1000` (i.e. t1) instead of `taudec%1000`, so the decay channels were wrong. Same fix as in https://github.com/key4hep/key4hep-spack/pull/985.",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "ProdRun/workKKMCee/KKMCee"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1743,
+            "title": "fix(DDG4): run number of HepMC3 input events from the Geant4 run",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1743",
+            "author": "kjvbrt",
+            "mergedAt": "2026-12-04",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- HEPMC3FileReader: set the run number of the event parameters to the Geant4 run ID, as HepMC3 events have no run number. Before, the default -1 was written (`4294967295` in the EDM4hep `EventHeader`, `-1` in LCIO).\n- Add the test `t_ddsim_hepmc_run_number` checking the run number of the HepMC3 input output.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 68,
+                "deletions": 0,
+                "files": 4
+            },
+            "files": [
+                "DDG4/hepmc/HepMC3FileReader.cpp",
+                "DDG4/src/RunParameters.cpp",
+                "DDTest/CMakeLists.txt",
+                "DDTest/python/check_run_number.py"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u20021d 3h 15m 2s \u23f1\ufe0f\n\u2007\u2008382 tests\u2003\u2007\u2008382 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008373 runs\u200a\u20033\u2008373 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit e360d97d.\n\n[test-results]:data:application/gzip;base64,H4sIAEWCEmsC/12MSw7CIBQAr9KwdvEA5eNlDOWTENti+Kwa7y6ShqLLmUlmR84vNqH7hMVlQqn4fJIpUWUftspSYCBV1Zq/nYpOj1S0/ldP/\u2026"
+                },
+                {
+                    "author": "andresailer",
+                    "body": "Why add this to the event parameters and not the run parameters?"
+                },
+                {
+                    "author": "kjvbrt",
+                    "body": "> Why add this to the event parameters and not the run parameters?\n\nThat seemed like the direct fix scoped to the HEPMC3FileReader. Would you prefer using run parameters as a central place for storing run number?"
+                },
+                {
+                    "author": "andresailer",
+                    "body": "Please add the call to setRunNumber in the ingestRunParameters function as well."
+                },
+                {
+                    "author": "kjvbrt",
+                    "body": "Done"
+                }
+            ],
+            "comments_total": 5,
+            "reviews": [],
+            "reviews_total": 2
+        },
         {
             "org": "key4hep",
             "repo": "key4hep-spack",
@@ -1204,7 +1878,7 @@
                 },
                 {
                     "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-01..2026-12-02 -->\n<!-- k4bench-blame-facts:3f84285ad33f9d2d -->\n<!-- k4bench-blame-cumulative:v2 eNrNnV1P20gYhf9LrskqGXdRuSyBbZDokiVsq92qspwwAgvHjuyEdv_9GkJMnG_bM_O8N1VLJc6TOccfiTPn_f699en6-vLz7Y2fdP3nzofWSevXx1P_9ENbR2fth_G4e9pOprP8x1kYP0Ta122_2_msv-Y_i\u2026"
+                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-01..2026-12-02 -->\n<!-- k4bench-blame-facts:558f4339f3d96da7 -->\n<!-- k4bench-blame-cumulative:v2 eNrNnVtPG0kQhf8Lz7CyewhKHhOHzSCRhcVsot0osoxpgYXtsWZMsvvvd4gT4yu2u6v6q5co4SHno0_N9Nzq1JcvB2_Pz08_XF10imbnW-P44PDg39cnnZPjIz94c3TX6zVPjorxpP5x1R_dDXzHH3WajQ_-U\u2026"
                 }
             ],
             "comments_total": 5,
@@ -2067,229 +2741,6 @@
             "comments_total": 0,
             "reviews": [],
             "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4SimDelphes",
-            "num": 182,
-            "title": "Fix order of REQUIRED in podio find_package",
-            "url": "https://github.com/key4hep/k4SimDelphes/pull/182",
-            "author": "tmadlener",
-            "mergedAt": "2026-11-27",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Make sure that podio version is properly enforced\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "CMakeLists.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4ActsTracking",
-            "num": 166,
-            "title": "Faster CKF measurement selection",
-            "url": "https://github.com/key4hep/k4ActsTracking/pull/166",
-            "author": "jburzy",
-            "mergedAt": "2026-11-27",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "This PR speeds up the CKF track finding in `CKFTrackingAlg` \r\n\r\n`SelectingTrackStateCreator` replaces `Acts::TrackStateCreator` with `Acts::MeasurementSelector` as the CKF track state creator. It computes the chi2 of each measurement on a surface directly from the `MeasurementContainer` and creates track states only for the selected measurements. The ACTS creator allocates and calibrates a track state for every measurement on the surface before selecting. The cuts are the existing `CKF_Chi2CutOff`, `CKF_Chi2CutOffOutlier` and `CKF_NumMeasurementsCutOff`. The new property `CKF_SelectBeforeCreate` (default `true`) switches back to the ACTS creator when set to `false`.\r\n\r\nOutput tracks are unaffected and CKF time is reduced by a factor of 5 for MAIA tracking with full BIB. \r\n\r\n\r\nBEGINRELEASEN\u2026",
-            "diff": {
-                "additions": 207,
-                "deletions": 20,
-                "files": 2
-            },
-            "files": [
-                "k4ActsTracking/include/k4ActsTracking/CKFRunner.hxx",
-                "k4ActsTracking/include/k4ActsTracking/SelectingTrackStateCreator.hxx"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "Can `Acts::TrackStateCreator`  be sped up instead or why is it slower?"
-                },
-                {
-                    "author": "jburzy",
-                    "body": "> Can `Acts::TrackStateCreator` be sped up instead or why is it slower?\r\n\r\nThe ACTS creator is slow because it adds a track state to the trajectory and calibrates it for every measurement on the surface, then computes the chi2 and selects, and then copies the selected ones into new track states. It \u2026"
-                },
-                {
-                    "author": "paulgessinger",
-                    "body": "The \"simple\" mode in ACTS indeed runs the calibration on all measurements and then uses a single track state based interface to evaluate them. We identified this as being a lot of work, mostly depending on your occupancy.\n\nThere's an open PR https://github.com/acts-project/acts/pull/5849 to switch t\u2026"
-                },
-                {
-                    "author": "jburzy",
-                    "body": "> The \"simple\" mode in ACTS indeed runs the calibration on all measurements and then uses a single track state based interface to evaluate them. We identified this as being a lot of work, mostly depending on your occupancy.\r\n> \r\n> There's an open PR [acts-project/acts#5849](https://github.com/acts-p\u2026"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "From a timeline perspective, does it make sense to put this in as-is and then move to the CRTP based upstream implementation later. Or can we just wait for that and directly go to that (resp. drop many things here again as that already does the \"interesting\" bits for us, IIUC)?\n\nIf https://github.co\u2026"
-                },
-                {
-                    "author": "madbaron",
-                    "body": "> From a timeline perspective, does it make sense to put this in as-is and then move to the CRTP based upstream implementation later. Or can we just wait for that and directly go to that (resp. drop many things here again as that already does the \"interesting\" bits for us, IIUC)?\n> \n> If [acts-proje\u2026"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "OK. Giving people a chance to object, but if there is nothing, I will merge later today."
-                }
-            ],
-            "comments_total": 7,
-            "reviews": [
-                {
-                    "author": "tmadlener",
-                    "state": "COMMENTED",
-                    "body": "Generally looks good to me, a few minor-ish questions inline.\n\n@jbeirer do we have anything running in k4-bench already for CLD such that we could also get an estimate of the performance gains for CLD from this for (essentially) free?"
-                }
-            ],
-            "reviews_total": 11
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-images",
-            "num": 41,
-            "title": "Reduce the size of the AlmaLinux 9/10 and Ubuntu 24/26 images",
-            "url": "https://github.com/key4hep/key4hep-images/pull/41",
-            "author": "jmcarcell",
-            "mergedAt": "2026-11-27",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "- Reduce the size of the AlmaLinux 9 and 10 images: build in a stage and copy the result into an empty image, so the files overwritten by `dnf update` and the removed packages are no longer kept in the base layer. Don't install documentation or translations other than English. Remove NetworkManager and kexec-tools in AlmaLinux 9, and kbd in both.\n- Keep `llvm-libs` in the AlmaLinux images and add `libXpm` (and `libXft` for AlmaLinux 10) so that ROOT and Geant4 OpenGL visualization work.\n- Use `--no-install-recommends` in the Ubuntu 24 and 26 images, and explicitly install the packages that were only there as recommends and are still needed (`gnupg`, `openssh-client`, `less`, and `zlib1g-dev` and `libexpat1-dev` for Ubuntu 24). Add `libxpm4` to the Ubuntu 26 image for ROOT's X11 graphics.\n-\u2026",
-            "diff": {
-                "additions": 40,
-                "deletions": 15,
-                "files": 4
-            },
-            "files": [
-                "Docker/alma10/alma10-build/Dockerfile",
-                "Docker/alma9/alma9-build/Dockerfile",
-                "Docker/ubuntu24/ubuntu24-build/Dockerfile",
-                "Docker/ubuntu26/ubuntu26-build/Dockerfile"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4MLJetTagger",
-            "num": 19,
-            "title": "Include missing standard headers in Helpers.cpp",
-            "url": "https://github.com/key4hep/k4MLJetTagger/pull/19",
-            "author": "jmcarcell",
-            "mergedAt": "2026-11-27",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Include `<fstream>`, `<iostream>` and `<stdexcept>` in `Helpers.cpp`, fixing the build with newer ROOT (6.42.0) that no longer provide `<fstream>` transitively.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "k4MLJetTagger/src/components/Helpers.cpp"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 310,
-            "title": "chore(deps): update pymdown-extensions requirement from >=13.1 to >=13.1.2",
-            "url": "https://github.com/key4hep/k4Bench/pull/310",
-            "author": "dependabot",
-            "mergedAt": "2026-11-27",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Updates the requirements on [pymdown-extensions](https://github.com/facelessuser/pymdown-extensions) to permit the latest version.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/facelessuser/pymdown-extensions/releases\">pymdown-extensions's releases</a>.</em></p>\n<blockquote>\n<h2>13.1.2</h2>\n<ul>\n<li><strong>FIX</strong>: MagicLink: Fix issue were new URL parser can consume Python Markdown placeholders unexpectedly (<a href=\"https://redirect.github.com/facelessuser/pymdown-extensions/issues/3062\">#3062</a>).</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/facelessuser/pymdown-extensions/commit/dddbccdf7c1a6b33557ab3603a5b36932c1166f4\"><code>dddbccd</code></a> Fix spelling</li>\n<li><a h\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "docs/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 591,
-            "title": "Support ROOT 6.42 in TMVAHelper",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/591",
-            "author": "jmcarcell",
-            "mergedAt": "2026-11-27",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "ROOT 6.42 removed the `TMVA::Experimental::RBDT(key, filename)` constructor and ROOT I/O for `RBDT` (together with `TMVA.Experimental.SaveXGBoost`), so `TMVAHelper` no longer compiles:\n\n```\naddons/TMVAHelper/src/TMVAHelper.cc:16:72: error: no matching function for call to 'TMVA::Experimental::RBDT::RBDT(const std::string&, const std::string&)'\n```\n\nWith ROOT >= 6.42, `tmva_helper_xgb` now builds the model with `RBDT::LoadXGBoost(filename)`, where `filename` is an XGBoost model saved in its JSON format (`Booster.save_model(\"model.json\")`); `name` is not used in that case. Older ROOT versions keep the current behaviour.",
-            "diff": {
-                "additions": 5,
-                "deletions": 2,
-                "files": 1
-            },
-            "files": [
-                "addons/TMVAHelper/src/TMVAHelper.cc"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCC-config",
-            "num": 423,
-            "title": "[ALLEGRO] Drop `CaloHitMCLinks` and muon tagger cells when cells are dropped",
-            "url": "https://github.com/HEP-FCC/FCC-config/pull/423",
-            "author": "jacofan",
-            "mergedAt": "2026-11-27",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "When `--saveCells False` (default), links between calo cells and MC particles are currently stored in the output file. Since the former collection is not saved, the `from` reference is invalid. With the change, if cells are not saved, links are not stored in the output file.\r\n\r\nSame happens for muon tagger cells when muon reconstruction is on, now fixed",
-            "diff": {
-                "additions": 6,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "FCCee/FullSim/ALLEGRO/ALLEGRO_common/run_digi_reco_common.py"
-            ],
-            "comments": [
-                {
-                    "author": "giovannimarchiori",
-                    "body": "@jacofan I think I had commented on this PR but I don't see them - probably not saved\r\n\r\nI was proposing that you move your change a bit below, in the part where we drop the links, close to io_svc.outputCommands.append(\"drop *SimCaloHitLinks\")\r\n\r\nand that you also fix the fact that the muon tagger b\u2026"
-                },
-                {
-                    "author": "jacofan",
-                    "body": "Ciao @giovannimarchiori, done"
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "Good, thanks!"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [],
-            "reviews_total": 1
         }
     ]
 }
