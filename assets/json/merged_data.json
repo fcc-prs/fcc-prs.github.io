@@ -1,6 +1,226 @@
 {
-    "updated_at": "2026-12-06T15:02:08Z",
+    "updated_at": "2026-12-07T18:06:09Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 986,
+            "title": "Add k4simdelphes 00-10",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/986",
+            "author": "key4hep-spack-bot",
+            "mergedAt": "2026-12-07",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "Add k4simdelphes 00-10",
+            "diff": {
+                "additions": 4,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "packages/k4simdelphes/package.py"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "This is missing a dependency with k4Gen"
+                },
+                {
+                    "author": "tmadlener",
+                    "body": "Ah yes, true. That should be for running the tests only though, right?"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4CEDViewer",
+            "num": 7,
+            "title": "Rename getPhi to getIPhi",
+            "url": "https://github.com/key4hep/k4CEDViewer/pull/7",
+            "author": "apausa",
+            "mergedAt": "2026-12-07",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Rename getPhi to getIPhi\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 2,
+                "deletions": 2,
+                "files": 2
+            },
+            "files": [
+                "k4CEDViewer/src/components/DrawClusters.cpp",
+                "k4CEDViewer/src/components/DrawReconstructedParticles.cpp"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "podio",
+            "num": 1092,
+            "title": "Ignore cppyy members in pylint",
+            "url": "https://github.com/AIDASoft/podio/pull/1092",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-07",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Add `cppyy` to the modules ignored by pylint for member checks. With ROOT 6.42, `cppyy` is an alias of `cppjit` and pylint can't find its members:\n  ```\n  python/podio/pythonizations/utils/pythonizer.py:57: [E1101(no-member), Pythonizer.register] Module 'cppyy' has no 'py' member\n  python/podio/test_CodeGen.py:120: [E1101(no-member), HashTest.test_hash] Module 'cppyy' has no 'gbl' member\n  ```\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/scripts/pylint.rc"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "key4hep",
+            "repo": "EDM4hep",
+            "num": 565,
+            "title": "Do not link edm4hepRDF against ROOT::Physics",
+            "url": "https://github.com/key4hep/EDM4hep/pull/565",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-06",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Do not link `edm4hepRDF` against `ROOT::Physics`, which is not used (and brings in `GenVector`, `Matrix` and `MathCore`).\n\nENDRELEASENOTES\n\nFound with `ldd -u`. There are other entries reported, but they are false positives or come from the interface link libraries of the ROOT targets, so it would be hard to put a check like this in CI.",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "utils/CMakeLists.txt"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "downstream build didn't fail because of this, so it looks safe"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 202,
+            "title": "Docs footer: pinned on laptops and larger only, styled like the header",
+            "url": "https://github.com/key4hep/k4Opt/pull/202",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-06",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Follow-up to #201.\n\n- The footer bar is pinned to the bottom of the window only from 1220 px wide (the width at which the navigation sidebar appears), so laptops and larger screens. On tablets and phones it sits at the end of the page again, in the theme's layout, and no longer takes screen space.\n- The bar is styled like the header: translucent and blurred, with a hairline edge.\n\nChecked with `zensical build --strict` and screenshots at 1440, 1280 and 390 px wide, light and dark.",
+            "diff": {
+                "additions": 31,
+                "deletions": 34,
+                "files": 1
+            },
+            "files": [
+                "docs/stylesheets/extra.css"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 201,
+            "title": "Docs footer: credit line centred, pinned to the bottom",
+            "url": "https://github.com/key4hep/k4Opt/pull/201",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-06",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "- The footer bar stays at the bottom of the window. Page content, the Previous/Next links, the end of the navigation sidebar and the floating buttons (back to top, table of contents on phones) keep clear of it.\n- \"Created by Joshua Falco Beirer (CERN)\" sits in the middle of the bar, between the copyright and the GitHub link; on narrow screens it goes below the copyright.\n- \"Made with Zensical\" is switched off (`extra: generator: false`).\n\nChecked with `zensical build --strict` and screenshots at 1440, 900 and 390 px wide, light and dark.",
+            "diff": {
+                "additions": 63,
+                "deletions": 2,
+                "files": 2
+            },
+            "files": [
+                "docs/stylesheets/extra.css",
+                "mkdocs.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 200,
+            "title": "setup.sh: the LCG nightly, another build sourced before it",
+            "url": "https://github.com/key4hep/k4Opt/pull/200",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-06",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "`setup.sh` chose between the Spack releases and dated Spack nightlies with `KEY4HEP_VERSION`. Those are no longer the current builds, and Key4hep's setup now warns that `--spack` will soon fail. The current builds are the LCG views, which `KEY4HEP_VERSION` could not select.\n\n- `setup.sh` sources the current LCG nightly, as k4OptHub's `setup.sh` does. Another build, for example a weekday's, is sourced before it:\n  ```bash\n  source /cvmfs/sw-nightlies.hsf.org/key4hep/setup.sh -r Fri\n  source setup.sh\n  ```\n  Checked on lxplus: `k4opt software show` then reports `LCG devkey-head, built Fri Dec 4`.\n- The `$K4GEO` hint names a weekday's build instead of a Spack date.\n- *Installation* says that the nightly cannot be pinned, and shows how to use another weekday's build or a tagged release.\n\n**Pin\u2026",
+            "diff": {
+                "additions": 36,
+                "deletions": 14,
+                "files": 2
+            },
+            "files": [
+                "docs/getting-started/installation.md",
+                "setup.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 199,
+            "title": "Shorter CLI help, study show counts what a rerun needs, Pandora example note",
+            "url": "https://github.com/key4hep/k4Opt/pull/199",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-06",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Three small fixes from the open issues.\n\n**CLI help texts (#193).** `k4opt geometry` and `geometry inspect` have descriptions, and `inspect --format` has a help text. The help texts of `evaluate`/`optimize` `--evaluator`, `--input`, `--reuse` and `--workers` are one line each. The details they held are now in the guides: `--evaluator` in the problem reference, `--input` in *Write an evaluator*, `--workers inline` in *Run large studies*. `--reuse` was already covered in *Reuse*. `docs/reference/cli.md` is regenerated.\n\n**`study show` (#191).** What a rerun needs is now one line: the number of requirements, counted by kind (`N: 1 base, 1 k4opt, 1 evaluator, ... input (each listed with --needs)`). A requirement found gone or altered is still listed in full below that line, since it explains t\u2026",
+            "diff": {
+                "additions": 124,
+                "deletions": 62,
+                "files": 12
+            },
+            "files": [
+                "docs/guides/inspect-results.md",
+                "docs/guides/large-studies.md",
+                "docs/guides/write-an-evaluator.md",
+                "docs/reference/cli.md",
+                "docs/reference/problem.md",
+                "examples/workspace/problems/cld-pi0-pandora.yaml",
+                "examples/workspace/studies/cld-pi0-pandora.yaml",
+                "k4opt/geometry/cli.py",
+                "k4opt/optimization/_show.py",
+                "k4opt/optimization/cli.py",
+                "tests/unit/optimization/test_cli.py",
+                "tests/unit/optimization/test_render.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4Opt",
@@ -137,6 +357,32 @@
                 "tests/unit/execution/session/test_records.py",
                 "tests/unit/execution/session/test_samples.py",
                 "tests/unit/execution/session/test_session.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 8,
+            "title": "setup.sh: source Key4hep's current LCG build instead of the Spack release 2026-04-08",
+            "url": "https://github.com/key4hep/k4OptHub/pull/8",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-06",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Closes #7.\n\n`setup.sh` pinned the Spack release 2026-04-08, which lacks newer geometries such as `CLD_o2_v09`. Key4hep's current builds are LCG views, and none of them can be pinned:\n\n- the LCG nightlies (`devkey-head`, `devkey`) exist only as weekday slots (`Mon`\u2026`Sat`), each overwritten a week later;\n- no stable LCG release ships k4geo (checked LCG_110a);\n- the dated Spack nightlies are no longer built, and `sw-nightlies` prunes old dates.\n\nSo `setup.sh` now sources Key4hep's current build, like k4Opt's `setup.sh`: the LCG `devkey-head` view on AlmaLinux 9/10. What the studies are validated with is the pinned k4opt (`requirements.txt`) and the current build, which the nightly CI checks. k4opt records the build each run ran on (`k4opt.software`), so a result can still be traced to its bui\u2026",
+            "diff": {
+                "additions": 16,
+                "deletions": 27,
+                "files": 3
+            },
+            "files": [
+                ".github/workflows/ci.yml",
+                "requirements.txt",
+                "setup.sh"
             ],
             "comments": [],
             "comments_total": 0,
@@ -2687,7 +2933,7 @@
                 },
                 {
                     "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-01..2026-12-02 -->\n<!-- k4bench-blame-facts:8e5f08433acf046d -->\n<!-- k4bench-blame-cumulative:v2 eNrNnVtP21gUhf8LzzACm6L2saRMjUQHhtBWM1UVhXAEEUkc2aHt_PsxTRtyj33O3vs7L1XLQ9fHWct37-UvX_beXlycvb--7ORHnW-Hx3v7ez9en3ROjg_c4M3Bfa93dHKQjyfVj8v-6H7gOu6gc3T43n2qf\u2026"
+                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-01..2026-12-02 -->\n<!-- k4bench-blame-facts:29352d32e2b13ec1 -->\n<!-- k4bench-blame-cumulative:v2 eNrNnVtP21gUhf8LzzAKdovax5IyNRIdGMK0mqkqK4QjiEjiyA7tzL8f07Qh9zjn7L2_81K1PHR9nLV8917-8uXg3cXF2Yfry7w4zr-1Xh0cHvz75iQ_eXXkBm-P7nu945OjYjypf1z1R_cDl7uj_Lj1wX2qf\u2026"
                 }
             ],
             "comments_total": 5,
@@ -2842,7 +3088,7 @@
                 },
                 {
                     "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 suite=reco window=2026-11-26..2026-12-01 -->\n<!-- k4bench-blame-facts:dfc8f37b7b1efe13 -->\n<!-- k4bench-blame-cumulative:v2 eNrNkt9LwzAQgP-XPDeShK2sj1J1CAVF1AfHONLunME0KUns1L_ekzGmzA3U4XwJuYPj--7HZMKOq-p0fHUBXkEvJMvY8yiHfMDRFnzeNDLnvkuUjsbNLQJykGKMt5SpdURrHNK3Re0gmRYhUs\u2026"
+                    "body": "<!-- k4bench-blame-comment:v1 suite=reco window=2026-11-26..2026-12-01 -->\n<!-- k4bench-blame-facts:bab5012f63b44e17 -->\n<!-- k4bench-blame-cumulative:v2 eNrNkm1LwzAQgP9LPjfSBg3tR6k6hIIi0w-OcaTdOYN5KWns1F_vyRhTygabw_kl5A6O57mXyYSdV9Xl6O4GvIA-zVjC3nIJ8pSjKfi8aTLJfRsp3Wk3NwjIIUtH-ECZWnVotEP6WlQOorYIHU\u2026"
                 }
             ],
             "comments_total": 3,
@@ -2859,188 +3105,6 @@
                 }
             ],
             "reviews_total": 4
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 958,
-            "title": "Bump endersonmenezes/free-disk-space from 4.0.2 to 4.1.0",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/958",
-            "author": "dependabot",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "jmcarcell",
-            "labels": [
-                "dependencies",
-                "github_actions"
-            ],
-            "body": "Bumps [endersonmenezes/free-disk-space](https://github.com/endersonmenezes/free-disk-space) from 4.0.2 to 4.1.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/endersonmenezes/free-disk-space/releases\">endersonmenezes/free-disk-space's releases</a>.</em></p>\n<blockquote>\n<h2>v4.1.0</h2>\n<p><strong>Added:</strong></p>\n<ul>\n<li>\ud83d\udd12 Add optional <code>rmz_sha256</code> input for explicit checksum verification of custom rmz versions and overrides</li>\n</ul>\n<p><strong>Changed:</strong></p>\n<ul>\n<li>\u2b06\ufe0f Upgrade the default <code>rmz</code> version from 3.2.0 to 3.2.1 while retaining pinned checksums for both versions</li>\n<li>\u26a0\ufe0f Return status 1 when the temporary <code>bc</code> directory or helper cannot be created, making setup failures visible instead\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/docker-build-push-template.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 959,
-            "title": "Bump int128/docker-manifest-create-action from 2.30.0 to 2.31.0",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/959",
-            "author": "dependabot",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "jmcarcell",
-            "labels": [
-                "dependencies",
-                "github_actions"
-            ],
-            "body": "Bumps [int128/docker-manifest-create-action](https://github.com/int128/docker-manifest-create-action) from 2.30.0 to 2.31.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/int128/docker-manifest-create-action/releases\">int128/docker-manifest-create-action's releases</a>.</em></p>\n<blockquote>\n<h2>v2.31.0</h2>\n<pre lang=\"yaml\"><code>uses: int128/docker-manifest-create-action@3017ee3111145ac278bd27bf53b934f73def55af # v2.31.0\n</code></pre>\n<h2>What's Changed</h2>\n<ul>\n<li>chore(deps): update int128/release-typescript-action action to v1.88.0 by <a href=\"https://github.com/renovate\"><code>@\u200brenovate</code></a>[bot] in <a href=\"https://redirect.github.com/int128/docker-manifest-create-action/pull/1282\">int128/docker-manifest-create-action#1282</a></l\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/image-template.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4SimDelphes",
-            "num": 179,
-            "title": "Fix/mc mother daughter relations",
-            "url": "https://github.com/key4hep/k4SimDelphes/pull/179",
-            "author": "davidlange6",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "Combines #173 and #177, which overlap in the mother / daughter handling. Fixes #164.\n  \n  - Output (setMotherDaughterRelations, from #177): the relations are now built for the whole collection at once. A relation is only kept if both sides reference each other, the daughter references the mother explicitly, or the daughter has no mothers. This handles the ranges that HEPEVT, Pythia8 and the Delphes HepMC readers cannot represent exactly.\n  - Input (convertToDelphesArrays, from #173): M1/M2/D1/D2 are now set from the MCParticle relations (Pythia conventions), which Delphes modules such as TauTagging and JetFlavorAssociation need. Each particle's daughters are stored contiguously.\n  \n  With 2000 Whizard + Pythia6 e+e- \u2192 \u03bd\u03bd\u0304H(bb\u0304) events:\n  - the standalone STDHEP and HepMC3 outputs go from i\u2026",
-            "diff": {
-                "additions": 1059,
-                "deletions": 91,
-                "files": 7
-            },
-            "files": [
-                "CMakeLists.txt",
-                "converter/include/k4SimDelphes/DelphesEDM4HepConverter.h",
-                "converter/include/k4SimDelphes/k4GenParticlesDelphesConverter.h",
-                "converter/src/DelphesEDM4HepConverter.cc",
-                "tests/src/compare_delphes_converter_outputs.cpp",
-                "tests/unittests/CMakeLists.txt",
-                "tests/unittests/tests_edm4hepdelphesconverter.cpp"
-            ],
-            "comments": [
-                {
-                    "author": "tmadlener",
-                    "body": "I *think* the Ubuntu26 test failures should be fixed with the bump of the Catch2 version as well as ensuring that it actually uses the library we built instead of falling back to one from the environment during tests.\n\nStill have to look at the rest."
-                },
-                {
-                    "author": "davidlange6",
-                    "body": "Addressed in 0c7575f:\r\n  \r\n  1. Roundtrip adds relations. Agreed. Some relations can't be stored exactly in the Delphes index pairs, so decoding the indices alone can't make the roundtrip exact. In framework mode the converter now gets the input MCParticles from the externalMCParticles map and copie\u2026"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "Claude is still complaining about a few things, but I made it run a few examples on some physics cases to see whether those are actually relevant. Everything seems to work there, so my suggestion for this would be to merge this as it is, as the concerns seem mostly relevant for broken or very strang\u2026"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [
-                {
-                    "author": "tmadlener",
-                    "state": "COMMENTED",
-                    "body": "I let Claude do a first pass to see what it finds. I did some very cursory filtering and I think some of them do not directly apply. First iteration had a few performance concerns that I think mainly apply to potential hadron collision environments. Specifically prompting it to review this under lep\u2026"
-                }
-            ],
-            "reviews_total": 6
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Gen",
-            "num": 75,
-            "title": "PythiaInterface: store the weight names in the HepMC3 run info",
-            "url": "https://github.com/key4hep/k4Gen/pull/75",
-            "author": "kjvbrt",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "Hi,\n\n`PythiaInterface` already fills all event weights into the HepMC3 event, but without their names. This PR adds them alongside the Pythia version info.\n\nBEGINRELEASENOTES\n- PythiaInterface: store the event weight names and the Pythia8 version in the HepMC3 run info\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 19,
-                "deletions": 1,
-                "files": 2
-            },
-            "files": [
-                "k4Gen/src/components/PythiaInterface.cpp",
-                "k4Gen/src/components/PythiaInterface.h"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4ActsTracking",
-            "num": 167,
-            "title": "Optional mini-doublet requirement for seeding on double layers",
-            "url": "https://github.com/key4hep/k4ActsTracking/pull/167",
-            "author": "jburzy",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "Adds an optional requirement in `CKFTrackingAlg` which keeps a seeding space point on a double layer only if a hit on the other sensor forms a mini-doublet with it, pointing to the luminous region and consistent with pT above `MiniDoublet_PtMin`. Configured with `MiniDoublet_Layers` (`\"<seeding sensors>;<partner sensors>\"` entries). Empty by default, which leaves the seeding unchanged.\r\n\r\nOn MAIA with full BIB this gives 6 times fewer seeds at the same seed efficiency.\r\n\r\nBEGINRELEASENOTES\r\n- Add an optional mini-doublet requirement for seeding space points on double layers (`MiniDoublet_Layers`)\r\n\r\nENDRELEASENOTES",
-            "diff": {
-                "additions": 149,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "k4ActsTracking/src/components/CKFTrackingAlg.cpp"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "tmadlener",
-                    "state": "COMMENTED",
-                    "body": "I have a few more very minor things. The main points to fix would be to give some of the magic constants some names (or at least a comment) as to why they were chosen such."
-                }
-            ],
-            "reviews_total": 12
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4RecTracker",
-            "num": 131,
-            "title": "Add missing include <fstream> in DCHdigi_v01.h",
-            "url": "https://github.com/key4hep/k4RecTracker/pull/131",
-            "author": "jmcarcell",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Add missing `#include <fstream>` in `DCHdigi_v01.h`, needed for `std::ifstream`. It was previously included transitively through ROOT, which no longer happens with ROOT 6.42.0.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 1,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "WireTrackerDigi/include/DCHdigi_v01.h"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
         },
         {
             "org": "key4hep",
@@ -3072,212 +3136,6 @@
                 }
             ],
             "comments_total": 2,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 593,
-            "title": "Bump version to 0.14.0",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/593",
-            "author": "kjvbrt",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "bndikt",
-            "labels": [],
-            "body": "Prepares the v0.14.0 release.",
-            "diff": {
-                "additions": 15,
-                "deletions": 15,
-                "files": 15
-            },
-            "files": [
-                "CMakeLists.txt",
-                "bin/fccanalysis",
-                "man/man1/fccanalysis-build.1",
-                "man/man1/fccanalysis-combine.1",
-                "man/man1/fccanalysis-final.1",
-                "man/man1/fccanalysis-pin.1",
-                "man/man1/fccanalysis-plots.1",
-                "man/man1/fccanalysis-run.1",
-                "man/man1/fccanalysis-submit.1",
-                "man/man1/fccanalysis-test.1",
-                "man/man1/fccanalysis.1",
-                "man/man7/fccanalysis-combine-script.7",
-                "man/man7/fccanalysis-final-script.7",
-                "man/man7/fccanalysis-plots-script.7",
-                "man/man7/fccanalysis-script.7"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 590,
-            "title": "Vertexing: fix out-of-bounds reads, uninitialised fields, the SV pointing angle and fits with a dropped track",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/590",
-            "author": "kjvbrt",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "bndikt",
-            "labels": [],
-            "body": "Port of #564 from `pre-edm4hep1` (original author @defranchis). The `get_relTheta_SV`/`get_relPhi_SV` changes were adapted to the `std::size_t` loop variables on `master`.\n\nSee #564 for the details",
-            "diff": {
-                "additions": 61,
-                "deletions": 9,
-                "files": 4
-            },
-            "files": [
-                "analyzers/dataframe/FCCAnalyses/VertexFinderLCFIPlus.h",
-                "analyzers/dataframe/FCCAnalyses/VertexingUtils.h",
-                "analyzers/dataframe/src/VertexFinderLCFIPlus.cc",
-                "analyzers/dataframe/src/VertexingUtils.cc"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 589,
-            "title": "Vertexing: fix the per-jet track selection of get_V0s_jet and get_SV_jets",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/589",
-            "author": "kjvbrt",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "bndikt",
-            "labels": [],
-            "body": "Port of #565 from `pre-edm4hep1` (original author @defranchis).\n\nSee #565 for the details",
-            "diff": {
-                "additions": 10,
-                "deletions": 5,
-                "files": 1
-            },
-            "files": [
-                "analyzers/dataframe/src/VertexFinderLCFIPlus.cc"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 588,
-            "title": "Primary vertex: fix get_PrimaryTracks and the beam-spot ndf",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/588",
-            "author": "kjvbrt",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "bndikt",
-            "labels": [],
-            "body": "Port of #569 from `pre-edm4hep1` (original author @defranchis).\n\nSee #569 for the details",
-            "diff": {
-                "additions": 8,
-                "deletions": 8,
-                "files": 4
-            },
-            "files": [
-                "analyzers/dataframe/src/VertexFitterSimple.cc",
-                "examples/FCCee/vertex/analysis.py",
-                "examples/FCCee/vertex_lcfiplus/analysis_SV.py",
-                "examples/FCCee/vertex_lcfiplus/analysis_V0.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "bndikt",
-                    "state": "APPROVED",
-                    "body": "Reran the failed test. Looks good now."
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 587,
-            "title": "Replace deprecated RVersion.h include with ROOT/RVersion.hxx",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/587",
-            "author": "jmcarcell",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "kjvbrt",
-            "labels": [],
-            "body": "Fixes the following warning with recent ROOT versions:\n\n```\nIn file included from addons/TMVAHelper/TMVAHelper.h:6,\n                 from addons/TMVAHelper/src/TMVAHelper.cc:1:\n/usr/local/include/RVersion.h:4:2: warning: #warning \"RVersion.h is deprecated and will be removed in a future release, please include ROOT/RVersion.hxx instead\" [-Wcpp]\n```",
-            "diff": {
-                "additions": 2,
-                "deletions": 2,
-                "files": 2
-            },
-            "files": [
-                "addons/TMVAHelper/TMVAHelper.h",
-                "addons/TMVAHelper/src/TMVAHelper.cc"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "kjvbrt",
-                    "state": "APPROVED",
-                    "body": "Thanks :)"
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCC-config",
-            "num": 425,
-            "title": "add FCNC Bs to lep decays",
-            "url": "https://github.com/HEP-FCC/FCC-config/pull/425",
-            "author": "zuoxunwu",
-            "mergedAt": "2026-11-29",
-            "mergedBy": "zuoxunwu",
-            "labels": [],
-            "body": "tested locally",
-            "diff": {
-                "additions": 62,
-                "deletions": 0,
-                "files": 3
-            },
-            "files": [
-                "FCCee/Generator/EvtGen/Bs2EMu.dec",
-                "FCCee/Generator/EvtGen/Bs2TauE.dec",
-                "FCCee/Generator/EvtGen/Bs2TauMu.dec"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "ALLEGRO",
-            "num": 69,
-            "title": "mva calibration small improvements",
-            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/69",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-11-29",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "MVA calibration:\n- Update old README\n- make it possible to modify some configuration options via CLI rather than editing the .py files\n- save, together with the onnx file of the model, a json file containing detailed information about the model training settings",
-            "diff": {
-                "additions": 383,
-                "deletions": 26,
-                "files": 4
-            },
-            "files": [
-                "mva_cluster_calibrations/README.md",
-                "mva_cluster_calibrations/getMetaData.sh",
-                "mva_cluster_calibrations/test_calibration.py",
-                "mva_cluster_calibrations/train_calibration.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
             "reviews": [],
             "reviews_total": 0
         }
