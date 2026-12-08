@@ -1,6 +1,649 @@
 {
-    "updated_at": "2026-12-07T18:06:09Z",
+    "updated_at": "2026-12-08T17:34:05Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4geo",
+            "num": 698,
+            "title": "Vertex and Si wrapper: improve the material seen by DDKalTest",
+            "url": "https://github.com/key4hep/k4geo/pull/698",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- improve the material seen by DDKalTest in IDEA_o1_v04 / ALLEGRO_o1_v03\nENDRELEASENOTES\n\nFollow-up of #696, which reorganised the helper surfaces of the vertex detector and Si wrapper used by DDKalTest (and thus conformal tracking):\n- IDEA_o1_v04 / ALLEGRO_o1_v03 vertex disks: include the material of the stave supports in the sensor surfaces instead of separate helper surfaces, which DDKalTest sorts after the sensors they support, so that their material was skipped between hits on consecutive disks.\n- IDEA_o1_v04 / ALLEGRO_o1_v03 vertex outer barrel, vertex disks and Si wrapper: helper surface on the water of the cooling pipes (the Kapton walls stay without surface).\n- VertexEndcap_detailed_o1_v04: swap the inner and outer thickness of the sensor surfaces for the modules\u2026",
+            "diff": {
+                "additions": 84,
+                "deletions": 42,
+                "files": 6
+            },
+            "files": [
+                "FCCee/IDEA/compact/IDEA_o1_v04/SiliconWrapper_o1_v02.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/VertexDisks_o1_v04.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/VertexOuterBarrel_o1_v04.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/Vertex_outerVertex_module_disks.xml",
+                "detector/tracker/VertexBarrel_detailed_o1_v04_geo.cpp",
+                "detector/tracker/VertexEndcap_detailed_o1_v04_geo.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "giovannimarchiori",
+                    "body": "**Tests.** Same simulated events (ALLEGRO_o1_v03, simulated with the nightly geometry) reconstructed with conformal tracking (FCC-config main, k4Reco of the nightlies): 1000 single mu- per point, barrel (40-140 deg) and forward (15-40 deg), and 1000 Z->qq events at 91 GeV. Tracks are matched to the \u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Tagging @armin-ilg"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [
+                {
+                    "author": "armin-ilg",
+                    "state": "APPROVED",
+                    "body": "Thanks for the changes. Besides the point about the above/below thickness that I wanted to raise, everything else looks good."
+                }
+            ],
+            "reviews_total": 4
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4geo",
+            "num": 696,
+            "title": "Fixing missing material in detailed vertex detectors when using DDKalTest",
+            "url": "https://github.com/key4hep/k4geo/pull/696",
+            "author": "armin-ilg",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "To ease the review process, please consider the following before opening a pull request:\r\n- [x] the code is sufficiently well documented (e.g. inline comments)\r\n- [x] the relevant README(s) were updated. See e.g. https://github.com/key4hep/k4geo/blob/main/detector/calorimeter/README.md or https://github.com/key4hep/k4geo/blob/main/FCCee/IDEA/compact/README.md\r\n- [x] the code is covered by tests. See https://github.com/key4hep/k4geo/blob/main/test/CMakeLists.txt\r\n- [x] the PR source branch has been rebased (`--ff-only`) to `k4geo/main`\r\n- [x] the PR does not contain any additions or modifications that do not belong to it\r\n- [x] The release notes below contain a succinct and comprehensive description of the changes that are sufficiently self-explanatory\r\n\r\nIf you are modifying detector dimen\u2026",
+            "diff": {
+                "additions": 1694,
+                "deletions": 189,
+                "files": 16
+            },
+            "files": [
+                "FCCee/ALLEGRO/compact/README.md",
+                "FCCee/CLD/compact/CLD_o5_v01/Vertex_FCC-SEED_barrel_o1_v01.xml",
+                "FCCee/CLD/compact/README.md",
+                "FCCee/IDEA/compact/IDEA_o1_v04/SiliconWrapper_module.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/SiliconWrapper_o1_v02.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/VertexDisks_o1_v04.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/VertexInnerBarrelUltraLight_o1_v04.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/VertexInnerBarrel_o1_v04.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/VertexInnerBarrel_support_tube_o1_v01.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/VertexOuterBarrel_o1_v04.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/Vertex_kapton_on_beampipe_o1_v01.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/Vertex_outerVertex_module.xml",
+                "FCCee/IDEA/compact/README.md",
+                "detector/tracker/README.md",
+                "detector/tracker/VertexBarrel_detailed_o1_v04_geo.cpp",
+                "detector/tracker/VertexEndcap_detailed_o1_v04_geo.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Hi @armin-ilg \r\n\r\nThanks for working on this! I know it's still WIP, but I wanted to have an early peek at the direction you're taking and provide some quick feedback. I found three issues so far:\r\n\r\n**1. Helper surfaces of volumes placed several times all end up at the first placement**\r\n\r\nThe stav\u2026"
+                },
+                {
+                    "author": "armin-ilg",
+                    "body": "I think the changes to the vertex barrel and endcap detailed builders is now feature complete. Here are now the number of surfaces (so now sensitive AND insensitive) per detector:\r\n```\r\nSurfaceManager   INFO  --------  SurfaceManager contains the following maps : --------- \r\n  key: BeBeampipe       \u2026"
+                },
+                {
+                    "author": "armin-ilg",
+                    "body": "I now added the functionality that the sensors on the back side of a stave are correctly flipped, so that the insensitive/sensitive layer stack is correct and that `other_insensitive_thickness_above`/`below` is correctly invertex. \r\n\r\nFor the vertex detector, only the insensitive volumes with the sa\u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "HI @armin-ilg \n\n> BTW: Is it an issue that the DCH also does not have any surface [@giovannimarchiori](https://github.com/giovannimarchiori) ?\n\npartially. Conformal Tracking does not handle DCH hits, but the DCH represents anyway some material in the tracking volume (between the vertex and wrapper),\u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Hi @armin-ilg \n\nThanks for the update! I tested your latest commit with conformal tracking in ALLEGRO_o1_v03 (FCC-config with HEP-FCC/FCC-config#424, which recovers the Si wrapper hits), reconstructing the same simulated events with the k4geo of the nightlies and with this PR: 1000 single mu per poi\u2026"
+                },
+                {
+                    "author": "armin-ilg",
+                    "body": "Hi @giovannimarchiori \r\n\r\nThe change to the DetElement tree is now done, the surfaces should now be placed correctly I hope. I don't manage to run the python script you posted - on lxplus it runs out of RAM and crashes the instance, even if I only run over the vertex detector. And displaying with ge\u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Hi @armin-ilg\n\nThanks a lot, with 2fbfd97 the helper surfaces are now correctly placed! I ran the check again: in VertexOuterBarrel all 10281 helper surfaces are at distinct positions (before: 17 groups of 51 stacked surfaces), and the few remaining groups (9 groups of 3 surfaces in SiWrB, 8 groups \u2026"
+                },
+                {
+                    "author": "armin-ilg",
+                    "body": "The SiWr surfaces should almost be reduced by half now. If more is needed I can apply the same change to the outer vertex, but there the sensor periphery material plays some role so I'd like to keep it for the moment"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Great!\nthe number of SiWrB surfaces decreased significantly, but SiWrD ones increased - do you know why? (SiWrB 58k ->4.3k SiWrD 19k -> 33k) so the total is halved but is it expected the increase in SiWrD? Time decreases by ~15% on Z->qq, it's still ~2x higher than the nightly, so if there is still \u2026"
+                },
+                {
+                    "author": "armin-ilg",
+                    "body": "> Great! the number of SiWrB surfaces decreased significantly, but SiWrD ones increased - do you know why? (SiWrB 58k ->4.3k SiWrD 19k -> 33k) so the total is halved but is it expected the increase in SiWrD? Time decreases by ~15% on Z->qq, it's still ~2x higher than the nightly, so if there is stil\u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Thanks @armin-ilg! Your latest commit 137fe0a is a big improvement over the current main, and the CPU time of conformal tracking is now 1.5 times that of the nightly instead of 2.5:\n\n| | k4geo nightly | PR 137fe0a |\n|---|---|---|\n| curvature pull, barrel mu- 2 / 5 / 20 / 50 GeV | 3.27 / 3.36 / 2.56 \u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Hi @armin-ilg \nI fixed the compilation warning that was causing the CI tests to fail. there are some downstream-build errors but \n\nBy the way, the changes affect the detectors using the new `VertexBarrel_detailed_o1_v04` / `VertexEndcap_detailed_o1_v04` drivers or the IDEA_o1_v04 vertex and Si wrapp\u2026"
+                },
+                {
+                    "author": "armin-ilg",
+                    "body": "Hi @giovannimarchiori \r\n\r\nThank you for your work and the added changes. Yes, this all looks good, please go ahead with merging.\r\n\r\nConcerning vertexing performance: I made some local tests comparing the impact of the missing material surfaces in CLD_o5_v01 (FCC-SEED barrel) with conformal tracking,\u2026"
+                }
+            ],
+            "comments_total": 13,
+            "reviews": [],
+            "reviews_total": 5
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4RecCalorimeter",
+            "num": 307,
+            "title": "ALLEGRO tests: update list of downloaded files",
+            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/307",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- ALLEGRO tests: use the new names of the noise files of the ECAL barrel on the FCCSW web site\n-  no longer download some files that the reconstruction does not read.\nENDRELEASENOTES\n\nThe noise of the ALLEGRO ECAL barrel is now made with the scripts of HEP-FCC/ALLEGRO#72 and the files on the FCCSW web site have new names, as in FCC-config: elecNoise_ecalbarrel.root (was elecNoise_ecalBarrelFCCee_theta.root) and cellNoise_map_electronicsNoiseLevel_ecalB_ECalBarrelModuleThetaMerged.root (was cellNoise_map_electronicsNoiseLevel_ecalB_thetamodulemerged.root). The tests also no longer download capacitances_ecalBarrelFCCee_theta.root and cellNoise_map_electronicsNoiseLevel_ecalB_thetamodulemerged_hcalB_thetaphi.root, which the reconstruction does not read. The old files have be\u2026",
+            "diff": {
+                "additions": 9,
+                "deletions": 13,
+                "files": 5
+            },
+            "files": [
+                "RecFCCeeCalorimeter/tests/options/ALLEGRO_o1_v03.sh",
+                "RecFCCeeCalorimeter/tests/options/ALLEGRO_o1_v03_digi_reco.py",
+                "RecFCCeeCalorimeter/tests/options/test_benchmarkCorr.sh",
+                "RecFCCeeCalorimeter/tests/options/test_noise.py",
+                "RecFCCeeCalorimeter/tests/options/test_noise.sh"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "Can you add release notes for the tag? In the future we'll put this into AGENTS.md so that it is automatic."
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "> Can you add release notes for the tag? In the future we'll put this into AGENTS.md so that it is automatic.\n\ndone!"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 206,
+            "title": "setup.sh: a first setup without build warnings, tagged releases no longer documented",
+            "url": "https://github.com/key4hep/k4Opt/pull/206",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A first `source setup.sh` printed three build warnings and a line pointing to the Spack stack. After this change it prints:\n\n```\n\u2705 Key4hep stack: /cvmfs/sft-nightlies.cern.ch/lcg/views/devkey-head/Tue/x86_64-el9-gcc16-opt\n# Creating new Python virtual environment '.../py-venv'\n\ud83d\udd04 Activating virtual environment...\n\u2705 Pre-commit hooks installed.\n\u2705 k4opt environment ready (K4GEO=...)\n```\n\n- **Build warnings.** k4opt is built with the stack's setuptools, whose `pbr` plugin warns about `pkg_resources` at every build, and setuptools about editable installs. That one `pip install -e` now runs with `PYTHONWARNINGS=ignore`; build errors still show.\n- **Key4hep's setup output.** Its only line on success points to `--spack`. It is now shown only when sourcing the stack fails; the stack's path is printe\u2026",
+            "diff": {
+                "additions": 18,
+                "deletions": 19,
+                "files": 3
+            },
+            "files": [
+                ".devcontainer/devcontainer.json",
+                "docs/getting-started/installation.md",
+                "setup.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 205,
+            "title": "Native HTCondor integration and execution profiles",
+            "url": "https://github.com/key4hep/k4Opt/pull/205",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Runs a k4Opt study on HTCondor, starting with CERN's batch service, with the same scientific identity as a local run:\n\n```bash\nk4opt optimize study.yaml --on condor\n```\n\nIt builds on #188 (portable attempts) and #203 (the generic batch backend). **Draft: work in progress.** This PR contains the batch-layer refinements, the HTCondor job manager and the CERN validation of the filesystem and submission assumptions. Execution profiles, the CLI, the remote preflight, cleanup across schedulers, the docs and the real CLD comparison follow on this branch.\n\n## Commits so far\n\n1. **`k4opt.execution.batch` becomes a subpackage.** Pure moves: `_batch.py` \u2192 `batch/_backend.py`, `_job.py` \u2192 `batch/_job.py`, `batch.py` \u2192 `batch/__init__.py`. The public import path is unchanged.\n2. **Exclusive files acros\u2026",
+            "diff": {
+                "additions": 4809,
+                "deletions": 399,
+                "files": 45
+            },
+            "files": [
+                ".codespellrc",
+                "k4opt/execution/_attempts.py",
+                "k4opt/execution/_backends.py",
+                "k4opt/execution/_baseline.py",
+                "k4opt/execution/_drive.py",
+                "k4opt/execution/_files.py",
+                "k4opt/execution/_process.py",
+                "k4opt/execution/_publish.py",
+                "k4opt/execution/_reconstruction.py",
+                "k4opt/execution/_session.py",
+                "k4opt/execution/_stages.py",
+                "k4opt/execution/_tasks.py",
+                "k4opt/execution/_where.py",
+                "k4opt/execution/_work.py",
+                "k4opt/execution/batch.py",
+                "k4opt/execution/batch/__init__.py",
+                "k4opt/execution/batch/_backend.py",
+                "k4opt/execution/batch/_htcondor_client.py",
+                "k4opt/execution/batch/_job.py",
+                "k4opt/execution/batch/_mounts.py",
+                "k4opt/execution/batch/htcondor.py",
+                "k4opt/execution/errors.py",
+                "k4opt/jsonio.py",
+                "k4opt/optimization/_lock.py",
+                "k4opt/optimization/_tree.py",
+                "k4opt/software/observe.py",
+                "k4opt/software/recipe.py",
+                "pyproject.toml",
+                "tests/support/batch.py",
+                "tests/support/fake_batch_job.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 9,
+            "title": "setup.sh: a first setup without build warnings, no Spack reference",
+            "url": "https://github.com/key4hep/k4OptHub/pull/9",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Same change as key4hep/k4Opt's `setup.sh`:\n\n- **Build warnings.** k4opt is built with the stack's setuptools, whose `pbr` plugin warns about `pkg_resources` at every build. The `pip install` of k4opt (pinned or `K4OPT_SOURCE`) now runs with `PYTHONWARNINGS=ignore`; build errors still show.\n- **Key4hep's setup output.** Its only line on success points to `--spack`. It is now shown only when sourcing the stack fails.\n- The header comment no longer names a Spack release as another stack to source.\n\nThe warning fix was tested with k4Opt's `setup.sh` on lxplus; this script was not run end to end locally, CI does.",
+            "diff": {
+                "additions": 13,
+                "deletions": 4,
+                "files": 1
+            },
+            "files": [
+                "setup.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCC-config",
+            "num": 426,
+            "title": "[ALLEGRO] update ECAL barrel noise files",
+            "url": "https://github.com/HEP-FCC/FCC-config/pull/426",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "The noise of the ALLEGRO ECAL barrel has been updated in HEP-FCC/ALLEGRO#72 and new file names are used, harmonised with those of the ECAL endcap. For this reason, the reconstruction script that read the noise histograms and maps have to be updated",
+            "diff": {
+                "additions": 7,
+                "deletions": 11,
+                "files": 3
+            },
+            "files": [
+                "FCCee/FullSim/ALLEGRO/ALLEGRO_common/run_digi_reco_common.py",
+                "FCCee/FullSim/ALLEGRO/ALLEGRO_o1_v03/ctest_sim_digi_reco.sh",
+                "FCCee/FullSim/ALLEGRO/ALLEGRO_o2_v01/ctest_sim_digi_reco.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 74,
+            "title": "noise: compare with the new reference files of ECAL barrel in CI",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/74",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "Follow-up of #72. The noise of the ECAL barrel made with the new scripts has been uploaded to the FCCSW web site\n(https://fccsw.web.cern.ch/fccsw/filesForSimDigiReco/ALLEGRO/ALLEGRO_o1_v03), and the tests of the noise compare again\nthe files they make with these references (the comparisons of the ECAL barrel and of the ECAL+HCAL map were disabled\nuntil the new noise was validated).",
+            "diff": {
+                "additions": 65,
+                "deletions": 35,
+                "files": 5
+            },
+            "files": [
+                "noise_maps/README.md",
+                "noise_maps/createNoiseMaps.sh",
+                "test/ctest_ECalBarrel_noise.sh",
+                "test/ctest_fulldet_noise.sh",
+                "utils/run_all_chain.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 72,
+            "title": "improve scripts for the noise of the ECAL barrel",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/72",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "New scripts `create_capacitance_file_ecalbarrel.py` and `create_noise_file_ecalbarrel.py` for the capacitances and the\nelectronics noise of the cells of the ECAL barrel, used by `createNoiseMaps.sh`, the ctest and `utils/run_all_chain.sh`.\nThey start from the 2025 scripts (`create_capacitance_file_theta_update2025.py`,\n`create_noise_file_chargePreAmp_theta_update2025.py`), which are removed. The new scripts make sure that the parameters used are constituent with the geometry, output is more readable, updated values of trace capacitance and  of ENC vs capacitance are used, code is cleaned up and better documented, parameters for LKr are also included",
+            "diff": {
+                "additions": 1281,
+                "deletions": 867,
+                "files": 15
+            },
+            "files": [
+                "noise_maps/README.md",
+                "noise_maps/createNoiseMaps.sh",
+                "noise_maps/create_capacitance_file_ecalbarrel.py",
+                "noise_maps/create_capacitance_file_ecalendcap_simple.py",
+                "noise_maps/create_capacitance_file_theta_update2025.py",
+                "noise_maps/create_noise_file_chargePreAmp_theta_update2025.py",
+                "noise_maps/create_noise_file_ecalbarrel.py",
+                "noise_maps/create_noise_file_ecalendcap.py",
+                "noise_maps/getECalBarrelNumbersForNoise.py",
+                "noise_maps/noise_map.py",
+                "test/ctest_ECalBarrel_noise.sh",
+                "test/ctest_turbineECalEndcap_noise.sh",
+                "utils/compare_ecalbarrel_noisehists.py",
+                "utils/run_all_chain.sh",
+                "utils/test_utils.sh"
+            ],
+            "comments": [
+                {
+                    "author": "giovannimarchiori",
+                    "body": "### Main changes with respect to the 2025 scripts\r\n- **Geometry of the simulated detector**: the numbers of the geometry (inner radius, thickness of the calorimeter, of the absorber and of the PCB, number of planes, inclination, active material) are extracted from a dry run of ddsim, and the segment\u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "#### Noise of the cells of the ECAL barrel (ALLEGRO_o1_v03, LAr/Pb)\n(1) noise file used now in the reconstruction (`elecNoise_ecalBarrelFCCee_theta.root` of\nhttps://fccsw.web.cern.ch/fccsw/filesForSimDigiReco/ALLEGRO/ALLEGRO_o1_v03), (2) 2025 scripts, (3) new scripts.\nLayers numbered from 0 as in th\u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "#### Open points\r\n- LKr: recombination and ENC vs capacitance of the preamplifier to be provided.\r\n- After this PR: update the name of the noise file in FCC-config, the workflow, and the reference of the ctest; remove\r\n  the 2025 scripts."
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "<details><summary>Output of the 2025 scripts</summary>\r\n\r\n`create_capacitance_file_theta_update2025.py`:\r\n```\r\nminTheta = 0.58905\r\nmaxTheta = 2.5525426535897933\r\nnumTheta = 800\r\nNplanes = 1536\r\nrmin = 2172.800000 mm\r\nactiveTotal = 405.500000 mm\r\nreadoutLayerRadialLengths (in cm) = [1.69, 3.53, 3.69,\u2026"
+                }
+            ],
+            "comments_total": 4,
+            "reviews": [
+                {
+                    "author": "juska",
+                    "state": "APPROVED",
+                    "body": "Reviewed the changes. They look good to me and are consistent with what we discussed by email.\n\nAlma9 release fails in test due to missing steering file, but this should not be related to this PR. Nighlies are fine."
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1732,
+            "title": "Geant4Output2EDM4hep: optionally merge the calo hit contributions",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1732",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "Calorimeter hits are written with one CaloHitContribution per Geant4 step, i.e. tens of contributions per hit for showers, which dominate the size of the output for some detectors (for ALLEGRO, the output size can be huge)\r\n\r\nThis PR makes it possible to merge hits coming from the same MCParticle into one, which keeps the energy deposited by each MCParticle in each hit, e.g. to link calorimeter hits to MCParticles with energy weights. \r\nIn addition, hits can also be merged in time bins. The merging can be done on a per-detector basis\r\n\r\nBEGINRELEASENOTES\r\n- Geant4Output2EDM4hep: Optionally merge calo hit contributions by MCParticle, and - if desired - by time, to reduces file size. Configurable via the Sensitive Detector actions. Fixes #1501\r\n\r\n\r\nENDRELEASENOTES",
+            "diff": {
+                "additions": 335,
+                "deletions": 1,
+                "files": 9
+            },
+            "files": [
+                "DDG4/README.md",
+                "DDG4/edm4hep/Geant4Output2EDM4hep.cpp",
+                "DDG4/include/DDG4/Geant4SensDetAction.h",
+                "DDG4/python/DDSim/DD4hepSimulation.py",
+                "DDG4/python/DDSim/Helper/Action.py",
+                "DDG4/src/Geant4SensDetAction.cpp",
+                "DDTest/CMakeLists.txt",
+                "DDTest/python/compare_calo_contributions.py",
+                "DDTest/python/mergeCaloContributionsSteeringFile.PY"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u20021d 3h 39m 42s \u23f1\ufe0f\n\u2007\u2008387 tests\u2003\u2007\u2008386 \u2705\u20030 \ud83d\udca4\u20031 \u274c\n3\u2008403 runs\u200a\u20033\u2008397 \u2705\u20030 \ud83d\udca4\u20036 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/147577398210).\n\nResults for commit 416a1033.\n\n[test-results]:data:application/gzip;base64\u2026"
+                },
+                {
+                    "author": "andresailer",
+                    "body": "There is also this issue where similar things were discussed: #1501"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Moving here some extra details from the original PR description: \r\n\r\nA merged contribution has the summed energy and the time of its earliest step; in detailed shower mode, also the PDG of the earliest step, the energy-weighted step position and the summed step length. The merging is off by default,\u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "> Implementation wise, this is great, with a few minor changes. But configuration wise it would be nicer if this could be done per subdetector or collection, so somewhat on the sensitive detector level.\r\n\r\nHi @andresailer ,\r\n\r\nthanks for the feedback! \r\n\r\nI have tried to take this request into accou\u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Hi @andresailer  - how would you like to proceed here?\nThanks!"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "not urgent, I was just pinging you in order to know if I had to do some further changes before approval\n\nthanks a lot!"
+                }
+            ],
+            "comments_total": 6,
+            "reviews": [
+                {
+                    "author": "andresailer",
+                    "state": "CHANGES_REQUESTED",
+                    "body": "Implementation wise, this is great, with a few minor changes. But configuration wise it would be nicer if this could be done per subdetector or collection, so somewhat on the sensitive detector level."
+                },
+                {
+                    "author": "andresailer",
+                    "state": "APPROVED",
+                    "body": "Thanks for the updates!\nI would like to merge this after the next tag for the Key4hep release to be made imminently, or is it urgent?"
+                }
+            ],
+            "reviews_total": 7
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1751,
+            "title": "Geant4GFlashShowerModel: fix units of Emin, Emax and Ekill",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1751",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Geant4GFlashShowerModel: pass `Emin`, `Emax` and `Ekill` to `GFlashParticleBounds` in Geant4 internal units instead of dividing them by `CLHEP::GeV`. Before, the configured bounds were applied 1000 times too small. For example, `Emin = 0.1*GeV` became 0.1 MeV, so GFlash parameterised sub-MeV e+/e-, which produced NaN spot positions. This fixes `t_ClientTests_sim_geant4_SiliconBlockGFlash_LONGTEST`, which now fails often with Geant4 11.5 in the LCG stack builds:\n  ```\n  SiliconBlockUpperHandler ERROR cellID: failed to access segmentation for VolumeID: 0000000000000001 [1]  [ BitFieldElement 'x': out of range : -2147483648 for width 12]\n  SiliconBlockUpperHandler ERROR ....... G4-local:   (-nan, -nan, -nan) G4-global:   (-nan, -nan, -nan)\n  ```\n- Raise `Emin` in `SiliconB\u2026",
+            "diff": {
+                "additions": 7,
+                "deletions": 7,
+                "files": 2
+            },
+            "files": [
+                "DDG4/plugins/Geant4GFlashShowerModel.cpp",
+                "examples/ClientTests/scripts/SiliconBlockGFlash.py"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200713 files\u2004\u2003\u2007\u2008\u200713 suites\u2004\u2003\u200215h 53m 20s \u23f1\ufe0f\n\u2007\u2008382 tests\u2003\u2007\u2008379 \u2705\u20030 \ud83d\udca4\u20033 \u274c\n2\u2008291 runs\u200a\u20032\u2008285 \u2705\u20033 \ud83d\udca4\u20033 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/145640658418).\n\nResults for commit 15c4e977.\n\n[test-results]:data:application/gzip;base64,H\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1745,
+            "title": "Fix the value ranges of the BitFieldCoder",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1745",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- BitFieldCoder: fix the range of allowed values. The maximum for unsigned fields was off by one (`a:3` accepted 8 and stored 0), and the minimum and maximum were stored as `int`, so they were truncated for wide fields: an unsigned 32-bit field couldn't be set to any positive value, and fields wider than 32 bits couldn't be set at all. `minValue()` and `maxValue()` now return `FieldID`.\n- BitFieldCoder: fix undefined behaviour for 64-bit fields (the mask was wrong) and when setting negative values.\n\nENDRELEASENOTES\n\nFound with `-fsanitize=undefined` (GCC and Clang):\n```\nBitFieldCoder.cpp:42:28: runtime error: shift exponent 64 is too large for 64-bit type 'long long int'\nBitFieldCoder.cpp:48:46: runtime error: signed integer overflow: -9223372036854775808 - 1 cannot be re\u2026",
+            "diff": {
+                "additions": 76,
+                "deletions": 32,
+                "files": 6
+            },
+            "files": [
+                "DDCore/include/DDSegmentation/BitField64.h",
+                "DDCore/include/DDSegmentation/BitFieldCoder.h",
+                "DDCore/src/DD4hepRootPersistency.cpp",
+                "DDCore/src/segmentations/BitFieldCoder.cpp",
+                "DDDigi/src/DigiSegmentationTool.cpp",
+                "DDTest/src/test_bitfieldcoder.cc"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200716 files\u2004\u2003\u2007\u2008\u200716 suites\u2004\u2003\u20021d 8h 1m 59s \u23f1\ufe0f\n\u2007\u2008382 tests\u2003\u2007\u2008375 \u2705\u2003\u20070 \ud83d\udca4\u2003\u20077 \u274c\n2\u2008723 runs\u200a\u20032\u2008698 \u2705\u200312 \ud83d\udca4\u200313 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/147405954041).\n\nResults for commit d99cba4f.\n\n[test-results]:data:application/gzip;bas\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1736,
+            "title": "Remove unused deprecated ROOT headers Hoption.h and Hparam.h",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1736",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Remove the unused includes of `Hoption.h` and `Hparam.h` in `DrawBField.cpp`, fixing the warnings:\n```\n/usr/local/include/Hoption.h:15:2: warning: \"This header is deprecated and will be removed after ROOT 7. Use instead `THistPainter`, `TGraph2DPainter` public interfaces.\" [-W#warnings]\n/usr/local/include/Hparam.h:28:2: warning: \"This header is deprecated and will be removed after ROOT 7. Use instead `THistPainter`, `TGraph2DPainter` public interfaces.\" [-W#warnings]\n```\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 0,
+                "deletions": 6,
+                "files": 1
+            },
+            "files": [
+                "DDCore/src/graphics/DrawBField.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u200220h 39m 48s \u23f1\ufe0f\n\u2007\u2008375 tests\u2003\u2007\u2008375 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008331 runs\u200a\u20033\u2008331 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit c34657f8.\n\n[test-results]:data:application/gzip;base64,H4sIAHRkCGsC/12MSwrDIBQArxJcd6H4pZcp5qnwaBKL0VXJ3WskTWyXMwPzJgEnv5L7wMxtIGvBfJEryWaMS2UtuNlVrXnvXMsvPdYC8K+e+K\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1723,
+            "title": "fix(build): set correct lib dirs in fill_dd4hep_library_path",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1723",
+            "author": "wdconinc",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "In DD4hepBuild.cmake, the CMake variables `<Pkg>_DIR` is used as the install prefix of the package, but it points to the directory with the config.cmake file (https://cmake.org/cmake/help/latest/command/find_package.html, \"A cache entry called <PackageName>_DIR is created to hold the directory containing the file.\"). This means that `${LCIO_DIR}/lib` does not point to the LCIO lib dir, but to `<prefix>/lib/cmake/LCIO`. The same thing happens with EDM4hep.\r\n\r\nFor Geant4 the situation is a bit more subtle since Geant4 11.1 changed where these config.cmake files are installed: before then in `${CMAKE_INSTALL_LIBDIR}/Geant4-${Geant4_VERSION}`, and after then in `${CMAKE_INSTALL_LIBDIR}/cmake/Geant4`. This pattern captures both (and allows for lib64).\r\n\r\nThis is used to set `DD4HEP_LIBRARY_PATH\u2026",
+            "diff": {
+                "additions": 16,
+                "deletions": 4,
+                "files": 1
+            },
+            "files": [
+                "cmake/DD4hepBuild.cmake"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u200222h 9m 49s \u23f1\ufe0f\n\u2007\u2008375 tests\u2003\u2007\u2008375 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008331 runs\u200a\u20033\u2008331 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit 5bb592ba.\n\n[test-results]:data:application/gzip;base64,H4sIAIWi92oC/12MSw7CIBQAr9KwdlF4UsDLGL4JsS2Gz6rx7iKpLbqcmWQ25PxsE7oNmF8GlIrPJ5kSZfZhrcwE46KqWvOnA6Nfuqei9b96+Gd\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1740,
+            "title": "Fix the dictionary rules for the IOV::Key pairs in DDCond",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1740",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- DDCond: use `dd4hep::IOV::Key` instead of `IOV::Key` in the `#pragma link` rules for the conditions pool pairs. Since the type is not found, these dictionaries have never been generated, giving the warnings:\n```\nWarning: Unused class rule: std::pair<std::string,std::pair<std::pair<std::string,int>,IOV::Key> >\nWarning: Unused class rule: std::pair<std::pair<std::string,int>, IOV::Key>\nWarning: Unused class rule: std::pair<std::string,IOV::Key>\n```\n\nENDRELEASENOTES\n\nWithout them, ROOT prints at runtime when saving conditions with `ConditionsRootPersistency`:\n```\nWarning in <TStreamerInfo::Build>: pair<pair<string,pair<pair<string,int>,pair<long,long> > >,vector<dd4hep::Condition> >: pair<string,pair<pair<string,int>,pair<long,long> > > has no streamer or dictionary, data \u2026",
+            "diff": {
+                "additions": 3,
+                "deletions": 3,
+                "files": 1
+            },
+            "files": [
+                "DDCond/src/ConditionsDictionary.h"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u200219h 58m 12s \u23f1\ufe0f\n\u2007\u2008375 tests\u2003\u2007\u2008375 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008331 runs\u200a\u20033\u2008331 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit 87fbda9a.\n\n[test-results]:data:application/gzip;base64,H4sIAOK4CGsC/12MSw7CIBQAr9KwdlF+wvMyBigvIfZj+Kwa7y42tUWXM5PMSjCMPpFbR/WlI6mEfNJQoslhmSsrqoFVVWv+dK7kl+6pOPevHu\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1737,
+            "title": "Fix .components files being regenerated on every build",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1737",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Fix the `.components` files being regenerated on every build: the custom command declared its output in the current binary directory but wrote the file to `LIBRARY_OUTPUT_PATH`, so rerunning `ninja` never reported \"no work to do\".\n\nENDRELEASENOTES\n\n`ninja -d explain` showed, for every plugin library:\n```\nninja explain: output DDCore/libDDCorePlugins.components doesn't exist\n```",
+            "diff": {
+                "additions": 8,
+                "deletions": 3,
+                "files": 1
+            },
+            "files": [
+                "cmake/DD4hep.cmake"
+            ],
+            "comments": [
+                {
+                    "author": "andresailer",
+                    "body": "Thank you! I spent so much time trying to fix that before!"
+                },
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u200220h 50m 10s \u23f1\ufe0f\n\u2007\u2008375 tests\u2003\u2007\u2008375 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008331 runs\u200a\u20033\u2008331 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit fbc47b31.\n\n[test-results]:data:application/gzip;base64,H4sIAAxgCGsC/12Myw6DIBQFf8Ww7oJn0f6MgSskN1VpEFZN/72UWKVdzpyceRKPs9vIrWP9pSNbxnTSlKNJGNbCWlFGiypr+uxCqy+NWwb4V3\u2026"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "key4hep-spack",
@@ -53,6 +696,84 @@
             "files": [
                 "k4CEDViewer/src/components/DrawClusters.cpp",
                 "k4CEDViewer/src/components/DrawReconstructedParticles.cpp"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 203,
+            "title": "Generic batch backend, fake batch system and execution environment",
+            "url": "https://github.com/key4hep/k4Opt/pull/203",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-07",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Second PR of the distributed-execution roadmap, on top of #188. It adds a batch backend that does not depend on any particular scheduler, a realistic fake batch system to test it, and the failure semantics batch execution needs. It does not connect to HTCondor; that is PR 3.\n\n## What changes\n\n**A lost attempt is never a verdict.** An attempt can end without saying anything about its candidate. Each such end is a `LostError` with a cause:\n\n| Cause | Examples |\n|---|---|\n| `infrastructure` | An evicted, held or vanished job; a missing, unreadable or incomplete outcome; a program or worker that could not be started; an output that is there but cannot be read |\n| `unexplained` | A process killed from outside (SIGKILL, SIGTERM, SIGHUP); a worker that died while setting up, or stopped answering \u2026",
+            "diff": {
+                "additions": 9871,
+                "deletions": 1270,
+                "files": 127
+            },
+            "files": [
+                "dashboard/tables.py",
+                "docs/contributing/architecture.md",
+                "docs/contributing/development.md",
+                "docs/getting-started/installation.md",
+                "docs/guides/large-studies.md",
+                "docs/reference/cli.md",
+                "docs/reference/environment.md",
+                "docs/reference/statuses.md",
+                "docs/reference/strategy-api.md",
+                "docs/roadmap.md",
+                "k4opt/_launch.py",
+                "k4opt/credentials.py",
+                "k4opt/ddsim/run.py",
+                "k4opt/errors.py",
+                "k4opt/evaluation/__init__.py",
+                "k4opt/evaluation/edm4hep.py",
+                "k4opt/evaluation/errors.py",
+                "k4opt/execution/_attempts.py",
+                "k4opt/execution/_backends.py",
+                "k4opt/execution/_baseline.py",
+                "k4opt/execution/_batch.py",
+                "k4opt/execution/_conditions.py",
+                "k4opt/execution/_describe.py",
+                "k4opt/execution/_drive.py",
+                "k4opt/execution/_files.py",
+                "k4opt/execution/_job.py",
+                "k4opt/execution/_preflight.py",
+                "k4opt/execution/_process.py",
+                "k4opt/execution/_publish.py",
+                "k4opt/execution/_reconstruction.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 204,
+            "title": "Integration tests: ddsim's files in their attempt, the exported CSV closed",
+            "url": "https://github.com/key4hep/k4Opt/pull/204",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-07",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Fixes the two failures of the nightly integration run [47753588627](https://github.com/key4hep/k4Opt/actions/runs/47753588627).\n\n- `test_two_samples_are_simulated_on_one_geometry_and_measured_each_on_its_own` looked for `ddsim.json` in `samples/<sample>/simulation`. Since #188, every task writes in `<task directory>/attempts/<attempt>`, so the glob found nothing. It now looks in the attempts.\n- `test_the_quickstart_runs_and_reads_back` never closed the exported CSV. With `filterwarnings = [\"error\"]`, the `ResourceWarning` fails the test whenever the file is collected during it, so it fails only some of the time.\n\nChecked locally on the LCG `devkey-head` nightly: the two-samples test passes (5 min). The quickstart test (about 37 min in CI) was not rerun; its change only closes the file.",
+            "diff": {
+                "additions": 6,
+                "deletions": 6,
+                "files": 2
+            },
+            "files": [
+                "tests/integration/docs/test_getting_started.py",
+                "tests/integration/execution/test_evaluate_ddsim.py"
             ],
             "comments": [],
             "comments_total": 0,
@@ -2296,419 +3017,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 976,
-            "title": "Add raida 1.13 and 1.12.1",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/976",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add raida 1.13 and 1.12.1\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 8,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/raida/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 975,
-            "title": "Add kaldet 1.15.1",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/975",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add kaldet 1.15.1\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/kaldet/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 974,
-            "title": "Add forwardtracking 1.15",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/974",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add forwardtracking 1.15\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/forwardtracking/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 973,
-            "title": "Add conddbmysql 0-10",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/973",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add conddbmysql 0-10\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/conddbmysql/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 972,
-            "title": "Add k4rectracker 0.9.1",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/972",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add k4rectracker 0.9.1\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/k4rectracker/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 971,
-            "title": "Add marlinreco 1.38.4",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/971",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add marlinreco 1.38.4\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/marlinreco/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 970,
-            "title": "Add marlintrkprocessors 2.13",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/970",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add marlintrkprocessors 2.13\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/marlintrkprocessors/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 969,
-            "title": "Add fccanalyses 0.14.0",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/969",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add fccanalyses 0.14.0\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/fccanalyses/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 966,
-            "title": "Add lccd 1.6",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/966",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add lccd 1.6\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 3,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/lccd/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 965,
-            "title": "Add marlinfastjet 0.5.4",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/965",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add marlinfastjet 0.5.4\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/marlinfastjet/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 977,
-            "title": "Add k4mljettagger 0.1.4",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/977",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add k4mljettagger 0.1.4\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/k4mljettagger/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 967,
-            "title": "Add ddkaltest 1.7.3",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/967",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Add ddkaltest 1.7.3\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/ddkaltest/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 979,
-            "title": "Run the required checks in the merge queue",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/979",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - CI: Run the required checks on `merge_group` events so that a merge queue can be used\n - CI: Do not build the externals image for the merge queue branches and the branches of the new versions workflow\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 10,
-                "deletions": 1,
-                "files": 5
-            },
-            "files": [
-                ".github/workflows/build.yaml",
-                ".github/workflows/concretize-current-nightly.yaml",
-                ".github/workflows/concretize-nightly-latest-spack.yaml",
-                ".github/workflows/concretize.yaml",
-                ".github/workflows/pre-commit.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 978,
-            "title": "Commit only the recipe in the new versions workflow",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/978",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Commit only the recipe in the new versions workflow, the PRs were also adding `spack` and `spack-packages` as submodules",
-            "diff": {
-                "additions": 2,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/new-versions.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 964,
-            "title": "Open pull requests for new versions of the Key4hep packages",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/964",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - CI: Add a daily workflow that looks for new tags of the packages with the `key4hep` tag and opens a PR for each package with the new versions (at most the three newest), similar to what [eic-spack](https://github.com/eic/eic-spack) does. Tags are taken from the git repository of each recipe and named like the existing versions (`00-27` or `1.38.3` for `v01-38-03`)\n\nENDRELEASENOTES\n\nThe PRs are opened by a GitHub App, using the `KEY4HEP_BOT_CLIENT_ID` variable and the `KEY4HEP_BOT_PRIVATE_KEY` secret, so that CI runs on them. Without them `GITHUB_TOKEN` is used and CI doesn't run on the PRs. With the current recipes the first run would open 13 PRs (conddbmysql, ddkaltest, ddml, fccanalyses, forwardtracking, k4mljettagger, k4rectracker, kaldet, lccd, marlinfastjet, marli\u2026",
-            "diff": {
-                "additions": 199,
-                "deletions": 0,
-                "files": 2
-            },
-            "files": [
-                ".github/scripts/new_versions.py",
-                ".github/workflows/new-versions.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 961,
-            "title": "update k4geo recipe",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/961",
-            "author": "madbaron",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Update k4geo recipe to include v00-27 tag.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/k4geo/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 960,
-            "title": "update k4actstracking recipe",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/960",
-            "author": "madbaron",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Update k4ActsTracking recipe to include v00-08 tag.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/k4actstracking/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
             "repo": "k4Gen",
             "num": 76,
             "title": "HepMCToEDMConverter: optional EventHeader with the event weights",
@@ -2785,359 +3093,6 @@
                 }
             ],
             "reviews_total": 7
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Reco",
-            "num": 82,
-            "title": "Preserve distinct tracker hits with colliding ObjectIDs",
-            "url": "https://github.com/key4hep/k4Reco/pull/82",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Preserve distinct tracker hits with colliding ObjectIDs in `TrackerHitHelixFilter` and `SplitCollectionByPolarAngle` without dropping or reweighting truth links.\n\nENDRELEASENOTES\n\nThe new `test_CopyLinks` regression covers two distinct simulated hits with the same `ObjectID` and a repeated link target.\n\nRelated fixes for the same collision:\n- key4hep/k4RecTracker#128 (GGTFTrackFinder; see the [FCC-config investigation](https://github.com/HEP-FCC/FCC-config/pull/411#issuecomment-6918911248)).\n- key4hep/k4DetectorPerformance#15 (tracking validation), key4hep/k4ActsTracking#169 (seed-hit matching), and key4hep/k4GaudiPandora#67 (external cluster-hit matching).\n\nThe underlying collection-ID assignment is discussed in key4hep/k4FWCore#311, with a proposed framework change i\u2026",
-            "diff": {
-                "additions": 96,
-                "deletions": 15,
-                "files": 5
-            },
-            "files": [
-                "k4Reco/BIBUtils/include/LinkUtils.h",
-                "k4Reco/BIBUtils/src/SplitCollectionByPolarAngle.cc",
-                "k4Reco/BIBUtils/src/TrackerHitHelixFilter.cpp",
-                "test/BIBUtils/testCopyLinks.cpp",
-                "test/CMakeLists.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 3
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCC-config",
-            "num": 424,
-            "title": "[ALLEGRO] Recover hits in the Si wrapper for conformal tracks",
-            "url": "https://github.com/HEP-FCC/FCC-config/pull/424",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "Conformal tracks often miss the Si wrapper hit, in particular at low momentum, leading to degraded momentum resolution.\nThis PR cures 2 of the 3 main reasons for which this happens:  \n- Pattern recognition: candidates including the wrapper hit have a high conformal chi2, since the conformal fit does not account for the multiple scattering between the vertex detector and the wrapper, and the candidate with only the vertex hits is kept.\n- Kalman fit: the inside-out fit only accepts a hit if the extrapolated track crosses the surface of its sensor; when the prediction falls on the neighbouring sensor, the wrapper hit is dropped.",
-            "diff": {
-                "additions": 23,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "FCCee/FullSim/ALLEGRO/ALLEGRO_common/run_digi_reco_common.py"
-            ],
-            "comments": [
-                {
-                    "author": "giovannimarchiori",
-                    "body": "More details below:\r\n\r\n### Problem\r\n\r\nWith the current configuration, `ConformalSiTracks` often miss the Si wrapper hit, in particular at low momentum: for single muons in the barrel only 12% of the tracks have it at 2 GeV, 44% at 5 GeV and 86% at 20 GeV. Without the wrapper hit the lever arm is lim\u2026"
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "Below some plots comparing tracking performance with and without the fix, from the validation branches produced by k4DetectorPerformance\r\n\r\n<img width=\"2184\" height=\"1248\" alt=\"Zqq\" src=\"https://github.com/user-attachments/assets/0e117bdd-2ada-440f-85d3-311e70ec61d4\" />\r\n<img width=\"1638\" height=\"88\u2026"
-                },
-                {
-                    "author": "armin-ilg",
-                    "body": "Hi Giovanni. This looks good to me! I think you should also reproduce the plots again once we have merged the k4geo material surface fix (https://github.com/key4hep/k4geo/pull/696)."
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "> Hi Giovanni. This looks good to me! I think you should also reproduce the plots again once we have merged the k4geo material surface fix ([key4hep/k4geo#696](https://github.com/key4hep/k4geo/pull/696)).\n\nHi Armin,\nsure! When we merge your PR I will redo the plots, the omega resolution should be mu\u2026"
-                },
-                {
-                    "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 suite=reco window=2026-12-01..2026-12-02 -->\n<!-- k4bench-blame-facts:92d79522e7ab65e9 -->\n<!-- k4bench-blame-cumulative:v2 eNrNUstqwzAQ_BedrSI5wdjHUEouhpTS5FBjFlmZGBE9jGScfH7UY28lhyS3nWF2Zxi269imbT-2XzsKkhaxZgW71hVVaw7b8FFrWfEwzZmeagLoZxgI2jUyM4NKsMYjjwk6-GOiCZGwwP8uvA\u2026"
-                }
-            ],
-            "comments_total": 5,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "ALLEGRO",
-            "num": 71,
-            "title": "pi0_photon_identification/bdt: input files and device as options, fixes",
-            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/71",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "`train_BDT.py` could only run on the input files written in the script, on the GPU, and from its own directory. This\nPR makes it usable on any sample and machine (e.g. from a workflow or on lxplus), and fixes some bugs found while\ndoing so.\n\nThe settings file of the model (`bdt-photonid-settings-<clusters>.json`) now also contains `trainingInfo`: command,\ninput files, numbers of clusters (photons, pi0s, training, test), AUC and pi0 efficiency at 80/90/95/99% photon\nefficiency, Key4hep stack, versions of the Python packages and git commit of the code. The reconstruction\n(`PhotonIDTool`) reads only the other entries of the file.",
-            "diff": {
-                "additions": 131,
-                "deletions": 40,
-                "files": 5
-            },
-            "files": [
-                "pi0_photon_identification/bdt/README.md",
-                "pi0_photon_identification/bdt/env.sh",
-                "pi0_photon_identification/bdt/getMetaData.sh",
-                "pi0_photon_identification/bdt/printMetaData.py",
-                "pi0_photon_identification/bdt/train_BDT.py"
-            ],
-            "comments": [
-                {
-                    "author": "giovannimarchiori",
-                    "body": "#### New options of train_BDT.py\n- `--gamma` and `--pi0`: the reconstructed files of the photons and of the pi0s (one or more files each); the defaults\n  are the files used so far\n- `--device cpu|gpu`: device of the training (default `gpu`, as before, when it was fixed in the code)\n- `--splitSeed`: \u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1734,
-            "title": "MultiPoleField: init at object creation, avoid runtime overhead",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1734",
-            "author": "andresailer",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\r\n- MultiPoleField: init when adding to fields of the description, avoid runtime overhead, fixes regression of #1715 \r\n\r\nENDRELEASENOTES",
-            "diff": {
-                "additions": 9,
-                "deletions": 8,
-                "files": 4
-            },
-            "files": [
-                "DDCore/include/DD4hep/FieldTypes.h",
-                "DDCore/include/DD4hep/Fields.h",
-                "DDCore/src/DetectorImp.cpp",
-                "DDCore/src/FieldTypes.cpp"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u20021d 0h 39m 25s \u23f1\ufe0f\n\u2007\u2008375 tests\u2003\u2007\u2008375 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008331 runs\u200a\u20033\u2008331 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit 96393704.\n\n[test-results]:data:application/gzip;base64,H4sIAKTjDmsC/12MQQ6DIBAAv2I49yAsstjPNLhiQqrSIJxM/15KjNIeZyaZnU1uthu7N1zfGrYlFy8aUzDR+TWz1qi6rHKN3w540mNLRP/q\u2026"
-                },
-                {
-                    "author": "MarkusFrankATcernch",
-                    "body": "Good solution. \r\nIn void MultipoleField::initialize():\r\nthrow exception or silently return ? Both have advantages and disadvantages...."
-                },
-                {
-                    "author": "andresailer",
-                    "body": "I think I will drop the whole `init_once` part. I don't think it takes so long, or has bad side-effects?"
-                },
-                {
-                    "author": "MarkusFrankATcernch",
-                    "body": "Won't take so long. If called once or twice won't kill anyone. \r\nQuestion is:\r\nShould one allow to change parameters and then re-initialize ?\r\nOn purpose may be good. If it happens by accident not so good...."
-                },
-                {
-                    "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-01..2026-12-02 -->\n<!-- k4bench-blame-facts:29352d32e2b13ec1 -->\n<!-- k4bench-blame-cumulative:v2 eNrNnVtP21gUhf8LzzAKdovax5IyNRIdGMK0mqkqK4QjiEjiyA7tzL8f07Qh9zjn7L2_81K1PHR9nLV8917-8uXg3cXF2Yfry7w4zr-1Xh0cHvz75iQ_eXXkBm-P7nu945OjYjypf1z1R_cDl7uj_Lj1wX2qf\u2026"
-                }
-            ],
-            "comments_total": 5,
-            "reviews": [],
-            "reviews_total": 3
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1747,
-            "title": "Use Python_EXECUTABLE instead of the empty PYTHON_EXECUTABLE in tests",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1747",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- DDTest: use `${Python_EXECUTABLE}` instead of `${PYTHON_EXECUTABLE}`, which is never set, so the scripts were being run directly through their shebang. See for example #1743, where a non-executable script fails with `[permission denied]`.\n\nENDRELEASENOTES\n\nThis is mainly to avoid copying and pasting that variable.",
-            "diff": {
-                "additions": 8,
-                "deletions": 8,
-                "files": 1
-            },
-            "files": [
-                "DDTest/CMakeLists.txt"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u200222h 49m 57s \u23f1\ufe0f\n\u2007\u2008375 tests\u2003\u2007\u2008375 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008331 runs\u200a\u20033\u2008331 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit bf227aeb.\n\n[test-results]:data:application/gzip;base64,H4sIADa0DmsC/12MSw7CIBQAr9KwdgFUysPLGHhCQmyL4bMy3l0ktUWXM5PMkzg/20QuA4PTQFLx+aBbiTr7sFYGzpSsqtb86aMUX7qmgviv7v\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1741,
-            "title": "fix(DDG4): keep the event weight of the EDM4hep input in the EDM4hep output",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1741",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Geant4Output2EDM4hep: copy the `weight` of the input `EventHeader` (EDM4hep input) to the output `EventHeader`, it was always 0 before. The `weights` vector was already copied.\n- Add the test `t_ddsimEDM4hepEventWeights` comparing the event weights of the input and output.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 122,
-                "deletions": 0,
-                "files": 4
-            },
-            "files": [
-                "DDG4/edm4hep/Geant4Output2EDM4hep.cpp",
-                "DDTest/CMakeLists.txt",
-                "DDTest/python/check_event_weights.py",
-                "DDTest/python/create_weighted_input.py"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u20021d 1h 26m 13s \u23f1\ufe0f\n\u2007\u2008378 tests\u2003\u2007\u2008378 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008349 runs\u200a\u20033\u2008349 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit 5a6a3700.\n\n[test-results]:data:application/gzip;base64,H4sIAHvODmsC/12Myw7CIBQFf6Vh7QKKvPwZc0VIiG0xPFaN/+6V1BZdncycZFbiw+QyuQxMnwaSaygH3WuCEuKCbJhQHBW+5fNzpb90zdXa\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 2
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1733,
-            "title": "Geant4EventSeed: use a different seed for generation of primaries and simulation",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1733",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "This PR fixes https://github.com/AIDASoft/DD4hep/issues/1739: same seed used for generation of primaries and simulation, which make the simulated showers correlated with the generated kinematics.\r\n\r\nBEGINRELEASENOTES\r\n- Geant4EventSeed: use a different seed for the generation of the primary particles than for the simulation of the event. The seed used for the simulation is unchanged. Fixes #1739.  \r\nENDRELEASENOTES",
-            "diff": {
-                "additions": 17,
-                "deletions": 9,
-                "files": 2
-            },
-            "files": [
-                "DDG4/plugins/Geant4EventSeed.cpp",
-                "DDG4/plugins/Geant4EventSeed.h"
-            ],
-            "comments": [
-                {
-                    "author": "giovannimarchiori",
-                    "body": "Hi @andresailer thanks I will move maybe a large part of the description to an issue and reduce the description significantly. I will then look at your comments on the code but I am a bit busy RN."
-                },
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u200223h 21m 7s \u23f1\ufe0f\n\u2007\u2008375 tests\u2003\u2007\u2008375 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008331 runs\u200a\u20033\u2008331 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit 3eaf1f58.\n\n[test-results]:data:application/gzip;base64,H4sIAMSXCGsC/12Oyw7CIBQFf6Vh7aLXCwX9GcMzIbbF8FgZ/10ktUWXMyeZnCdxfraJXAcQp4Gk4vNBpkSZfVgrCzpOvKq65s+OnH3plorW/+r\u2026"
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "Hi @andresailer \r\n\r\nthanks for the feedback, I tried to implement your suggestion about the stream, I hope I got it right"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [
-                {
-                    "author": "andresailer",
-                    "state": "CHANGES_REQUESTED",
-                    "body": "Thanks for finding this issue! \n\nI would just reduce the verbosity of comments a lot. Details can be found via git log if needed but if every change like this adds 10 lines of comments we go crazy. (and the AIs context window explodes and costs more as well.)"
-                },
-                {
-                    "author": "andresailer",
-                    "state": "APPROVED",
-                    "body": "Thanks!"
-                }
-            ],
-            "reviews_total": 3
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4FWCore",
-            "num": 458,
-            "title": "Add IOSvc.CopyInputCategories to copy forward provenance information",
-            "url": "https://github.com/key4hep/k4FWCore/pull/458",
-            "author": "davidlange6",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "Add IOSvc.CopyInputCategories to copy extra input frame categories.\n\n Frame categories other than events and metadata in the input files (e.g. the \"runs\" frame written by ddsim, holding the simulation provenance) were dropped in subsequent processing steps. The new IOSvc property CopyInputCategories selects categories to copy unchanged to the output: a list of names, or \"*\" for all categories except events, metadata and configuration_metadata, which are always handled by the framework. The default behavior is to retain all entries (\"*\")  of pre-existing provenance.\n\nThe frames are read in IOSvc::initialize(), since the reader may be deleted before Writer::finalize(), where they are written.\n\nBEGINRELEASENOTES\n- Add and enable le IOSvc.CopyInputCategories to copy input provenance into subse\u2026",
-            "diff": {
-                "additions": 322,
-                "deletions": 0,
-                "files": 9
-            },
-            "files": [
-                "doc/PodioInputOutput.md",
-                "k4FWCore/components/IIOSvc.h",
-                "k4FWCore/components/IOSvc.cpp",
-                "k4FWCore/components/IOSvc.h",
-                "k4FWCore/components/Writer.cpp",
-                "test/k4FWCoreTest/CMakeLists.txt",
-                "test/k4FWCoreTest/options/ExampleIOSvcCopyInputCategories.py",
-                "test/k4FWCoreTest/scripts/CheckOutputFiles.py",
-                "test/k4FWCoreTest/scripts/CreateFilesWithExtraCategories.py"
-            ],
-            "comments": [
-                {
-                    "author": "davidlange6",
-                    "body": "Addressed in db759dd:\r\n  \r\n  - The copied frames are now written in Writer::initialize(), right after configuration_metadata, straight from the still-open input. IOSvc only selects the categories in initialize() (so configuration errors stop  the job before it starts) and no frames are kept during t\u2026"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "> since getAvailableCategories() returns string_views, which can't be inserted into the set directly.\n\nFair enough, missed that bit entirely.\n\n> On keeping several configuration_metadata frames: I'd rather try keep the current behavior, i.e. one frame for the job that wrote the file. Code reading en\u2026"
-                },
-                {
-                    "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 suite=reco window=2026-11-26..2026-12-01 -->\n<!-- k4bench-blame-facts:bab5012f63b44e17 -->\n<!-- k4bench-blame-cumulative:v2 eNrNkm1LwzAQgP9LPjfSBg3tR6k6hIIi0w-OcaTdOYN5KWns1F_vyRhTygabw_kl5A6O57mXyYSdV9Xl6O4GvIA-zVjC3nIJ8pSjKfi8aTLJfRsp3Wk3NwjIIUtH-ECZWnVotEP6WlQOorYIHU\u2026"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [
-                {
-                    "author": "tmadlener",
-                    "state": "COMMENTED",
-                    "body": "I think writing the provenance in `Writer::finalize` is fine because it's essentially impossible at the moment at least to create any of the categories that we simply \"copy\" over. Conceptually, I would have put the writing into `initialize` (where some other things are also written already), because\u2026"
-                },
-                {
-                    "author": "tmadlener",
-                    "state": "APPROVED",
-                    "body": "Will merge this later today to have it in the next tag for the release."
-                }
-            ],
-            "reviews_total": 4
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Reco",
-            "num": 85,
-            "title": "ConformalTracking: skip unnecessary inverted fits",
-            "url": "https://github.com/key4hep/k4Reco/pull/85",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-11-30",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "The inverted fit is only kept if it has more hits than the first fit, which is impossible if the track already has all its hits: skip it in this case. The tracks are unchanged, with less CPU time when `MaxHitInvertedFit` > 0.\n\nBEGINRELEASENOTES\n- ConformalTracking: skip the fit in the inverted direction (`MaxHitInvertedFit`) when the track already has all its hits, since the inverted fit is only kept if it has more hits.\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "k4Reco/ConformalTracking/components/ConformalTracking.cpp"
-            ],
-            "comments": [
-                {
-                    "author": "giovannimarchiori",
-                    "body": "Tested with ALLEGRO_o1_v03 (where `MaxHitInvertedFit = 6` is used to recover the Si wrapper hits, see HEP-FCC/FCC-config#424) on 200 Z -> qq events and 300 single muons: the 2961 tracks are identical (hits, chi\u00b2, ndf, track states) to those of the current version. CPU time per event of ConformalTrac\u2026"
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "Looks correct"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [],
-            "reviews_total": 0
         }
     ]
 }
