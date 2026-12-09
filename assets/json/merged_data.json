@@ -1,6 +1,327 @@
 {
-    "updated_at": "2026-12-08T17:34:05Z",
+    "updated_at": "2026-12-09T19:51:05Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4geo",
+            "num": 684,
+            "title": "Require DD4hep 1.39",
+            "url": "https://github.com/key4hep/k4geo/pull/684",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "As discussed in https://github.com/key4hep/k4geo/pull/672#issuecomment-6771523183, require the next DD4hep release for the calorimeter face surfaces with `symmetry=0`. The latest release is 1.38; 1.39 is not released yet.\n\nBEGINRELEASENOTES\n - Require DD4hep 1.39.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "CMakeLists.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 987,
+            "title": "Add k4Gen dependency for k4SimDelphes 00-10",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/987",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "require k4Gen 0.1pre19 or newer for 00-10 and newer when building the integration tests, since the tests use the `EventHeader` output of `HepMCToEDMConverter` (https://github.com/key4hep/k4Gen/pull/76, https://github.com/key4hep/k4SimDelphes/pull/181).",
+            "diff": {
+                "additions": 5,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "packages/k4simdelphes/package.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 988,
+            "title": "k4_local_repo: point <pkg>_DIR and DD4hep variables to the local installation",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/988",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "`k4_local_repo`: set `<pkg>_DIR` (if already set in the environment) to the local installation, and for DD4hep also `DD4hepINSTALL` and `DD4HEP`. With the LCG views `DD4hep_DIR` points to the stack, so `find_package(DD4hep)` was finding the stack version instead of the local one.",
+            "diff": {
+                "additions": 18,
+                "deletions": 0,
+                "files": 2
+            },
+            "files": [
+                "scripts/cvmfs/setup-nightlies.sh",
+                "scripts/cvmfs/setup-releases.sh"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "@neskongarr @s6anloes"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-dev-utils",
+            "num": 47,
+            "title": "Make check-commits-after-tag.sh faster",
+            "url": "https://github.com/key4hep/key4hep-dev-utils/pull/47",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Run the checks in parallel (~150 s -> ~10 s) and print the results as they become available. Also list all the repositories in each organization (`gh repo list` only returns 30 by default, this was unintended previously) and exclude the ones that don't need to be checked.",
+            "diff": {
+                "additions": 40,
+                "deletions": 14,
+                "files": 1
+            },
+            "files": [
+                "scripts/check-commits-after-tag.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-actions",
+            "num": 66,
+            "title": "Don't fail the workflow when the release build fails",
+            "url": "https://github.com/key4hep/key4hep-actions/pull/66",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Set `continue-on-error` for the release job in the key4hep-build workflow template so that a failing release build doesn't mark the workflow as failed and trigger a failure notification, which I get every day for basically every package.",
+            "diff": {
+                "additions": 1,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "workflows/key4hep-build.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-images",
+            "num": 42,
+            "title": "Add libtirpc development headers to AlmaLinux 9/10 and Ubuntu 24/26 images",
+            "url": "https://github.com/key4hep/key4hep-images/pull/42",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Whizard in the nightlies links its process libraries with `-I/usr/include/tirpc -ltirpc`, which fails in the images because only the runtime library is installed:\n\n```\nld: cannot find -ltirpc: No such file or directory\nmake: *** [default_lib.makefile:70: default_lib.la] Error 1\n*** FATAL ERROR: System command returned with nonzero status code\n```",
+            "diff": {
+                "additions": 8,
+                "deletions": 4,
+                "files": 4
+            },
+            "files": [
+                "Docker/alma10/alma10-build/Dockerfile",
+                "Docker/alma9/alma9-build/Dockerfile",
+                "Docker/ubuntu24/ubuntu24-build/Dockerfile",
+                "Docker/ubuntu26/ubuntu26-build/Dockerfile"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4GeneratorsConfig",
+            "num": 98,
+            "title": "Make generator scripts fail when a command fails",
+            "url": "https://github.com/key4hep/k4GeneratorsConfig/pull/98",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Add `set -e` to the generated run scripts so that a failing generator makes the `Run_<generator>` test fail, instead of only being detected later in `xsectionRuns`.\n - Print stdout and stderr when a generator script fails.\n\nENDRELEASENOTES\n\nCurrently the exit code of the scripts is the one of `key4HEPAnalysis`, so for example all the Whizard runs fail in the nightlies and the tests still pass:\n```\nld: cannot find -ltirpc: No such file or directory\nmake: *** [default_lib.makefile:70: default_lib.la] Error 1\n*** FATAL ERROR: System command returned with nonzero status code\n```\nThis is fixed by https://github.com/key4hep/key4hep-images/pull/42.",
+            "diff": {
+                "additions": 70,
+                "deletions": 1,
+                "files": 69
+            },
+            "files": [
+                "python/Generators/GeneratorBase.py",
+                "python/Production.py",
+                "test/ref-results/Babayaga/Photon91.0/Run_Photon91.0.sh",
+                "test/ref-results/KKMC/Muon350/Run_Muon350_ISR.sh",
+                "test/ref-results/KKMC/Muon91.2/Run_Muon91.2.sh",
+                "test/ref-results/KKMC/MuonNeutrino350/Run_MuonNeutrino350.sh",
+                "test/ref-results/KKMC/MuonNeutrino91.2/Run_MuonNeutrino91.2_ISR.sh",
+                "test/ref-results/KKMC/Tau350/Run_Tau350.sh",
+                "test/ref-results/KKMC/Tau91.2/Run_Tau91.2_ISR.sh",
+                "test/ref-results/Madgraph/Difermion_Polarized/Run_Difermion_Polarized.sh",
+                "test/ref-results/Madgraph/Muon250/Run_Muon250_ISR_BSTilc.sh",
+                "test/ref-results/Madgraph/Muon350/Run_Muon350_ISR.sh",
+                "test/ref-results/Madgraph/Muon91.2/Run_Muon91.2.sh",
+                "test/ref-results/Madgraph/MuonColliderZH/Run_MuonColliderZH.sh",
+                "test/ref-results/Madgraph/MuonNeutrino350/Run_MuonNeutrino350.sh",
+                "test/ref-results/Madgraph/MuonNeutrino91.2/Run_MuonNeutrino91.2_ISR.sh",
+                "test/ref-results/Madgraph/Photon91.0/Run_Photon91.0.sh",
+                "test/ref-results/Madgraph/Tau350/Run_Tau350.sh",
+                "test/ref-results/Madgraph/Tau91.2/Run_Tau91.2_ISR.sh",
+                "test/ref-results/Madgraph/Top1000/Run_Top1000_ISR.sh",
+                "test/ref-results/Madgraph/Top350/Run_Top350_ISR.sh",
+                "test/ref-results/Madgraph/ZH250/Run_ZH250_ISR.sh",
+                "test/ref-results/Madgraph/ZH350/Run_ZH350_ISR.sh",
+                "test/ref-results/Madgraph/ZHDecay250/Run_ZHDecay250.sh",
+                "test/ref-results/Madgraph/ZHDecay350/Run_ZHDecay350.sh",
+                "test/ref-results/Pythia/Muon350/Run_Muon350_ISR.sh",
+                "test/ref-results/Pythia/Muon91.2/Run_Muon91.2.sh",
+                "test/ref-results/Pythia/MuonColliderZH/Run_MuonColliderZH.sh",
+                "test/ref-results/Pythia/MuonNeutrino350/Run_MuonNeutrino350.sh",
+                "test/ref-results/Pythia/MuonNeutrino91.2/Run_MuonNeutrino91.2_ISR.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 208,
+            "title": "CI: two unit tests failing on main, and the daily link check",
+            "url": "https://github.com/key4hep/k4Opt/pull/208",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Main's Pipeline and Documentation workflows fail. Three causes, none in k4opt itself:\n\n- **`test_filesystem_faults[0]`** (failing on main since #205): the unit job runs with `--cov`, and coverage stats a module of k4opt the first time its code runs. The test took that for a look of k4opt's, which a fresh session never repeats (\"never taken, so never failed\"). Looks made from coverage's frames are no longer counted. Reproduced locally: unchanged main fails with `--cov` and passes without it; with this change it passes with `--cov`.\n- **`test_study_show_trial_and_export_read_a_study_and_change_nothing`**: `study show` and `study show --needs` each check availability again, and their `rerun: \u2026 (checked <time>)` lines differ when a second passes between them. The test now ignores that time.\n- \u2026",
+            "diff": {
+                "additions": 15,
+                "deletions": 3,
+                "files": 3
+            },
+            "files": [
+                ".github/workflows/docs.yml",
+                "tests/unit/execution/test_filesystem_faults.py",
+                "tests/unit/optimization/test_cli.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 10,
+            "title": "Keep k4opt at k4Opt's newest main, tested every night",
+            "url": "https://github.com/key4hep/k4OptHub/pull/10",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Adds `.github/workflows/k4opt-update.yml`: every night (02:00 UTC, before the nightly CI) and by hand, it pins k4Opt's newest main in `requirements.txt`, runs every test on it in the Key4hep container (stack, real detectors, statistical checks, the hub guides of the k4Opt documentation), and commits the pin to main only if all pass. If a test fails, the pin stays and the run fails.\n\nChecked locally with k4Opt main c77e0d2 on today's Key4hep build: all tests pass. After merging, `gh workflow run k4opt-update.yml` moves the pin from 1c495b4 to main.",
+            "diff": {
+                "additions": 55,
+                "deletions": 1,
+                "files": 2
+            },
+            "files": [
+                ".github/workflows/k4opt-update.yml",
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 76,
+            "title": "merge the calorimeter hit contributions in ddsim by default in productions",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/76",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "ddsim can merge the contributions of the same MCParticle to each calorimeter hit (`--action.mergeCaloContributions`, AIDASoft/DD4hep#1732, available in the Key4hep nightlies with DD4hep 1.39). The energy deposited by each MCParticle in each hit is kept, and the simulation files are much smaller, especially for high-energy photons. This PR turns the merging on by default in the production scripts, `utils/runParallel.py` and `utils/run_all_chain.sh`",
+            "diff": {
+                "additions": 85,
+                "deletions": 66,
+                "files": 2
+            },
+            "files": [
+                "utils/runParallel.py",
+                "utils/run_all_chain.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 75,
+            "title": "Scripts for evaluation of the photon ID and MVA calibration",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/75",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-09",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "Two new scripts to measure the performance of the ML models of the clusters with the outputs of the reconstruction\n(`run_digi_reco.py`), i.e. as they are applied by the Gaudi algorithms, instead of in Python on the training inputs.\n\n- Photon ID: `pi0_photon_identification/evaluate_pid.py`\nexample:\n```\npython evaluate_pid.py --clusters EMBCaloClusters --gamma <reconstructed photons>.root \\\n    --pi0 <reconstructed pi0s>.root --outdir evaluation\n```\nThe same script evaluates TRAPPIST (`--method trappist`), on samples reconstructed with `--reconstructPi0s\n--runTRAPPIST`, e.g. the same as for the BDT, with the ROC curve of the BDT drawn with that of TRAPPIST (`--compare`):\n\n```\npython evaluate_pid.py --method trappist --clusters EMBCaloClusters --gamma <reconstructed photons>.root \\\n    --pi0 \u2026",
+            "diff": {
+                "additions": 1022,
+                "deletions": 175,
+                "files": 16
+            },
+            "files": [
+                "mva_cluster_calibrations/README.md",
+                "mva_cluster_calibrations/evaluate_calibration_reco.py",
+                "mva_cluster_calibrations/getMetaData.sh",
+                "mva_cluster_calibrations/test_calibration.py",
+                "mva_cluster_calibrations/train_calibration.py",
+                "pi0_photon_identification/README.md",
+                "pi0_photon_identification/bdt/README.md",
+                "pi0_photon_identification/bdt/optimise.py",
+                "pi0_photon_identification/bdt/printMetaData.py",
+                "pi0_photon_identification/bdt/train2.py",
+                "pi0_photon_identification/bdt/train_BDT.py",
+                "pi0_photon_identification/evaluate_pid.py",
+                "utils/getMetaData.sh",
+                "utils/mva_tools.py",
+                "utils/printMetaData.py",
+                "utils/run_all_chain.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4geo",
@@ -434,7 +755,7 @@
                 },
                 {
                     "author": "giovannimarchiori",
-                    "body": "> Implementation wise, this is great, with a few minor changes. But configuration wise it would be nicer if this could be done per subdetector or collection, so somewhat on the sensitive detector level.\r\n\r\nHi @andresailer ,\r\n\r\nthanks for the feedback! \r\n\r\nI have tried to take this request into accou\u2026"
+                    "body": "> Implementation wise, this is great, with a few minor changes. But configuration wise it would be nicer if this could be done per subdetector or collection, so somewhat on the sensitive detector level.\r\n\r\nHi @andresailer ,\r\nthanks for the feedback! \r\n\r\nI have tried to take this request into account\u2026"
                 },
                 {
                     "author": "giovannimarchiori",
@@ -2671,428 +2992,6 @@
             "comments_total": 1,
             "reviews": [],
             "reviews_total": 2
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 956,
-            "title": "Add BHWIDE generator",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/956",
-            "author": "ktht",
-            "mergedAt": "2026-12-02",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "- Add BHWIDE generator\n\nThis PR adds [BHWIDE package](https://github.com/KrakowHEPSoft/BHWIDE), which is state-of-the-art software for generating Bhabha events ([link](https://inspirehep.net/literature/3109788) to the paper). There's a patch which makes all parameters configurable from a text file and saves the generated events in the LHE format. There's also a wrapper script, which allows us to specify all these options via command line interface. I have verified that both the wrapper script as well as the standalone program generate identical events for the same set of input parameters.\n\nI've tested the integration with spack locally.",
-            "diff": {
-                "additions": 480,
-                "deletions": 0,
-                "files": 3
-            },
-            "files": [
-                "packages/bhwide/BHWIDE",
-                "packages/bhwide/bhwide-1.08-minimal.patch",
-                "packages/bhwide/package.py"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "What is the context (who is going to use it, for what)? What is the difference with bhlumi? Can the patch (or as much as possible from it) be merged upstream?"
-                },
-                {
-                    "author": "ktht",
-                    "body": "Sorry for not providing more context. So here's more: the topic of Bhabha generation came up in the context of tau reconstruction at FCC-ee. We need to generate ee background sample in order to develop and evaluate tau reconstruction software. However, there's no good way to simulate Bhabha with the\u2026"
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "Can you comment on what the patch does and why it is needed? Idem with the BHWIDE wrapper"
-                },
-                {
-                    "author": "ktht",
-                    "body": "The patch changes two major things:\r\n\r\n* it reads the generator parameters (like the c.o.m. energy, minimum and maximum opening angles, order of corrections, etc) from a text file, one parameter per line, similarly to how Pythia8 or MadGraph do. At the moment, all these values are hardcoded in the s\u2026"
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "It will appear in the nightlies when https://gitlab.cern.ch/sft/stacks/lcgcmake/-/merge_requests/5038 is merged, we are not using this spack repository anymore for building them."
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "It is now available in the nightlies, I'll merge the recipe although it won't get used."
-                }
-            ],
-            "comments_total": 6,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4SimDelphes",
-            "num": 181,
-            "title": "k4SimDelphesAlg example: write the EventHeader",
-            "url": "https://github.com/key4hep/k4SimDelphes/pull/181",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-02",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- `k4simdelphesalg_pythia.py`: write the `EventHeader` with `HepMCToEDMConverter`.\n- Add a test that the generator event weights and their names reach the output.\n\nENDRELEASENOTES\n\nHi, this just adds tests for weight propagation.\n\n- [x] Needs https://github.com/key4hep/k4Gen/pull/76",
-            "diff": {
-                "additions": 15,
-                "deletions": 0,
-                "files": 2
-            },
-            "files": [
-                "framework/k4SimDelphes/CMakeLists.txt",
-                "framework/k4SimDelphes/examples/options/k4simdelphesalg_pythia.py"
-            ],
-            "comments": [
-                {
-                    "author": "tmadlener",
-                    "body": "Does this depend on another PR that is not yet in the nightlies? CI fails with\r\n\r\nedit: yes, see top level comment for the k4Gen PR that is necessary.\r\n\r\n```\r\n Traceback (most recent call last):\r\n    File \"/cvmfs/sft-nightlies.cern.ch/lcg/views/devkey-head/Thu/x86_64-el10-gcc16-opt/bin/k4run\", line \u2026"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "Tomorrows nightlies should bring the https://github.com/key4hep/k4Gen/pull/76. Re-running CI tomorrow and merging if succesful."
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "CI is broken due to unrelated reasons (not picking up a recent enough nightly). I have built this against a nightly from today outside of github runners and everything works there. Merging this, so that we can make a tag."
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4RecCalorimeter",
-            "num": 300,
-            "title": "Create truth links sim hit in several calo hits",
-            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/300",
-            "author": "dudarboh",
-            "mergedAt": "2026-12-02",
-            "mergedBy": "scott-snyder",
-            "labels": [],
-            "body": "Depends on #299.\n\nA sim hit shared by several calo hits (e.g. split by the digitiser) was linked only to the first calo hit; the others got no link. All of them are now linked.\n\nFixes test case 18.\n\nBEGINRELEASENOTES\n\n- `CreateTruthLinks`: all calo hits made from one sim hit are linked.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 2,
-                "deletions": 8,
-                "files": 2
-            },
-            "files": [
-                "RecCalorimeter/src/components/CreateTruthLinks.cpp",
-                "RecCalorimeter/tests/scripts/check_truth_links.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Reco",
-            "num": 86,
-            "title": "Don't crash when too many tracks are found in ConformalTracking",
-            "url": "https://github.com/key4hep/k4Reco/pull/86",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-02",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - ConformalTracking: when too many tracks are created in a step, skip the remaining steps and keep the tracks found so far, as in the Marlin version, instead of throwing and stopping the job. Fixes #69\n - Use a dedicated exception for too many tracks so that other `std::runtime_error`s are not caught\n\nENDRELEASENOTES\n\nIn Marlin the exception is caught for each step and the remaining steps are skipped (https://github.com/iLCSoft/ConformalTracking/blob/82fbb275ffa6e8eed5d8c8030032c6b6dd270e88/src/ConformalTracking.cc#L595-L601), but this was not ported, so the exception rethrown in `runStep` (https://github.com/iLCSoft/ConformalTracking/blob/82fbb275ffa6e8eed5d8c8030032c6b6dd270e88/src/ConformalTracking.cc#L2995-L3003) stops the job:\n\n```\nConformalTracking    ERROR Too man\u2026",
-            "diff": {
-                "additions": 17,
-                "deletions": 7,
-                "files": 1
-            },
-            "files": [
-                "k4Reco/ConformalTracking/components/ConformalTracking.cpp"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Reco",
-            "num": 84,
-            "title": "ConformalTracking: fill the subdetector hit numbers as in LCIO",
-            "url": "https://github.com/key4hep/k4Reco/pull/84",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-12-02",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Store the numbers of hits per subdetector of the pattern recognition and of the fit, as TruthTrackFinder and RefitFinal do, with the same vector length for all tracks. The comparison with Marlin ConformalTracking, which only stores the total, checks the totals.\n\n\nBEGINRELEASENOTES\n- Store the numbers of hits per subdetector of the pattern recognition and of the fit\nENDRELEASENOTES",
-            "diff": {
-                "additions": 43,
-                "deletions": 21,
-                "files": 3
-            },
-            "files": [
-                "k4Reco/ConformalTracking/components/ConformalTracking.cpp",
-                "k4Reco/ConformalTracking/scripts/compare-tracks.py",
-                "test/CMakeLists.txt"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "I would not add `minSubdetectors` and would keep the default for ConformalTracking too. TruthTrackFinder and RefitFinal call this function with the default (20), so now ConformalTracking gives 64 entries and the other two 40. With the default all three algorithms use the same convention as MarlinTrk\u2026"
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "> I would not add `minSubdetectors` and would keep the default for ConformalTracking too. TruthTrackFinder and RefitFinal call this function with the default (20), so now ConformalTracking gives 64 entries and the other two 40. With the default all three algorithms use the same convention as MarlinT\u2026"
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "Looks good, I reduced the help string a bit in the test file."
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "alma10 tests timed out.."
-                }
-            ],
-            "comments_total": 4,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "PandoraPFAOrg",
-            "repo": "PandoraSDK",
-            "num": 44,
-            "title": "Macro updates",
-            "url": "https://github.com/PandoraPFAOrg/PandoraSDK/pull/44",
-            "author": "AndyChappell",
-            "mergedAt": "2026-12-02",
-            "mergedBy": "AndyChappell",
-            "labels": [],
-            "body": "This PR makes the macros shorter, and more specific: 90% of our use cases are dealt with \"throw or return if not success\", so added specific macros for that, and the remaining bits are sorted with XML specific helpers (XML Required/Optional/Optional with default).",
-            "diff": {
-                "additions": 720,
-                "deletions": 596,
-                "files": 38
-            },
-            "files": [
-                "CMakeLists.txt",
-                "ChangeLog.txt",
-                "include/Helpers/XmlHelper.h",
-                "include/Pandora/StatusCodes.h",
-                "include/Persistency/BinaryFileWriter.h",
-                "src/Api/PandoraContentApiImpl.cc",
-                "src/Helpers/XmlHelper.cc",
-                "src/Managers/AlgorithmManager.cc",
-                "src/Managers/AlgorithmObjectManager.cc",
-                "src/Managers/CaloHitManager.cc",
-                "src/Managers/ClusterManager.cc",
-                "src/Managers/GeometryManager.cc",
-                "src/Managers/InputObjectManager.cc",
-                "src/Managers/MCManager.cc",
-                "src/Managers/Manager.cc",
-                "src/Managers/Metadata.cc",
-                "src/Managers/ParticleFlowObjectManager.cc",
-                "src/Managers/PluginManager.cc",
-                "src/Managers/TrackManager.cc",
-                "src/Managers/VertexManager.cc",
-                "src/Objects/Cluster.cc",
-                "src/Objects/Helix.cc",
-                "src/Objects/Histograms.cc",
-                "src/Objects/OrderedCaloHitList.cc",
-                "src/Objects/ParticleFlowObject.cc",
-                "src/Pandora/Pandora.cc",
-                "src/Pandora/PandoraImpl.cc",
-                "src/Pandora/PandoraSettings.cc",
-                "src/Persistency/BinaryFileReader.cc",
-                "src/Persistency/BinaryFileWriter.cc"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 981,
-            "title": "Add generalbrokenlines 4.1.0, 4.0.9 and 4.0.8",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/981",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Add generalbrokenlines 4.1.0, 4.0.9 and 4.0.8",
-            "diff": {
-                "additions": 12,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/generalbrokenlines/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 982,
-            "title": "Don't add release notes to the pull requests with new versions",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/982",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "",
-            "diff": {
-                "additions": 1,
-                "deletions": 5,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/new-versions.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 980,
-            "title": "Look for new versions of all the packages in the k4 repository except a few",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/980",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Look for new versions of all the packages in the k4 repository except a few, instead of only the ones with the `key4hep` tag. Packages like generalbrokenlines and k4geo don't have that tag and were never checked.",
-            "diff": {
-                "additions": 16,
-                "deletions": 12,
-                "files": 2
-            },
-            "files": [
-                ".github/scripts/new_versions.py",
-                ".github/workflows/new-versions.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 962,
-            "title": "Audit the recipes and concretize the base environments in CI",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/962",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - CI: Remove the workflows that concretize the nightlies, which are no longer built with Spack\n - CI: Add an audit workflow that runs `spack audit packages` and `spack audit packages-https` on all the recipes and verifies the checksums and commits of the versions added in a PR\n - CI: Concretize the packages changed in a PR and the `key4hep-base` and `key4hep-dev-external` environments, using `.latest-commit`, `.latest-packages-commit` and `.cherry-pick`\n - Fix the issues found by `spack audit`: `kkmcee`, `hep-flare`, `py-pyg4ometry`, `ddml`, `fccanalyses`, `fcc-config` and `guinea-pig` (removing `1.2.2rc`, whose `md5` no longer matches the archive)\n\nENDRELEASENOTES\n\nThe required status checks of the ruleset for `main` have to be updated, they still point to the removed j\u2026",
-            "diff": {
-                "additions": 221,
-                "deletions": 241,
-                "files": 13
-            },
-            "files": [
-                ".github/scripts/setup-spack.sh",
-                ".github/scripts/verify_checksums.py",
-                ".github/workflows/audit.yaml",
-                ".github/workflows/concretize-current-nightly.yaml",
-                ".github/workflows/concretize-nightly-latest-spack.yaml",
-                ".github/workflows/concretize.yaml",
-                "packages/ddml/package.py",
-                "packages/fcc-config/package.py",
-                "packages/fccanalyses/package.py",
-                "packages/guinea-pig/package.py",
-                "packages/hep-flare/package.py",
-                "packages/kkmcee/package.py",
-                "packages/py-pyg4ometry/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Gen",
-            "num": 76,
-            "title": "HepMCToEDMConverter: optional EventHeader with the event weights",
-            "url": "https://github.com/key4hep/k4Gen/pull/76",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "Hi, this PR adds writing the EventHeader based on the information from the HepMC3.\n\nBEGINRELEASENOTES\n- HepMCToEDMConverter: optionally write the `EventHeader` with the event weights and put the weight names into the metadata. Always put the generator tools into the metadata, if available\n- Add a test for the event weights with Pythia8\n- Tests: use the plugins from the build instead of the ones from the stack\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 195,
-                "deletions": 1,
-                "files": 6
-            },
-            "files": [
-                "k4Gen/CMakeLists.txt",
-                "k4Gen/data/ee_Z_ddbar_weights.cmd",
-                "k4Gen/options/pythiaWeights.py",
-                "k4Gen/src/components/HepMCToEDMConverter.cpp",
-                "k4Gen/src/components/HepMCToEDMConverter.h",
-                "k4Gen/tests/check_event_weights.py"
-            ],
-            "comments": [
-                {
-                    "author": "kjvbrt",
-                    "body": "> Not sure why, but it looks like the `EventHeader` collection does not arrive in the output file.\n\nTest environment was not setting `GAUDI_PLUGIN_PATH`, meaning k4Gen from the stack was picked up."
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [
-                {
-                    "author": "tmadlener",
-                    "state": "COMMENTED",
-                    "body": "Not sure why, but it looks like the `EventHeader` collection does not arrive in the output file."
-                }
-            ],
-            "reviews_total": 2
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4ActsTracking",
-            "num": 177,
-            "title": "Fix ILD SET pickup regex",
-            "url": "https://github.com/key4hep/k4ActsTracking/pull/177",
-            "author": "Zehvogel",
-            "mergedAt": "2026-12-01",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "Apparently, a single digit is not enough to count the 24 SET ladders. :)",
-            "diff": {
-                "additions": 4,
-                "deletions": 6,
-                "files": 1
-            },
-            "files": [
-                "k4ActsTracking/src/components/DD4hepBlueprintConstruction.cpp"
-            ],
-            "comments": [
-                {
-                    "author": "tmadlener",
-                    "body": "did you by any chance look at the output of this?"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "Can you put our usual tags for release notes back and update the top level comment such that the tagging script can pick this up?"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [
-                {
-                    "author": "tmadlener",
-                    "state": "APPROVED",
-                    "body": "\ud83d\ude48 only slightly embarrassing considering the comments. Thanks."
-                }
-            ],
-            "reviews_total": 7
         }
     ]
 }
