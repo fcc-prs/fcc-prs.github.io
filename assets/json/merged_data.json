@@ -1,6 +1,638 @@
 {
-    "updated_at": "2026-12-09T19:51:05Z",
+    "updated_at": "2026-12-10T21:47:27Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4geo",
+            "num": 699,
+            "title": "Remove the check for DDRec/DCH_info.h since it is always available",
+            "url": "https://github.com/key4hep/k4geo/pull/699",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Remove the CMake check for `DDRec/DCH_info.h` (DD4hep < 1.29) and the `DCH_INFO_H_EXIST` variable guarding tests, since DD4hep 1.39 is now required.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 17,
+                "deletions": 40,
+                "files": 2
+            },
+            "files": [
+                "CMakeLists.txt",
+                "test/CMakeLists.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "EDM4hep",
+            "num": 567,
+            "title": "Make the covariance matrices behave like python sequences",
+            "url": "https://github.com/key4hep/EDM4hep/pull/567",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Make the `CovMatrixNf` components behave like python sequences: add `__len__` and `__iter__` and bounds check `__getitem__` and `__setitem__`. Previously `list(cov)` read past the end of the underlying storage since `operator[]` is not bounds checked:\n```\narray:210: reference std::array<float, 6>::operator[](size_type) [_Tp = float, _Nm = 6]: Assertion '__n < this->size()' failed.\n```\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 53,
+                "deletions": 3,
+                "files": 3
+            },
+            "files": [
+                "python/edm4hep/__init__.py",
+                "test/test_EDM4hepFile.py",
+                "test/test_ExtraCode.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 5
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 990,
+            "title": "Test the setup scripts on AlmaLinux 9/10 and Ubuntu 26",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/990",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Test the nightlies setup script on AlmaLinux 9, AlmaLinux 10 and Ubuntu 26 (instead of Ubuntu 24), which are the platforms that are built. The releases setup script is only tested on AlmaLinux 9, since it does not support AlmaLinux 10 or Ubuntu 26.",
+            "diff": {
+                "additions": 4,
+                "deletions": 7,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/test-setup-scripts.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-doc",
+            "num": 180,
+            "title": "Bump astral-sh/setup-uv from 10.4.0 to 10.4.2",
+            "url": "https://github.com/key4hep/key4hep-doc/pull/180",
+            "author": "dependabot",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "tmadlener",
+            "labels": [
+                "dependencies",
+                "github_actions"
+            ],
+            "body": "Bumps [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) from 10.4.0 to 10.4.2.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/astral-sh/setup-uv/releases\">astral-sh/setup-uv's releases</a>.</em></p>\n<blockquote>\n<h2>v10.4.2 \ud83c\udf08 Respect the mirror setting when selecting the version manifest</h2>\n<h2>Changes</h2>\n<p>In v10.3.3 this action defaulted to download from the Astral Mirror and use GitHub as a fallback for both the version manifest and the uv archives. This change introduced a bug where <code>download-from-astral-mirror: false</code> was adhered to for the uv archives but ignored for the version manifest.</p>\n<p>Thank you <a href=\"https://github.com/Rudra-G-23\"><code>@\u200bRudra-G-23</code></a> for contributing to this fix.</p>\n<h2>\ud83d\udc1b B\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/build.yml"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": ":rocket: Documentation preview: https://key4hep.github.io/key4hep-doc/pr-preview/pr-180/\n\nIt becomes available once the github pages deployment has completed,\nis updated on every push and is removed once this PR is closed.\n<!-- Sticky Pull Request Commentpr-preview -->"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4ActsTracking",
+            "num": 184,
+            "title": "Pass an IVertexSeeder to the AMVF config",
+            "url": "https://github.com/key4hep/k4ActsTracking/pull/184",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Pass an `IVertexSeeder` to the `AdaptiveMultiVertexFinder` config, since passing an `IVertexFinder` is deprecated in acts-project/acts#6633.\n\nENDRELEASENOTES\n\nFixes the deprecation warning with ACTS main, which makes the `check-deprecation-warnings` job fail:\n```\nVertexFindingAlg.cpp:326:97: warning: 'Acts::AdaptiveMultiVertexFinder::Config::Config(Acts::AdaptiveMultiVertexFinder::VertexFitter, std::shared_ptr<const Acts::IVertexFinder>, Acts::ImpactPointEstimator, std::shared_ptr<const Acts::MagneticFieldProvider>)' is deprecated: Pass an IVertexSeeder to the config constructor [-Wdeprecated-declarations]\n```",
+            "diff": {
+                "additions": 3,
+                "deletions": 3,
+                "files": 1
+            },
+            "files": [
+                "k4ActsTracking/src/components/VertexFindingAlg.cpp"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4ActsTracking",
+            "num": 179,
+            "title": "Use a fixed random seed for ddsim in the tests",
+            "url": "https://github.com/key4hep/k4ActsTracking/pull/179",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Use a fixed random seed for ddsim in the tests, so every run simulates the same events.\n\nENDRELEASENOTES\n\nWithout `--random.seed`, ddsim picks a random seed, so every CI run simulates different events and failures can't be reproduced. For example, `check_MAIA_Gen3_twoWayInsideOut` failed once in the ACTS key4hep job (https://github.com/acts-project/acts/actions/runs/46900047025/job/143527301297) while passing in all other recent runs:\n```\nAssertionError: event 1, track 12: 2 hits, fewer than a seed\n```\n\nThis does not fix the underlying issue: the two-way inside-out CKF can output a track with fewer hits than a seed. A possible follow-up is to find a seed that reproduces it and then either drop such tracks (e.g. with `TrackSelector_MinMeasurements`) or relax the check.",
+            "diff": {
+                "additions": 6,
+                "deletions": 2,
+                "files": 1
+            },
+            "files": [
+                "test/CMakeLists.txt"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "I guess no comments means \ud83d\udc4d"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-actions",
+            "num": 67,
+            "title": "Use mold from the stack only for the CMake build",
+            "url": "https://github.com/key4hep/key4hep-actions/pull/67",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Replacing `/usr/bin/ld` with the image's mold changes the linker for everything in the container, including what tests compile at runtime. The image's mold is 2.40.4, which sizes Fortran common blocks from the first object instead of the largest one (fixed in mold 3.0.0), and this makes MadGraph return zero cross sections on ubuntu26 (https://github.com/mg5amcnlo/mg5amcnlo/pull/501). On the alma9 and alma10 nightlies the swap did nothing, since `ld` from LCG binutils comes first in `PATH`.\n\nNow `-DCMAKE_LINKER_TYPE=MOLD` is passed to CMake only when `ld.mold` comes from the stack, and `/usr/bin/ld` is left untouched. For the nightlies this needs `ld.mold` in the LCG view, which is being added; until then they build with GNU ld.",
+            "diff": {
+                "additions": 11,
+                "deletions": 5,
+                "files": 1
+            },
+            "files": [
+                "key4hep-build/action.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4RecTracker",
+            "num": 133,
+            "title": "Remove the check for DDRec/DCH_info.h, which is no longer used",
+            "url": "https://github.com/key4hep/k4RecTracker/pull/133",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Remove the CMake check for `DDRec/DCH_info.h`, which is no longer included anywhere (the wire tracker info now comes from `detectorCommon/WireTracker_info.h` in k4geo) and whose exclusion regex did not match any source file.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 0,
+                "deletions": 10,
+                "files": 1
+            },
+            "files": [
+                "WireTrackerDigi/CMakeLists.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "CLDConfig",
+            "num": 102,
+            "title": "Remove non-existing pdg and harmonize MCParticlesSkimmed with ILDConfig",
+            "url": "https://github.com/key4hep/CLDConfig/pull/102",
+            "author": "dudarboh",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "Zehvogel",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n\n- Fix typo in the PDG list of particles to keep for the MCParticlesSkimmed collection produced by RecoMCTruthLinker.\n\nENDRELEASENOTES\n\nParticles with PDG 3120 don't exist. I think it was meant to be $\\Lambda$ (3122).\nI would simply remove it to be consistent with [ILDConfig](https://github.com/iLCSoft/ILDConfig/blob/fc1c9f58f9912b4d1fb10da5defbaca2133d60a0/StandardConfig/production/HighLevelReco/HighLevelReco.py#L211).\nI think it would be nice to keep this setting synched between different detectors, as it is not really detector specific.\n\nI don't know any users of `MCParticlesSkimmed` collection to ask what subset of MCParticles would they use. Maybe this collection output can go from RecoMCTruthLinker completely at some point, as it doesn't seem to be used at all (plea\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "CLDConfig/HighLevelReco/RecoMCTruthLink.py"
+            ],
+            "comments": [
+                {
+                    "author": "Zehvogel",
+                    "body": "> I don't know any users of `MCParticlesSkimmed` collection to ask what subset of MCParticles would they use. Maybe this collection output can go from RecoMCTruthLinker completely at some point, as it doesn't seem to be used at all (please correct me if I am wrong).\r\n\r\nHi @dudarboh, I think their pu\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [
+                {
+                    "author": "Zehvogel",
+                    "state": "APPROVED",
+                    "body": "I think we can just merge this for now :)"
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "key4hep",
+            "repo": "CLDConfig",
+            "num": 101,
+            "title": "MLPF integration",
+            "url": "https://github.com/key4hep/CLDConfig/pull/101",
+            "author": "Zehvogel",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Adds the HitPF algorithm from [k4PFHitML](https://github.com/key4hep/k4PFHitML) to the CLD reconstruction, selected with `--particleFlow`. Pandora remains the default, so existing workflows are unchanged.\n\nWith `--particleFlow=MLPF` Pandora does not run, and neither does the high-level reconstruction, as it only runs on the PandoraPFOs. `Both` runs MLPF in addition to Pandora. MLPF needs the calo hit and track truth links from the RecoMCTruthLinker, so it is rejected with `--native`, `--overlay=Skip` and LCIO output.\n\nBEGINRELEASENOTES\n- Add MLPF (`PFHitML` from k4PFHitML) as a particle flow option\n  - `--particleFlow` selects `Pandora` (default), `MLPF` or `Both`\n  - `--MLPFModelDir` sets the directory of the ONNX models, by default the HitPF models on `/cvmfs/fcc.cern.ch`\n  - New collect\u2026",
+            "diff": {
+                "additions": 85,
+                "deletions": 2,
+                "files": 4
+            },
+            "files": [
+                "CLDConfig/CLDReconstruction.py",
+                "CLDConfig/HighLevelReco/RecoMCTruthLink.py",
+                "CLDConfig/ParticleFlow/MLPF.py",
+                "test/CMakeLists.txt"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "Some people said they wanted this in the release, can we go ahead with this @Zehvogel? I have no strong opinion on the comment I made"
+                },
+                {
+                    "author": "Zehvogel",
+                    "body": "> Some people said they wanted this in the release, can we go ahead with this @Zehvogel? I have no strong opinion on the comment I made\r\n\r\n@jmcarcell all good from my side, feel free to merge"
+                },
+                {
+                    "author": "jmcarcell",
+                    "body": "I added a warning message in case the cvmfs folder with the models is not found, so tests are not missing silently in case something goes wrong. Merging"
+                }
+            ],
+            "comments_total": 3,
+            "reviews": [],
+            "reviews_total": 3
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Reco",
+            "num": 83,
+            "title": "Run BIBUtils C++ unit tests with Catch2",
+            "url": "https://github.com/key4hep/k4Reco/pull/83",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Use Catch2 v3 for the BIBUtils C++ unit tests (`testTrackHelix` and `testCopyLinks`) when `BUILD_TESTING` is enabled.\n\nENDRELEASENOTES\n\n`testBIBUtils` registers three cases with CTest: prompt trajectories, looping trajectories, and truth-link preservation with colliding `ObjectID`s. Python integration tests are unchanged.",
+            "diff": {
+                "additions": 35,
+                "deletions": 48,
+                "files": 3
+            },
+            "files": [
+                "test/BIBUtils/testCopyLinks.cpp",
+                "test/BIBUtils/testTrackHelix.cpp",
+                "test/CMakeLists.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4GeneratorsConfig",
+            "num": 99,
+            "title": "Fix generator inconsistencies in EW scheme ",
+            "url": "https://github.com/key4hep/k4GeneratorsConfig/pull/99",
+            "author": "apricePhy",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "apricePhy",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Thank you for writing the text to appear in the release notes. It will show up\n  exactly as it appears between the two bold lines\n- ...\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 540,
+                "deletions": 271,
+                "files": 135
+            },
+            "files": [
+                "docs/config.md",
+                "docs/found-issues.md",
+                "k4GeneratorsConfig/src/eventGenerationCollections2Root.cxx",
+                "k4GeneratorsConfig/src/key4HEPAnalysis.cxx",
+                "python/Generators/Babayaga.py",
+                "python/Generators/GeneratorBase.py",
+                "python/Generators/KKMC.py",
+                "python/Generators/Madgraph.py",
+                "python/Generators/Pythia.py",
+                "python/Generators/PythiaProcDB.py",
+                "python/Generators/Sherpa.py",
+                "python/Generators/SherpaProcDB.py",
+                "python/Generators/Whizard.py",
+                "python/Generators/WhizardProcDB.py",
+                "python/YamlInputReader.py",
+                "test/CMakeLists.txt",
+                "test/ref-results/KKMC/Muon350/Muon350_ISR.dat",
+                "test/ref-results/KKMC/Muon350/Run_Muon350_ISR.sh",
+                "test/ref-results/KKMC/Muon91.2/Muon91.2.dat",
+                "test/ref-results/KKMC/Muon91.2/Run_Muon91.2.sh",
+                "test/ref-results/KKMC/MuonNeutrino350/MuonNeutrino350.dat",
+                "test/ref-results/KKMC/MuonNeutrino350/Run_MuonNeutrino350.sh",
+                "test/ref-results/KKMC/MuonNeutrino91.2/MuonNeutrino91.2_ISR.dat",
+                "test/ref-results/KKMC/MuonNeutrino91.2/Run_MuonNeutrino91.2_ISR.sh",
+                "test/ref-results/KKMC/Tau350/Run_Tau350.sh",
+                "test/ref-results/KKMC/Tau350/Tau350.dat",
+                "test/ref-results/KKMC/Tau91.2/Run_Tau91.2_ISR.sh",
+                "test/ref-results/KKMC/Tau91.2/Tau91.2_ISR.dat",
+                "test/ref-results/Madgraph/Difermion_Polarized/pythiaDifermion_Polarized.cmnd",
+                "test/ref-results/Madgraph/Muon250/pythiaMuon250_ISR_BSTilc.cmnd"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "I'd like to tag to make a release of the Key4hep stack. Do you want to merge this before? I don't think people use this package from the release (using `main` instead)."
+                },
+                {
+                    "author": "apricePhy",
+                    "body": "> I'd like to tag to make a release of the Key4hep stack. Do you want to merge this before? I don't think people use this package from the release (using `main` instead).\r\n\r\nYes, I think (pending Dirk's review) this can go in very fast and be include"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [
+                {
+                    "author": "dirkzerwas",
+                    "state": "COMMENTED",
+                    "body": "Looks great, the important mods from the other PR incorporated,"
+                }
+            ],
+            "reviews_total": 3
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1753,
+            "title": "MaterialManager: relocate the navigator after a very short step",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1753",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\r\n- `MaterialManager::materialsBetween`: call `FindNode()` after moving the point over a step shorter than `MINSTEP`, and read the step length after the following step. Fixes the missing material behind the IDEA/ALLEGRO drift chamber ([k4geo#496](https://github.com/key4hep/k4geo/issues/496)) and volumes dropped after a short step.\r\n\r\nENDRELEASENOTES\r\n\r\nIn the drift chamber of IDEA/ALLEGRO, TGeo returns many steps shorter than `MINSTEP`. `materialsBetween` then moves the point with `SetCurrentPoint`, which only changes the coordinates, so the navigator is still in the old volume. After this the scan stays in the drift-chamber gas until the end of the world, and the barrel shows no material behind it ([k4geo#496](https://github.com/key4hep/k4geo/issues/496)). Also, `GetStep(\u2026",
+            "diff": {
+                "additions": 5,
+                "deletions": 2,
+                "files": 1
+            },
+            "files": [
+                "DDRec/src/MaterialManager.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u20021d 1h 55m 48s \u23f1\ufe0f\n\u2007\u2008388 tests\u2003\u2007\u2008388 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008412 runs\u200a\u20033\u2008412 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit 4f1b1182.\n\n[test-results]:data:application/gzip;base64,H4sIAEa0GmsC/12MSwrDIBQArxJcd+Hzk5hephg/IE1i8bMqvXuNBGO7nBmYN7JuNRHdBxC3AcXs0kU6B5mc3wvPlLJDlZqOTkWjR8xK/aun\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1750,
+            "title": "LCIO: write the energy of calorimeter hits without MC contributions",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1750",
+            "author": "mattleblanc",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- DDG4/LCIO: `SimCalorimeterHit`s from hits without MC contributions now carry their energy (they were written with energy 0).\nENDRELEASENOTES\n\nSplit out of #1744, this one should get merged first.\n\nThe LCIO conversion never sets a hit's energy directly: LCIO sums it from the `addMCParticleContribution` calls, so a hit with no contributions ends up with energy 0.\n\nThe existing calorimeter actions always add contributions, so nothing changes for them, but calibration hits have no contributions by default. Now a hit without contributions gets `setEnergy(energyDeposit)`.\n\nEDM4hep and ROOT output need no fix as they were already correct.",
+            "diff": {
+                "additions": 3,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "DDG4/lcio/LCIOConversions.cpp"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "copilot-pull-request-reviewer",
+                    "state": "COMMENTED",
+                    "body": "<!-- ccr-overview-v2 -->\n\n### \ud83d\udfe2 Approval recommended\n\nNo active review issues are reported for the change preserving energy in calorimeter hits without MC contributions.\n\n**No open issues** \ud83c\udf89\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nFixes DDG4\u2019s LCIO output so calorime\u2026"
+                }
+            ],
+            "reviews_total": 10
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1746,
+            "title": "Use C++17 features in the BitFieldCoder",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1746",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- BitFieldCoder: use C++17 features. Lookups by name take a `std::string_view`, so no temporary `std::string` is created for literals, and the description is parsed with `std::string_view` and `std::from_chars`. Add `constexpr` and `noexcept`, and remove the defaulted special members (there was no move assignment, so moves were copies).\n- BitFieldCoder: invalid numbers in the description now throw instead of being parsed silently as something else, for example `a:1:x` was accepted as a field of width 0 and `a:3x` as width 3.\n- Deprecate `StringTokenizer`, which is no longer used.\n\nENDRELEASENOTES\n\nThe output of `fieldDescription()`, `valueString()` and the parsing of valid descriptions (including whitespace, a leading `+` and empty tokens) don't change. Files written with\u2026",
+            "diff": {
+                "additions": 156,
+                "deletions": 177,
+                "files": 3
+            },
+            "files": [
+                "DDCore/include/DDSegmentation/BitFieldCoder.h",
+                "DDCore/src/segmentations/BitFieldCoder.cpp",
+                "DDTest/src/test_bitfieldcoder.cc"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200714 files\u2004\u2003\u2007\u2008\u200714 suites\u2004\u2003\u200222h 8m 34s \u23f1\ufe0f\n\u2007\u2008387 tests\u2003\u2007\u2008383 \u2705\u20030 \ud83d\udca4\u20034 \u274c\n2\u2008395 runs\u200a\u20032\u2008383 \u2705\u20035 \ud83d\udca4\u20037 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/148541115405).\n\nResults for commit dbe659f0.\n\n[test-results]:data:application/gzip;base64,H4\u2026"
+                },
+                {
+                    "author": "andresailer",
+                    "body": "There are now conflicts in this PR"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1727,
+            "title": "build(deps): bump cvmfs-contrib/github-action-cvmfs from 5.6 to 5.7",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1727",
+            "author": "dependabot",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "andresailer",
+            "labels": [
+                "dependencies",
+                "github_actions"
+            ],
+            "body": "Bumps [cvmfs-contrib/github-action-cvmfs](https://github.com/cvmfs-contrib/github-action-cvmfs) from 5.6 to 5.7.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/cvmfs-contrib/github-action-cvmfs/releases\">cvmfs-contrib/github-action-cvmfs's releases</a>.</em></p>\n<blockquote>\n<h2>v5.7</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>fix: abort when cvmfs package installation fails by <a href=\"https://github.com/veprbl\"><code>@\u200bveprbl</code></a> in <a href=\"https://redirect.github.com/cvmfs-contrib/github-action-cvmfs/pull/72\">cvmfs-contrib/github-action-cvmfs#72</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/veprbl\"><code>@\u200bveprbl</code></a> made their first contribution in <a href=\"https://redirect.github.com/cvmfs-contrib/git\u2026",
+            "diff": {
+                "additions": 7,
+                "deletions": 7,
+                "files": 4
+            },
+            "files": [
+                ".github/workflows/clang-tidy.yml",
+                ".github/workflows/coverity.yml",
+                ".github/workflows/linux.yml",
+                ".github/workflows/python.yml"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200715 files\u2004\u2003\u2007\u2008\u200715 suites\u2004\u2003\u200218h 44m 52s \u23f1\ufe0f\n\u2007\u2008375 tests\u2003\u2007\u2008372 \u2705\u20030 \ud83d\udca4\u20033 \u274c\n2\u2008634 runs\u200a\u20032\u2008628 \u2705\u20033 \ud83d\udca4\u20033 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/134459792922).\n\nResults for commit ca6b115f.\n\n[test-results]:data:application/gzip;base64,H\u2026"
+                },
+                {
+                    "author": "andresailer",
+                    "body": "@dependabot rebase"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1749,
+            "title": "DDG4.py: pass the action parameters to readouts with multiple hits collections",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1749",
+            "author": "mattleblanc",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\r\n- DDG4.py: `Geant4.setupDetector` for readouts with multiple collections:\r\n  - the action parameters, `(type, {params})`, now apply to every collection without its own action type (they were dropped);\r\n  - per-collection parameters, `(name, type, {params})`, work again (since 821c8533 they were converted to a string, and `.items()` raised an AttributeError);\r\n  - a collection's own action type no longer carries over to the collections after it.\r\n\r\nENDRELEASENOTES\r\n\r\nSplit out of #1744.\r\n\r\nWhile working on the calibhits implementation, I bumped into this.\r\n\r\nThe loop over hits collections in `setupDetector` started every collection with empty parameters, converted per-collection parameters to a string, and let one collection's action type overwrite the default for the res\u2026",
+            "diff": {
+                "additions": 62,
+                "deletions": 2,
+                "files": 3
+            },
+            "files": [
+                "DDG4/python/DDG4.py",
+                "examples/ClientTests/CMakeLists.txt",
+                "examples/ClientTests/scripts/MultiCollectionsParameters.py"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200717 files\u2004\u2003\u2007\u2008\u200717 suites\u2004\u2003\u20021d 4h 34m 4s \u23f1\ufe0f\n\u2007\u2008388 tests\u2003\u2007\u2008384 \u2705\u20030 \ud83d\udca4\u20034 \u274c\n3\u2008086 runs\u200a\u20033\u2008079 \u2705\u20033 \ud83d\udca4\u20034 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/148590182225).\n\nResults for commit d26a1fb3.\n\n[test-results]:data:application/gzip;base64,\u2026"
+                },
+                {
+                    "author": "andresailer",
+                    "body": "What does \"named collections\" mean? aren't all collections named?"
+                },
+                {
+                    "author": "mattleblanc",
+                    "body": "Sure, I meant multiple hits collections. I've rephrased the title and description, I'll push to update the place that term appears in the docstrings momentarily."
+                },
+                {
+                    "author": "andresailer",
+                    "body": "Thanks!"
+                }
+            ],
+            "comments_total": 4,
+            "reviews": [
+                {
+                    "author": "copilot-pull-request-reviewer",
+                    "state": "COMMENTED",
+                    "body": "<!-- ccr-overview-v2 -->\n\n### \ud83d\udfe1 Changes recommended\n\nThe regression test uses the same action type for every collection and checks only properties, so it cannot detect action-type leakage into a subsequent default collection.\n\n<details open>\n<summary><strong>1 open issue</strong></summary>\n\n- <pictu\u2026"
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "podio",
+            "num": 1104,
+            "title": "Disable the strace test for the Key4hep nightlies",
+            "url": "https://github.com/AIDASoft/podio/pull/1104",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Disable the strace test for the Key4hep nightlies, where ROOT 6.42 is being built, as it is already done for the dev4 LCG nightlies.\n\nENDRELEASENOTES\n\n```\nToo many lines in strace.log (52214), test failed!\n```\n\nFailing workflow: https://github.com/AIDASoft/podio/actions/runs/47774706993/job/146479101788",
+            "diff": {
+                "additions": 2,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/key4hep.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "podio",
+            "num": 1105,
+            "title": "Add a dictionary for std::tuple<std::string, std::string>",
+            "url": "https://github.com/AIDASoft/podio/pull/1105",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "Writing a file needs the TClass for `std::tuple<std::string, std::string>`, the element of the EDM definitions vector. There is a dictionary for the vector but not for the tuple, so ROOT builds one at runtime. Adding the dictionary saves close to 300 ms (on a fast machine, probably typically more) in every job that writes a file, with both the TTree and the RNTuple writers.\n\nBEGINRELEASENOTES\n - Add a dictionary for `std::tuple<std::string, std::string>` so that it is not generated at runtime when writing files.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 1,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "src/selection.xml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "PandoraPFAOrg",
+            "repo": "LCContent",
+            "num": 54,
+            "title": "Update CI workflows to latest versions",
+            "url": "https://github.com/PandoraPFAOrg/LCContent/pull/54",
+            "author": "tmadlener",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "",
+            "diff": {
+                "additions": 16,
+                "deletions": 14,
+                "files": 2
+            },
+            "files": [
+                ".github/workflows/downstream-build.yaml",
+                ".github/workflows/key4hep-build.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4geo",
@@ -325,50 +957,6 @@
         {
             "org": "key4hep",
             "repo": "k4geo",
-            "num": 698,
-            "title": "Vertex and Si wrapper: improve the material seen by DDKalTest",
-            "url": "https://github.com/key4hep/k4geo/pull/698",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-12-08",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- improve the material seen by DDKalTest in IDEA_o1_v04 / ALLEGRO_o1_v03\nENDRELEASENOTES\n\nFollow-up of #696, which reorganised the helper surfaces of the vertex detector and Si wrapper used by DDKalTest (and thus conformal tracking):\n- IDEA_o1_v04 / ALLEGRO_o1_v03 vertex disks: include the material of the stave supports in the sensor surfaces instead of separate helper surfaces, which DDKalTest sorts after the sensors they support, so that their material was skipped between hits on consecutive disks.\n- IDEA_o1_v04 / ALLEGRO_o1_v03 vertex outer barrel, vertex disks and Si wrapper: helper surface on the water of the cooling pipes (the Kapton walls stay without surface).\n- VertexEndcap_detailed_o1_v04: swap the inner and outer thickness of the sensor surfaces for the modules\u2026",
-            "diff": {
-                "additions": 84,
-                "deletions": 42,
-                "files": 6
-            },
-            "files": [
-                "FCCee/IDEA/compact/IDEA_o1_v04/SiliconWrapper_o1_v02.xml",
-                "FCCee/IDEA/compact/IDEA_o1_v04/VertexDisks_o1_v04.xml",
-                "FCCee/IDEA/compact/IDEA_o1_v04/VertexOuterBarrel_o1_v04.xml",
-                "FCCee/IDEA/compact/IDEA_o1_v04/Vertex_outerVertex_module_disks.xml",
-                "detector/tracker/VertexBarrel_detailed_o1_v04_geo.cpp",
-                "detector/tracker/VertexEndcap_detailed_o1_v04_geo.cpp"
-            ],
-            "comments": [
-                {
-                    "author": "giovannimarchiori",
-                    "body": "**Tests.** Same simulated events (ALLEGRO_o1_v03, simulated with the nightly geometry) reconstructed with conformal tracking (FCC-config main, k4Reco of the nightlies): 1000 single mu- per point, barrel (40-140 deg) and forward (15-40 deg), and 1000 Z->qq events at 91 GeV. Tracks are matched to the \u2026"
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "Tagging @armin-ilg"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [
-                {
-                    "author": "armin-ilg",
-                    "state": "APPROVED",
-                    "body": "Thanks for the changes. Besides the point about the above/below thickness that I wanted to raise, everything else looks good."
-                }
-            ],
-            "reviews_total": 4
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4geo",
             "num": 696,
             "title": "Fixing missing material in detailed vertex detectors when using DDKalTest",
             "url": "https://github.com/key4hep/k4geo/pull/696",
@@ -452,11 +1040,63 @@
                 {
                     "author": "armin-ilg",
                     "body": "Hi @giovannimarchiori \r\n\r\nThank you for your work and the added changes. Yes, this all looks good, please go ahead with merging.\r\n\r\nConcerning vertexing performance: I made some local tests comparing the impact of the missing material surfaces in CLD_o5_v01 (FCC-SEED barrel) with conformal tracking,\u2026"
+                },
+                {
+                    "author": "k4bench-bot",
+                    "body": "<!-- k4bench-blame-comment:v1 suite=reco window=2026-12-08..2026-12-09 -->\n<!-- k4bench-blame-facts:6a7ee557861c85e6 -->\n<!-- k4bench-blame-cumulative:v2 eNrFkkGLwjAQhf9LzokkpZZ6XNRdvLiLoMKKDGn7kGCTlESq7K_fePQiRRRv8x4M38yb2e3YYjb_IK-olznj7FIWVOQC7UQc6loVwnenZHclAfRbVYTaTlRyKh3RGodURtTeNZE6BEIPd2045p\u2026"
+                },
+                {
+                    "author": "jmcarcell",
+                    "body": "Note that this does make it to the next release"
                 }
             ],
-            "comments_total": 13,
+            "comments_total": 15,
             "reviews": [],
             "reviews_total": 5
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4geo",
+            "num": 698,
+            "title": "Vertex and Si wrapper: improve the material seen by DDKalTest",
+            "url": "https://github.com/key4hep/k4geo/pull/698",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-08",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- improve the material seen by DDKalTest in IDEA_o1_v04 / ALLEGRO_o1_v03\nENDRELEASENOTES\n\nFollow-up of #696, which reorganised the helper surfaces of the vertex detector and Si wrapper used by DDKalTest (and thus conformal tracking):\n- IDEA_o1_v04 / ALLEGRO_o1_v03 vertex disks: include the material of the stave supports in the sensor surfaces instead of separate helper surfaces, which DDKalTest sorts after the sensors they support, so that their material was skipped between hits on consecutive disks.\n- IDEA_o1_v04 / ALLEGRO_o1_v03 vertex outer barrel, vertex disks and Si wrapper: helper surface on the water of the cooling pipes (the Kapton walls stay without surface).\n- VertexEndcap_detailed_o1_v04: swap the inner and outer thickness of the sensor surfaces for the modules\u2026",
+            "diff": {
+                "additions": 84,
+                "deletions": 42,
+                "files": 6
+            },
+            "files": [
+                "FCCee/IDEA/compact/IDEA_o1_v04/SiliconWrapper_o1_v02.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/VertexDisks_o1_v04.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/VertexOuterBarrel_o1_v04.xml",
+                "FCCee/IDEA/compact/IDEA_o1_v04/Vertex_outerVertex_module_disks.xml",
+                "detector/tracker/VertexBarrel_detailed_o1_v04_geo.cpp",
+                "detector/tracker/VertexEndcap_detailed_o1_v04_geo.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "giovannimarchiori",
+                    "body": "**Tests.** Same simulated events (ALLEGRO_o1_v03, simulated with the nightly geometry) reconstructed with conformal tracking (FCC-config main, k4Reco of the nightlies): 1000 single mu- per point, barrel (40-140 deg) and forward (15-40 deg), and 1000 Z->qq events at 91 GeV. Tracks are matched to the \u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Tagging @armin-ilg"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [
+                {
+                    "author": "armin-ilg",
+                    "state": "APPROVED",
+                    "body": "Thanks for the changes. Besides the point about the above/below thickness that I wanted to raise, everything else looks good."
+                }
+            ],
+            "reviews_total": 4
         },
         {
             "org": "key4hep",
@@ -2769,227 +3409,6 @@
                 }
             ],
             "comments_total": 5,
-            "reviews": [],
-            "reviews_total": 2
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 983,
-            "title": "Remove dev-external-related workflows and dockerfile",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/983",
-            "author": "madbaron",
-            "mergedAt": "2026-12-03",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Removed github workflows publishing Ubuntu24 dev-external images\n\nENDRELEASENOTES\n\nFollowing a discussion with @tmadlener, I'm removing the workflow and related dockerfile, since this has by now no users (at least that we know of).\n\nI thought about keeping the Dockerfile around as an example, but concluded itt could cause more confusion than good.\nI'm happy to keep it around if people have different opinions",
-            "diff": {
-                "additions": 4,
-                "deletions": 306,
-                "files": 7
-            },
-            "files": [
-                ".github/workflows/build.yaml",
-                ".github/workflows/concretize.yaml",
-                ".github/workflows/docker-build-push-template.yaml",
-                ".github/workflows/image-template.yaml",
-                "Docker/ubuntu24/Dockerfile-externals",
-                "environments/README.md",
-                "environments/key4hep-dev-external/spack.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4ActsTracking",
-            "num": 180,
-            "title": "Use eBoundDir0/eBoundDir1 instead of the deprecated eBoundPhi/eBoundTheta",
-            "url": "https://github.com/key4hep/k4ActsTracking/pull/180",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-03",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Use `eBoundDir0`/`eBoundDir1` instead of `eBoundPhi`/`eBoundTheta`, deprecated in acts-project/acts#6595.\n\nENDRELEASENOTES\n\nFixes the deprecation warnings with ACTS main, which make the `check-deprecation-warnings` job fail:\n```\nCKFTracking.hxx:48:13: warning: 'Acts::eBoundPhi' is deprecated: Use eBoundDir0 for raw direction coordinates [-Wdeprecated-declarations]\n```",
-            "diff": {
-                "additions": 5,
-                "deletions": 5,
-                "files": 3
-            },
-            "files": [
-                "k4ActsTracking/include/k4ActsTracking/CKFRunner.hxx",
-                "k4ActsTracking/include/k4ActsTracking/CKFTracking.hxx",
-                "k4ActsTracking/src/components/CKFTrackingAlg.cpp"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4EDM4hep2LcioConv",
-            "num": 139,
-            "title": "Link TestUtils against EDM4HEP::utils",
-            "url": "https://github.com/key4hep/k4EDM4hep2LcioConv/pull/139",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-03",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Link the `TestUtils` test library against `EDM4HEP::utils`\n\nENDRELEASENOTES\n\nFound when linking with `-Wl,-z,defs`:\n```\nEDM4hep2LCIOUtilities.cc:515: undefined reference to `edm4hep::utils::PIDHandler::setAlgoInfo(podio::Frame&, edm4hep::ParticleIDCollection&, std::string const&, edm4hep::utils::ParticleIDMeta const&)'\n```\n\nNeeded for key4hep/key4hep-actions#65",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "tests/CMakeLists.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Reco",
-            "num": 87,
-            "title": "Link k4RecoPlugins against streamlog and ROOT graphics libraries",
-            "url": "https://github.com/key4hep/k4Reco/pull/87",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-03",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Link `k4RecoPlugins` against streamlog, `ROOT::Gpad` and `ROOT::Graf`, which are used by the tracking components but were not linked\n\nENDRELEASENOTES\n\nFound when linking with `-Wl,-z,defs`:\n```\nConformalTracking.cpp:102: undefined reference to `streamlog::out'\nConformalTracking.cpp:343: undefined reference to `TCanvas::TCanvas(char const*, char const*, int)'\nConformalTracking.cpp:2498: undefined reference to `TLine::TLine(double, double, double, double)'\n```\n\nNeeded for key4hep/key4hep-actions#65",
-            "diff": {
-                "additions": 3,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "k4Reco/CMakeLists.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "k4DTF",
-            "num": 1,
-            "title": "Finish initial setup and add testing",
-            "url": "https://github.com/HEP-FCC/k4DTF/pull/1",
-            "author": "njurik",
-            "mergedAt": "2026-12-03",
-            "mergedBy": "njurik",
-            "labels": [],
-            "body": "Adding several changes to the interface with the core DTF to get things working, along with testing and validation tools.",
-            "diff": {
-                "additions": 7334,
-                "deletions": 1055,
-                "files": 78
-            },
-            "files": [
-                ".gitignore",
-                "CMakeLists.txt",
-                "README.md",
-                "cmake/k4DTFConfig.cmake.in",
-                "examples/analysis_B0_to_Kpi.py",
-                "examples/dtf_test_samples/README.md",
-                "examples/dtf_test_samples/analysis/stage1_dtf_inputs.py",
-                "examples/dtf_test_samples/generation/Bd2D0Pi0_D0KK.dec",
-                "examples/dtf_test_samples/generation/Bd2DstPi_D0Kpi.dec",
-                "examples/dtf_test_samples/generation/Bu2D0K_D0KSpipi.dec",
-                "examples/dtf_test_samples/generation/Bu2D0K_D0Kpi.dec",
-                "examples/dtf_test_samples/generation/Bu2D0Pi_D0Kpipi0.dec",
-                "examples/dtf_test_samples/generation/generate.sh",
-                "examples/dtf_test_samples/generation/p8_ee_Zbb_ecm91_EvtGen_DTF.cmd",
-                "examples/dtf_test_samples/generation/p8_ee_Zbb_ecm91_EvtGen_k4Interface.cmd",
-                "k4DTF/CMakeLists.txt",
-                "k4DTF/include/k4DTF/CalorimeterResolution.h",
-                "k4DTF/include/k4DTF/ChiSquare.h",
-                "k4DTF/include/k4DTF/DTFParticle.h",
-                "k4DTF/include/k4DTF/DecayDescriptor.h",
-                "k4DTF/include/k4DTF/DecayTreeFitter.h",
-                "k4DTF/include/k4DTF/ErrCode.h",
-                "k4DTF/include/k4DTF/FitResult.h",
-                "k4DTF/include/k4DTF/ParticleTable.h",
-                "k4DTF/include/k4DTF/TreeInput.h",
-                "k4DTF/include/k4DTF/core/DecayNodeInput.h",
-                "k4DTF/include/k4DTF/core/Helix.h",
-                "k4DTF/include/k4DTF/core/ParticleMeasurement.h",
-                "k4DTF/src/CalorimeterResolution.cpp",
-                "k4DTF/src/DTFParticle.cpp"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1748,
-            "title": "feat(DDG4): HepMC3 event weights in the EDM4hep output",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1748",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-03",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "Hello,\n\nthis PR fixes issues in propagating the event weights from the input to the output EDM4hep file.\n\nBEGINRELEASENOTES\n- Geant4Output2EDM4hep: for HepMC3 input with more than one weight, fill `EventHeader.weights` and write the weight names to the file metadata (`EventWeightNames`).\n- HEPMC3FileReader: with several HepMC3 inputs, keep the event weights and their names from the first input providing weights, instead of the last one.\n- Add the test `t_ddsim_hepmc_event_weights` with a small HepMC3 input with three weights.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 132,
-                "deletions": 2,
-                "files": 5
-            },
-            "files": [
-                "DDG4/edm4hep/Geant4Output2EDM4hep.cpp",
-                "DDG4/hepmc/HepMC3FileReader.cpp",
-                "DDTest/CMakeLists.txt",
-                "DDTest/inputFiles/weights.hepmc",
-                "DDTest/python/check_hepmc3_event_weights.py"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200715 files\u2004\u2003\u2007\u2008\u200715 suites\u2004\u2003\u20021d 5h 2m 54s \u23f1\ufe0f\n\u2007\u2008381 tests\u2003\u2007\u2008370 \u2705\u2003\u20070 \ud83d\udca4\u200311 \u274c\n2\u2008399 runs\u200a\u20032\u2008364 \u2705\u200317 \ud83d\udca4\u200318 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/144391994965).\n\nResults for commit 3f87c244.\n\n[test-results]:data:application/gzip;bas\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 4
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1742,
-            "title": "fix(DDG4): event weight 1 in the EDM4hep output if the input provides none",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1742",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-03",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Geant4Output2EDM4hep: set the event weight to 1 instead of 0 if the input provides none (e.g. particle gun).\n- Add the test `t_ddsim_gun_default_event_weight` checking the event weight of the particle gun output.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 49,
-                "deletions": 2,
-                "files": 3
-            },
-            "files": [
-                "DDG4/edm4hep/Geant4Output2EDM4hep.cpp",
-                "DDTest/CMakeLists.txt",
-                "DDTest/python/check_default_event_weight.py"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200716 files\u2004\u2003\u2007\u2008\u200716 suites\u2004\u2003\u200222h 1m 49s \u23f1\ufe0f\n\u2007\u2008379 tests\u2003\u2007\u2008373 \u2705\u2003\u20070 \ud83d\udca4\u2003\u20076 \u274c\n2\u2008705 runs\u200a\u20032\u2008683 \u2705\u200312 \ud83d\udca4\u200310 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/143589301400).\n\nResults for commit b4f87800.\n\n[test-results]:data:application/gzip;base6\u2026"
-                }
-            ],
-            "comments_total": 1,
             "reviews": [],
             "reviews_total": 2
         }
