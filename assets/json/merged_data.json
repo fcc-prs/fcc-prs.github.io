@@ -1,6 +1,523 @@
 {
-    "updated_at": "2026-12-10T21:47:27Z",
+    "updated_at": "2026-12-11T22:46:43Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4geo",
+            "num": 700,
+            "title": "Fix overlinking of k4geo, k4geoG4 and detectorCommon",
+            "url": "https://github.com/key4hep/k4geo/pull/700",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Fix overlinking: `detectorCommon` no longer links to DDG4 (it did not use it, remove unused DDG4 and Geant4 includes) and links to CLHEP instead, which is the only thing it needs. `k4geo` no longer links to `detectorCommon` (only the header-only `WireTracker_info.h` is used) and therefore it does not depend on Geant4 anymore. `k4geoG4` no longer links to `DDRec` and `detectorCommon`, which were unused.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 4,
+                "deletions": 10,
+                "files": 3
+            },
+            "files": [
+                "CMakeLists.txt",
+                "detectorCommon/CMakeLists.txt",
+                "detectorCommon/src/DetUtils_k4geo.cpp"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "key4hep-detective",
+                    "state": "COMMENTED",
+                    "body": "### AI review\n\n**Minor issues found**\n\nThe nightly configure failure came from a DNS error in the existing optional beam-pipe CAD download. With the download disabled, the build and install passed without compiler warnings, both CLIC tests passed, the SiD test passed on retry, and a downstream progr\u2026"
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "key4hep",
+            "repo": "EDM4hep",
+            "num": 569,
+            "title": "Update outdated documentation",
+            "url": "https://github.com/key4hep/EDM4hep/pull/569",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Update outdated documentation\n  - README: remove the beta status note, add missing dependencies (C++20, nlohmann_json, Catch2), bump the minimum ROOT version to 6.28/04 (required by podio), fix the python bindings install path in `PYTHONPATH`\n  - `contributing.md`: use `main` instead of `master`, use `EDM4hep` in URLs and remove the statement about only allowing rebase merges\n  - `VertexRecoParticleRecos.md`: fix the description of the relations (`decayVertex` instead of `startVertex`), use the correct `VertexRecoParticleLink` type, fix the code examples and mention that links for different purposes should be stored in separate collections\n\nENDRELEASENOTES\n\nAll the code snippets in `doc/VertexRecoParticleRecos.md` have been compiled and run (including the LCIO ones) and\u2026",
+            "diff": {
+                "additions": 62,
+                "deletions": 46,
+                "files": 3
+            },
+            "files": [
+                "README.md",
+                "doc/VertexRecoParticleRecos.md",
+                "doc/contributing.md"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 993,
+            "title": "Add k4reco 0.6.0",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/993",
+            "author": "key4hep-spack-bot",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Add k4reco 0.6.0",
+            "diff": {
+                "additions": 4,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "packages/k4reco/package.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 991,
+            "title": "Add k4pfhitml 00-03",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/991",
+            "author": "key4hep-spack-bot",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Add k4pfhitml 00-03",
+            "diff": {
+                "additions": 4,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "packages/k4pfhitml/package.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4GaudiPandora",
+            "num": 71,
+            "title": "Allow small absolute tolerance for calo hit time comparison",
+            "url": "https://github.com/key4hep/k4GaudiPandora/pull/71",
+            "author": "tmadlener",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Loosen the comparison requirements in tests to avoid running into differences caused by compiler-dependent math operations (FMA).\n\nENDRELEASENOTES\n\n\nThe digitizers subtract a time of flight correction from the absolute hit time, both in float. The correction can differ by a float ULP between builds (e.g. FMA contraction), and since it almost cancels the hit time this becomes a sizeable relative difference of the corrected time. Compare the time with an absolute tolerance of 10 fs instead of exactly.\n\nFixes #70",
+            "diff": {
+                "additions": 14,
+                "deletions": 3,
+                "files": 1
+            },
+            "files": [
+                "test/scripts/compare-calohits.py"
+            ],
+            "comments": [
+                {
+                    "author": "tmadlener",
+                    "body": "@SanghyunKo tagging you here because you did something in this direction already in https://github.com/key4hep/k4GaudiPandora/pull/62 which for some reason was not enough.\n\nThis should fix current failures of the `downstream-build` workflows that we see in many key4hep PRs."
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Bench",
+            "num": 312,
+            "title": "chore(deps): bump streamlit from 1.67.0 to 1.68.0",
+            "url": "https://github.com/key4hep/k4Bench/pull/312",
+            "author": "dependabot",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [streamlit](https://github.com/streamlit/streamlit) from 1.67.0 to 1.68.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/streamlit/streamlit/releases\">streamlit's releases</a>.</em></p>\n<blockquote>\n<h2>1.68.0</h2>\n<!-- raw HTML omitted -->\n<h2>What's Changed</h2>\n<h3>Breaking Changes \ud83d\udee0</h3>\n<ul>\n<li>[fix] Add at.bottom and keep icons in AppTest pills options by <a href=\"https://github.com/lukasmasuch\"><code>@\u200blukasmasuch</code></a> in <a href=\"https://redirect.github.com/streamlit/streamlit/pull/18069\">streamlit/streamlit#18069</a></li>\n</ul>\n<h3>New Features \ud83c\udf89</h3>\n<ul>\n<li>[feature] Add server.xsrfCookiePartitioned config option by <a href=\"https://github.com/sfc-gh-gwatters\"><code>@\u200bsfc-gh-gwatters</code></a> in <a href=\"https://redire\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Bench",
+            "num": 313,
+            "title": "chore(deps): bump streamlit from 1.67.0 to 1.68.0 in /dashboard",
+            "url": "https://github.com/key4hep/k4Bench/pull/313",
+            "author": "dependabot",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [streamlit](https://github.com/streamlit/streamlit) from 1.67.0 to 1.68.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/streamlit/streamlit/releases\">streamlit's releases</a>.</em></p>\n<blockquote>\n<h2>1.68.0</h2>\n<!-- raw HTML omitted -->\n<h2>What's Changed</h2>\n<h3>Breaking Changes \ud83d\udee0</h3>\n<ul>\n<li>[fix] Add at.bottom and keep icons in AppTest pills options by <a href=\"https://github.com/lukasmasuch\"><code>@\u200blukasmasuch</code></a> in <a href=\"https://redirect.github.com/streamlit/streamlit/pull/18069\">streamlit/streamlit#18069</a></li>\n</ul>\n<h3>New Features \ud83c\udf89</h3>\n<ul>\n<li>[feature] Add server.xsrfCookiePartitioned config option by <a href=\"https://github.com/sfc-gh-gwatters\"><code>@\u200bsfc-gh-gwatters</code></a> in <a href=\"https://redire\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "fcc-tutorials",
+            "num": 209,
+            "title": "Improve FCCAnalyses introduction and rework Higgs analysis",
+            "url": "https://github.com/HEP-FCC/fcc-tutorials/pull/209",
+            "author": "bndikt",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "michmx",
+            "labels": [],
+            "body": "Introduces a more complete introduction to FCCAnalyses and updates the Higgs analysis to follow the 2026 BNL-CERN School exercises, with recoil and flavour-tagging workflows. \r\n\r\nTested full suite of examples on lxplus.",
+            "diff": {
+                "additions": 1108,
+                "deletions": 1470,
+                "files": 14
+            },
+            "files": [
+                "3-analysis/3-1-higgs-analysis/README.md",
+                "3-analysis/3-1-higgs-analysis/analysis.py",
+                "3-analysis/3-1-higgs-analysis/doPlots.py",
+                "3-analysis/3-1-higgs-analysis/finalSel.py",
+                "3-analysis/3-1-higgs-analysis/functions.h",
+                "3-analysis/3-1-higgs-analysis/histmaker_flavor.py",
+                "3-analysis/3-1-higgs-analysis/histmaker_recoil.py",
+                "3-analysis/3-1-higgs-analysis/plots.py",
+                "3-analysis/3-1-higgs-analysis/plots_flavor.py",
+                "3-analysis/3-1-higgs-analysis/plots_recoil.py",
+                "3-analysis/3-1-higgs-analysis/plots_ttmm.py",
+                "3-analysis/3-1-higgs-analysis/selection_flavor.py",
+                "3-analysis/3-1-higgs-analysis/treemaker_flavor.py",
+                "3-analysis/README.md"
+            ],
+            "comments": [
+                {
+                    "author": "michmx",
+                    "body": "This PR has been open for a while. I am ok with the modifications if there are no other comments."
+                },
+                {
+                    "author": "kjvbrt",
+                    "body": "Also a look from @jeyserma might be nice :)"
+                },
+                {
+                    "author": "jeyserma",
+                    "body": "Looks very nice; thank you for this work! I don't have too many comments, except that the integrated luminosity at the ZH threshold is 10.8 ab-1, not 10.6, as I can see in a few files."
+                },
+                {
+                    "author": "michmx",
+                    "body": "This has been open for enough time (sorry for the delay!). Let's merge this one and fix the 10.6 --> 10.8 ab-1 in a parallel one (to prevent messing up with Benedikt branch)."
+                },
+                {
+                    "author": "bndikt",
+                    "body": "Thanks @michmx,\nsorry for not having fixed the lumi yet - that's my bad."
+                }
+            ],
+            "comments_total": 5,
+            "reviews": [],
+            "reviews_total": 4
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 603,
+            "title": "Mount CVMFS inside the benchmark container (#602)",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/603",
+            "author": "bndikt",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "bndikt",
+            "labels": [],
+            "body": "The benchmark stopped before Docker started because the runner-side CVMFS action hit an Ubuntu package download error. Switch to the Key4hep `alma9-cvmfs:latest` image and run `/mount.sh` inside the container, following the Key4hep CI setup. This removes the runner-side CVMFS action and bind mount.",
+            "diff": {
+                "additions": 24,
+                "deletions": 17,
+                "files": 3
+            },
+            "files": [
+                ".github/workflows/bench.yml",
+                ".github/workflows/docs.yml",
+                ".github/workflows/format.yml"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "If the only thing this workflow does is to save some files after ctest we do the same for other repos in the \"regular\" build workflows, see https://github.com/key4hep/key4hep-actions/blob/main/key4hep-build/action.yml#L169, I'm not sure if we the parsing, that would have to be checked."
+                },
+                {
+                    "author": "kjvbrt",
+                    "body": "> If the only thing this workflow does is to save some files after ctest we do the same for other repos in the \"regular\" build workflows, see https://github.com/key4hep/key4hep-actions/blob/main/key4hep-build/action.yml#L169, I'm not sure if we the parsing, that would have to be checked.\n\nHi, we wou\u2026"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 606,
+            "title": "Mount CVMFS inside the documentation container",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/606",
+            "author": "bndikt",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "kjvbrt",
+            "labels": [],
+            "body": "Mount CVMFS inside the Key4hep container, matching Benchmark #602.",
+            "diff": {
+                "additions": 6,
+                "deletions": 4,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/docs.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "kjvbrt",
+                    "state": "APPROVED",
+                    "body": "Thanks :)"
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 607,
+            "title": "Compare clang-format against the workflow event base",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/607",
+            "author": "bndikt",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "kjvbrt",
+            "labels": [],
+            "body": "Compare against the PR target or the branch tip before a push, so formatting checks work on both master and dev.",
+            "diff": {
+                "additions": 14,
+                "deletions": 9,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/format.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "kjvbrt",
+                    "state": "APPROVED",
+                    "body": "Thanks :)"
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 604,
+            "title": "ci: build and deploy man pages and docs for dev branch",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/604",
+            "author": "ShreyasBakare",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "kjvbrt",
+            "labels": [],
+            "body": "Trigger the man and docs jobs on pushes to dev in addition to master. Deployment destination is dynamic:\n  master -> man/latest, doc/latest\n  dev    -> man/dev, doc/dev",
+            "diff": {
+                "additions": 3,
+                "deletions": 2,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/docs.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "kjvbrt",
+                    "state": "APPROVED",
+                    "body": "Thanks :)"
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 602,
+            "title": "Mount CVMFS inside the benchmark container",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/602",
+            "author": "bndikt",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "kjvbrt",
+            "labels": [],
+            "body": "The benchmark stopped before Docker started because the runner-side CVMFS action hit an Ubuntu package download error. Switch to the Key4hep `alma9-cvmfs:latest` image and run `/mount.sh` inside the container, following the Key4hep CI setup. This removes the runner-side CVMFS action and bind mount.\n\nBoth the production and nightly jobs passed all 57 tests and prepared their outputs in the [validation run](https://github.com/HEP-FCC/FCCAnalyses/actions/runs/48757991229). Publishing was disabled for validation. This PR retains the existing `master` trigger and publishing steps.",
+            "diff": {
+                "additions": 4,
+                "deletions": 4,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/bench.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "kjvbrt",
+                    "state": "APPROVED",
+                    "body": "Looks good, thanks :)"
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "FCCAnalyses",
+            "num": 598,
+            "title": "Switch CI from ubuntu24 to alma10",
+            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/598",
+            "author": "kjvbrt",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "bndikt",
+            "labels": [],
+            "body": "The ubuntu24 nightlies are no longer updated, so the nightly build and test move to alma10. Also recognise the alma10 nightlies (`-el10-` in the stack path) and drop ubuntu22.",
+            "diff": {
+                "additions": 12,
+                "deletions": 11,
+                "files": 5
+            },
+            "files": [
+                ".github/workflows/key4hep-build.yaml",
+                ".github/workflows/test.yml",
+                "examples/data_source/standalone.py",
+                "python/run_analysis.py",
+                "python/run_fccanalysis.py"
+            ],
+            "comments": [
+                {
+                    "author": "kjvbrt",
+                    "body": "CVMFS is temporarily unavailable in the ubuntu24 images."
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 2
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 79,
+            "title": "CI: update the Key4hep build workflow to the current template",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/79",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "Copy of https://github.com/key4hep/key4hep-actions/blob/main/workflows/key4hep-build.yaml, which this repository does not receive automatically: the nightly ubuntu24 build is replaced by ubuntu26 (the ubuntu24 image no longer mounts CVMFS: /usr/sbin/automount is missing), a nightly alma10 build is added, and a failure of the release build (main needs a newer FCC-config and k4geo than the Key4hep release) no longer fails the workflow.",
+            "diff": {
+                "additions": 4,
+                "deletions": 4,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/key4hep-build.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 78,
+            "title": "Fix notebook CI: use the gcc16 nightly view",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/78",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "The devkey-head LCG nightly views for el9 are now only built with gcc16: the gcc14 view used by run-notebooks.yaml no longer exists, so the job fails at the setup (e.g. in #77).",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/run-notebooks.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1752,
+            "title": "DDG4: propagate EOF for edm4hep input also in multi-threading mode",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1752",
+            "author": "andresailer",
+            "mergedAt": "2026-12-11",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\r\n- DDG4: gracefully handle `-N -1` for edm4hep and LCIO input and in multithreading. fixes #1738\r\n\r\nENDRELEASENOTES\r\n\r\nThis goes in after the tag",
+            "diff": {
+                "additions": 40,
+                "deletions": 4,
+                "files": 6
+            },
+            "files": [
+                "DDG4/edm4hep/EDM4hepFileReader.cpp",
+                "DDG4/lcio/LCIOFileReader.cpp",
+                "DDG4/python/DDSim/DD4hepSimulation.py",
+                "DDG4/src/Geant4Exec.cpp",
+                "DDG4/src/Geant4InputAction.cpp",
+                "DDTest/src/test_EventReaders.cc"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200717 files\u2004\u2003\u2007\u2008\u200717 suites\u2004\u2003\u20021d 1h 1m 20s \u23f1\ufe0f\n\u2007\u2008388 tests\u2003\u2007\u2008384 \u2705\u20030 \ud83d\udca4\u20034 \u274c\n3\u2008086 runs\u200a\u20033\u2008079 \u2705\u20033 \ud83d\udca4\u20034 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/149297828004).\n\nResults for commit a33fe783.\n\n[test-results]:data:application/gzip;base64,\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 2
+        },
         {
             "org": "key4hep",
             "repo": "k4geo",
@@ -2868,549 +3385,6 @@
             "comments_total": 0,
             "reviews": [],
             "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4FWCore",
-            "num": 462,
-            "title": "Fix overlinking of libk4FWCore and add missing ROOT::MathCore to the test plugins",
-            "url": "https://github.com/key4hep/k4FWCore/pull/462",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Link the dependencies of the `k4FWCore` library as `INTERFACE`, since they are only needed by the headers and not by the library itself, and remove the ROOT libraries that are not used. `libk4FWCore.so` goes from 30 to 4 `NEEDED` entries.\n - Do not link `k4FWCorePlugins` against `ROOT::RIO` and `ROOT::Tree`, which are not used.\n - Link `k4FWCoreTestPlugins` against `ROOT::MathCore`, needed for `TRandom3`. Found when linking with `-Wl,-z,defs`:\n   ```\n   Undefined symbol TRandom3::TRandom3(unsigned int), referenced by ...\n   ```\n\nENDRELEASENOTES\n\nFound with `ldd -u`. There are many other entries reported, but most of them are false positives or come from the interface link libraries of other targets (ROOT, Gaudi, podio), so it would be hard to put a check like this in C\u2026",
-            "diff": {
-                "additions": 3,
-                "deletions": 3,
-                "files": 2
-            },
-            "files": [
-                "k4FWCore/CMakeLists.txt",
-                "test/k4FWCoreTest/CMakeLists.txt"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "It seems nothing is failing downstream because of this so I'll go ahead"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 985,
-            "title": "Bug fix in KKMCee wrapper: wrong modulo arithmetic for -t / --taudec",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/985",
-            "author": "mkazan93",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Bug fix in KKMCee wrapper: wrong modulo arithmetic for -t / --taudec",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "packages/kkmcee/KKMCee"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "Can you give a bit more context? How was this found, what is the impact (who are you?)?"
-                },
-                {
-                    "author": "mkazan93",
-                    "body": "> Can you give a bit more context? How was this found, what is the impact (who are you?)?\r\n\r\nHi, I am Michal Kazanecki, I'm working on LFV in tau decays at FCCee. I found this when tried to simulate tau->e gamma using this wrapper for KKMCee. According to documentation setting -t 161000 should give \u2026"
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "Thanks! Note that for KKMCee versions newer than 5.00.02 the wrapper installed is the one from the KKMCee sources, so in the future changes to it should go to https://github.com/key4hep/KKMCee (it's where we maintain the sources plus patches that are coming). I already opened (and merged) https://gi\u2026"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 311,
-            "title": "chore(deps): update mkdocs-material requirement from >=9.8.1 to >=9.8.2",
-            "url": "https://github.com/key4hep/k4Bench/pull/311",
-            "author": "dependabot",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Updates the requirements on [mkdocs-material](https://github.com/squidfunk/mkdocs-material) to permit the latest version.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/squidfunk/mkdocs-material/releases\">mkdocs-material's releases</a>.</em></p>\n<blockquote>\n<h2>mkdocs-material-9.8.2</h2>\n<ul>\n<li>Fixed a security vulnerability in the privacy plugin (<a href=\"https://github.com/squidfunk/mkdocs-material/security/advisories/GHSA-wxw8-4jgj-q85j\">GHSA-wxw8-4jgj-q85j</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG\">mkdocs-material's changelog</a>.</em></p>\n<blockquote>\n<p>mkdocs-material-9.8.2 (2026-11-19)</p>\n<ul>\n<li>Fixed\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "docs/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 172,
-            "title": "tests: expect the last domain messages as range and values say them",
-            "url": "https://github.com/key4hep/k4Opt/pull/172",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The Pipeline on main fails in three unit tests (since #169) that still expect the old wording: 'duplicate choice', 'at least one choice', 'searched by its choices'. They now expect 'value(s)', as the messages say since #169. Test-only.",
-            "diff": {
-                "additions": 3,
-                "deletions": 3,
-                "files": 2
-            },
-            "files": [
-                "tests/unit/optimization/test_optimize.py",
-                "tests/unit/optimization/test_study_config.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 170,
-            "title": "tests: expect the domain messages as range and values say them",
-            "url": "https://github.com/key4hep/k4Opt/pull/170",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Follow-up to #169, which renamed what a domain is checked at in its messages (`at its end`, `at its value` instead of `at its bound`, `at its choice`) but left four tests matching the old wording.",
-            "diff": {
-                "additions": 8,
-                "deletions": 8,
-                "files": 4
-            },
-            "files": [
-                "tests/unit/optimization/test_study_config.py",
-                "tests/unit/problem/test_config_parameters.py",
-                "tests/unit/problem/test_config_reconstruction.py",
-                "tests/unit/problem/test_domains.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 169,
-            "title": "Studies search a parameter in a range or among values",
-            "url": "https://github.com/key4hep/k4Opt/pull/169",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A study's search domain is now written with `range` or `values`, in place of `bounds` and `choices`:\n\n```yaml\noptimization:\n  parameters:\n    ecal_cell_size:\n      range: [2.5, 10.0]\n\n  inner:\n    parameters:\n      ecal_mip_threshold:\n        values: [0.1, 0.5, 1.0, 2.0, 4.0]\n```\n\nIt reads as what it is, with no optimization term to learn, and leaves room for later keys beside it (`step`, `scale: log`).\n\n- `Domain` follows: `Domain.range` / `Domain.values`, and its JSON form `{\"range\": [...]}` / `{\"values\": [...]}`. Recorded studies with the old keys are not read (pre-release, no shim).\n- The problem's `choices:` of a categorical parameter (the values that exist) is unchanged; a study's `values:` is all of them or a subset.\n- Messages, docs, README, the example strategies (`compass.py`, `e\u2026",
-            "diff": {
-                "additions": 779,
-                "deletions": 449,
-                "files": 80
-            },
-            "files": [
-                "README.md",
-                "dashboard/tables.py",
-                "docs/execution.md",
-                "docs/k4run.md",
-                "docs/optimization.md",
-                "docs/problem.md",
-                "examples/standalone/problem.yaml",
-                "examples/standalone/study.yaml",
-                "examples/workspace/parameters/cld/geometry.yaml",
-                "examples/workspace/parameters/cld/pandora.yaml",
-                "examples/workspace/problems/cld-ecal-bindings.yaml",
-                "examples/workspace/problems/cld-ecal-granularity.yaml",
-                "examples/workspace/problems/cld-ecal-photon-energies.yaml",
-                "examples/workspace/problems/cld-ecal-pi0-reco.yaml",
-                "examples/workspace/problems/cld-ecal-pi0-rejection.yaml",
-                "examples/workspace/problems/cld-pi0-pandora.yaml",
-                "examples/workspace/problems/cld-pi0.yaml",
-                "examples/workspace/samples/pi0.yaml",
-                "examples/workspace/strategies/compass.py",
-                "examples/workspace/strategies/evolution.py",
-                "examples/workspace/studies/cld-ecal-bindings.yaml",
-                "examples/workspace/studies/cld-ecal-granularity.yaml",
-                "examples/workspace/studies/cld-ecal-photon-energies.yaml",
-                "examples/workspace/studies/cld-ecal-pi0-reco.yaml",
-                "examples/workspace/studies/cld-ecal-pi0-rejection.yaml",
-                "examples/workspace/studies/cld-pi0-compass.yaml",
-                "examples/workspace/studies/cld-pi0-cost.yaml",
-                "examples/workspace/studies/cld-pi0-evolution.yaml",
-                "examples/workspace/studies/cld-pi0-explore.yaml",
-                "examples/workspace/studies/cld-pi0-focused.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 168,
-            "title": "Problems and studies: workspace root, composable YAML, study files, criteria and domains in studies (#106)",
-            "url": "https://github.com/key4hep/k4Opt/pull/168",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Closes #106.\n\n## What changes\n\nA problem now says what can be evaluated and how it is measured. A study says what to optimize of it, and how. Running a study is execution; what it records is the results.\n\n### Problem (`k4opt.problem/v1alpha1`)\n- Parameters have a `type`, `unit`, `targets` and an optional `default`. `default: geometry` takes the value the compact XML holds at the parameter's geometry destinations (a plain `number*unit` in the parameter's unit, the same at every one), read when the problem is loaded with its geometry and recorded as a number. Where the geometry holds none (an expression, another unit, destinations that disagree), only a candidate or a study that needs the default is refused. A categorical parameter's `choices` are the values that exist. Search bounds are gon\u2026",
-            "diff": {
-                "additions": 12009,
-                "deletions": 5898,
-                "files": 216
-            },
-            "files": [
-                ".pre-commit-config.yaml",
-                "CONTRIBUTING.md",
-                "README.md",
-                "dashboard/labels.py",
-                "dashboard/study.py",
-                "dashboard/tables.py",
-                "dashboard/trial.py",
-                "dashboard/views/overview.py",
-                "dashboard/views/trade_offs.py",
-                "docs/dashboard.md",
-                "docs/evaluation.md",
-                "docs/evaluators.md",
-                "docs/execution.md",
-                "docs/geometry.md",
-                "docs/k4run.md",
-                "docs/optimization.md",
-                "docs/problem.md",
-                "docs/publication.md",
-                "docs/record.md",
-                "docs/visualization.md",
-                "examples/nested/cld-pi0-nested.yaml",
-                "examples/standalone/evaluator.py",
-                "examples/standalone/problem.yaml",
-                "examples/standalone/study.yaml",
-                "examples/workspace/.k4opt-root",
-                "examples/workspace/evaluators/calo_photon.py",
-                "examples/workspace/evaluators/ecal_channels.py",
-                "examples/workspace/evaluators/pfo_pi0.py",
-                "examples/workspace/evaluators/separation.py",
-                "examples/workspace/evaluators/shower_shape.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 167,
-            "title": "Parameters set values in XML files of a reconstruction ({file, xpath} targets)",
-            "url": "https://github.com/key4hep/k4Opt/pull/167",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Parameters can now set values in XML configuration files of a reconstruction's job directory (Pandora's settings first), as a new kind of stage target:\n\n```yaml\nparameters:\n  photon_cone_separation:\n    type: continuous\n    bounds: [50.0, 1000.0]\n    targets:\n      reconstruction:\n        file: PandoraSettingsCLD/PandoraSettingsDefault.xml\n        xpath: //algorithm[@description='PhotonClusterFormation']/ConeApproachMaxSeparation\n```\n\nA target is an element's text, or an attribute via `/@name`. It may name `samples` and mix with options in one list, and one parameter may set the geometry, options and files at once. The mechanism is generic (`Executor.editable`, `_Runner.root`): nothing Pandora-specific is in the framework.\n\n## How it works\n\n- **Model.** `FileDestination`. `configure()` wri\u2026",
-            "diff": {
-                "additions": 3845,
-                "deletions": 698,
-                "files": 52
-            },
-            "files": [
-                "CONTRIBUTING.md",
-                "docs/evaluation.md",
-                "docs/execution.md",
-                "docs/k4run.md",
-                "docs/optimization.md",
-                "docs/problem.md",
-                "docs/record.md",
-                "examples/problem/cld-pi0-pandora.yaml",
-                "k4opt/errors.py",
-                "k4opt/execution/_baseline.py",
-                "k4opt/execution/_binding.py",
-                "k4opt/execution/_command.py",
-                "k4opt/execution/_conditions.py",
-                "k4opt/execution/_preflight.py",
-                "k4opt/execution/_reconstruction.py",
-                "k4opt/execution/_session.py",
-                "k4opt/execution/_stages.py",
-                "k4opt/execution/_tasks.py",
-                "k4opt/execution/_work.py",
-                "k4opt/execution/cli.py",
-                "k4opt/geometry/materialize.py",
-                "k4opt/geometry/overrides.py",
-                "k4opt/geometry/xmlio.py",
-                "k4opt/k4run/__init__.py",
-                "k4opt/k4run/command.py",
-                "k4opt/k4run/run.py",
-                "k4opt/optimization/_identity.py",
-                "k4opt/optimization/_study.py",
-                "k4opt/problem/__init__.py",
-                "k4opt/problem/_parameters.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 166,
-            "title": "tests: faster unit runs on many cores (one test per interrupted ledger line; tmp_path removed as tests pass)",
-            "url": "https://github.com/key4hep/k4Opt/pull/166",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Unit test runs on many cores were bounded by two things. This PR removes both and changes no product code.\n\n1. **`test_interrupted_writes` ran serially within each test.**\n   - Each of its 20 main tests ran a study and its resume once per ledger line, one line after another. That took 80\u2013165 s per test, and those tests set the wall time of the whole optimization suite.\n   - Now each line is a test of its own, with the uninterrupted reference study made once per process, so xdist runs them at once.\n   - The lines are capped at 12 per study. The most any problem and strategy writes is 10, and the reference refuses more than 12.\n2. **pytest's temp-dir cleanup.**\n   - pytest keeps the last 3 runs' temporary directories and, at the start of each run, deletes the oldest one file by file. After a\u2026",
-            "diff": {
-                "additions": 96,
-                "deletions": 35,
-                "files": 2
-            },
-            "files": [
-                "pyproject.toml",
-                "tests/unit/optimization/test_interrupted_writes.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Timings on lxplus (256 cores, -n auto), measured after this change:\n- A run of two trivial tests takes 13 s, down from 28\u201342 s. What remains is starting 256 workers.\n- `test_interrupted_writes.py` alone took 147 s. Before splitting it took 110 s; split, without the retention change, it took 84\u2013110 s\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 165,
-            "title": "Structured feedback for strategies: every measurement and task of a trial, from one checked reading of its record",
-            "url": "https://github.com/key4hep/k4Opt/pull/165",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A strategy can now learn from everything an evaluation measured, not only its objectives and constraints. It reads typed, immutable measurements from `feedback.result` and does not need to open `summary.json` itself. This is roadmap PR 3, structured feedback for strategies. The data model is extended; no second feedback system is added.\n\n```python\ndef tell(self, trial, feedback):\n    result = feedback.result\n    for ref, m in result.measurements.items():  # every valid evaluation's, named by the problem or not\n        ref.label, ref.sample, ref.evaluator, m.value, m.unit, m.uncertainty\n    hits = result.measurement(\"gamma_10gev/calo.photon/simulation/ecal_barrel.fired_cells\")  # None, never 0\n    for label, task in result.tasks.items():  # how each task ended\n        task.status, task.requ\u2026",
-            "diff": {
-                "additions": 2077,
-                "deletions": 514,
-                "files": 53
-            },
-            "files": [
-                "dashboard/tables.py",
-                "docs/evaluation.md",
-                "docs/optimization.md",
-                "docs/publication.md",
-                "docs/record.md",
-                "examples/strategies/compass.py",
-                "examples/strategies/compass.yaml",
-                "k4opt/optimization/__init__.py",
-                "k4opt/optimization/_proposal.py",
-                "k4opt/optimization/_results.py",
-                "k4opt/optimization/_show.py",
-                "k4opt/optimization/_study.py",
-                "k4opt/problem/contract.py",
-                "k4opt/problem/plan.py",
-                "k4opt/publication/exposure.py",
-                "k4opt/publication/write.py",
-                "k4opt/record/__init__.py",
-                "k4opt/record/assess.py",
-                "k4opt/record/read.py",
-                "k4opt/record/results.py",
-                "k4opt/record/write.py",
-                "k4opt/visualization/graph.py",
-                "tests/integration/execution/test_evaluate_ddsim.py",
-                "tests/integration/optimization/test_optimize_cld.py",
-                "tests/support/evaluators.py",
-                "tests/support/partial.py",
-                "tests/unit/dashboard/test_tables.py",
-                "tests/unit/examples/test_compass.py",
-                "tests/unit/execution/session/test_descriptions.py",
-                "tests/unit/execution/session/test_levels.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Both reviews are addressed in `89dfd84` and `91099d9`.\n\n**Fixed**\n- **Published snapshots always read back.** `publish` now reads the snapshot back with `StudyResults.from_dict` before writing anything, so a reader such as the dashboard is never given a study it would refuse, whether it would hit th\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 164,
-            "title": "ci: required unit tests; integration shards (pytest-split) nightly and by hand",
-            "url": "https://github.com/key4hep/k4Opt/pull/164",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The `test` job runs the unit and integration tests one after the other on one runner. It took 31\u201336 min on green runs, close to its old 45 min limit, which #163 hit. This PR runs them as parallel jobs, removes no test, and makes only the unit tests required.\n\n## What changes\n\n- **Two jobs instead of one, each test job on a runner of its own:**\n  - `unit`: `tests/unit`, with `-n auto` as before.\n  - `integration (1/6)` \u2026 `integration (6/6)`: `tests/integration`, split by [pytest-split](https://github.com/jerry-git/pytest-split) into shards of about equal time, using `tests/integration/durations.json`. The number of shards is taken from the matrix (`strategy.job-total`), so it cannot drift from the list.\n- **The container setup is written once**, in `.github/scripts/pytest-in-key4hep.sh`. Bo\u2026",
-            "diff": {
-                "additions": 193,
-                "deletions": 43,
-                "files": 8
-            },
-            "files": [
-                ".github/scripts/pytest-in-key4hep.sh",
-                ".github/workflows/ci.yml",
-                ".github/workflows/dependabot-auto-merge.yml",
-                "CONTRIBUTING.md",
-                "README.md",
-                "pyproject.toml",
-                "requirements.txt",
-                "tests/integration/durations.json"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 163,
-            "title": "Strategy checkpoints: optional checkpoint()/restore() committed through the ledger",
-            "url": "https://github.com/key4hep/k4Opt/pull/163",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A strategy of one's own may keep a state its ledger's events cannot rebuild: a random number generator it draws from as it proposes, an adaptive model, an agent's memory, or a `tell` that gives another result when called again. It hands that state to the study with two optional methods, `checkpoint()` and `restore(state)`. k4opt commits the state through the ledger, so a resume restores exactly what was committed. Replay-only strategies (TPE, grid, compass) are unchanged.\n\n## Design\n\n- **Optional capability.** A strategy with both `checkpoint()` and `restore(state)` is detected by their presence (the `Checkpointing` protocol, exported for typing). `load_strategy` refuses a class with only one of them. `checkpoint()` and `exhausted` must have no side effects. k4opt makes no round-trip compa\u2026",
-            "diff": {
-                "additions": 2434,
-                "deletions": 164,
-                "files": 24
-            },
-            "files": [
-                ".github/workflows/ci.yml",
-                "docs/optimization.md",
-                "docs/publication.md",
-                "examples/strategies/evolution.py",
-                "examples/strategies/evolution.yaml",
-                "k4opt/jsonio.py",
-                "k4opt/optimization/__init__.py",
-                "k4opt/optimization/_checkpoint.py",
-                "k4opt/optimization/_custom.py",
-                "k4opt/optimization/_keep.py",
-                "k4opt/optimization/_ledger.py",
-                "k4opt/optimization/_proposal.py",
-                "k4opt/optimization/_run.py",
-                "k4opt/optimization/_study.py",
-                "k4opt/optimization/_tree.py",
-                "k4opt/optimization/_trials.py",
-                "tests/unit/examples/test_evolution.py",
-                "tests/unit/optimization/conftest.py",
-                "tests/unit/optimization/test_checkpoint.py",
-                "tests/unit/optimization/test_interrupted_writes.py",
-                "tests/unit/optimization/test_ledger.py",
-                "tests/unit/optimization/test_resume.py",
-                "tests/unit/publication/test_publish.py",
-                "tests/unit/test_jsonio.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "KKMCee",
-            "num": 4,
-            "title": "Fix the modulo arithmetic for -t / --taudec in the KKMCee wrapper",
-            "url": "https://github.com/key4hep/KKMCee/pull/4",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "With `-t t1*1000+t2`, `Jak2` was computed as `taudec/1000` (i.e. t1) instead of `taudec%1000`, so the decay channels were wrong. Same fix as in https://github.com/key4hep/key4hep-spack/pull/985.",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "ProdRun/workKKMCee/KKMCee"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1743,
-            "title": "fix(DDG4): run number of HepMC3 input events from the Geant4 run",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1743",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-04",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- HEPMC3FileReader: set the run number of the event parameters to the Geant4 run ID, as HepMC3 events have no run number. Before, the default -1 was written (`4294967295` in the EDM4hep `EventHeader`, `-1` in LCIO).\n- Add the test `t_ddsim_hepmc_run_number` checking the run number of the HepMC3 input output.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 68,
-                "deletions": 0,
-                "files": 4
-            },
-            "files": [
-                "DDG4/hepmc/HepMC3FileReader.cpp",
-                "DDG4/src/RunParameters.cpp",
-                "DDTest/CMakeLists.txt",
-                "DDTest/python/check_run_number.py"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u20021d 3h 15m 2s \u23f1\ufe0f\n\u2007\u2008382 tests\u2003\u2007\u2008382 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008373 runs\u200a\u20033\u2008373 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit e360d97d.\n\n[test-results]:data:application/gzip;base64,H4sIAEWCEmsC/12MSw7CIBQAr9KwdvEA5eNlDOWTENti+Kwa7y6ShqLLmUlmR84vNqH7hMVlQqn4fJIpUWUftspSYCBV1Zq/nYpOj1S0/ldP/\u2026"
-                },
-                {
-                    "author": "andresailer",
-                    "body": "Why add this to the event parameters and not the run parameters?"
-                },
-                {
-                    "author": "kjvbrt",
-                    "body": "> Why add this to the event parameters and not the run parameters?\n\nThat seemed like the direct fix scoped to the HEPMC3FileReader. Would you prefer using run parameters as a central place for storing run number?"
-                },
-                {
-                    "author": "andresailer",
-                    "body": "Please add the call to setRunNumber in the ingestRunParameters function as well."
-                },
-                {
-                    "author": "kjvbrt",
-                    "body": "Done"
-                }
-            ],
-            "comments_total": 5,
-            "reviews": [],
-            "reviews_total": 2
         }
     ]
 }
