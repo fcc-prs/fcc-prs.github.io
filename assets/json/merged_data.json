@@ -1,6 +1,426 @@
 {
-    "updated_at": "2026-12-11T22:46:43Z",
+    "updated_at": "2026-12-12T21:26:18Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4RecCalorimeter",
+            "num": 305,
+            "title": "createTopoCluster: Reduce use of maps.  Some clean up.",
+            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/305",
+            "author": "scott-snyder",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "scott-snyder",
+            "labels": [],
+            "body": "Reduce the use of std::unordered_map in CaloTopoClusterFCCee.\nIn the end, doesn't make much difference in runtime. but reduces memory requirements by about 200MB.\n\nBEGINRELEASENOTES\n- Reduced memory required for topo clustering.\nENDRELEASENOTES",
+            "diff": {
+                "additions": 291,
+                "deletions": 172,
+                "files": 2
+            },
+            "files": [
+                "RecFCCeeCalorimeter/src/components/CaloTopoClusterFCCee.cpp",
+                "RecFCCeeCalorimeter/src/components/CaloTopoClusterFCCee.h"
+            ],
+            "comments": [
+                {
+                    "author": "scott-snyder",
+                    "body": "Verified that ALLEGRO reconstruction results are unchanged."
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Hi @scott-snyder \r\nthe PR looks good to me. I am wondering if we need the deduplication code (clusterMembers, dstMembers). Aren't the cells assigned to only one cluster by the algorithm as it is implemented?"
+                },
+                {
+                    "author": "scott-snyder",
+                    "body": "> Hi @scott-snyder the PR looks good to me. I am wondering if we need the deduplication code (clusterMembers, dstMembers). Aren't the cells assigned to only one cluster by the algorithm as it is implemented?\r\n\r\nVery good point; thanks.  Indeed, I think you're right; by construction, there shouldn't \u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Hi @scott-snyder , very good. I just have some suggestions on updating the documentation of the class since it remained a bit ouf of sync with your modifications, and to fix also a few typos somewhere else."
+                },
+                {
+                    "author": "scott-snyder",
+                    "body": "Thanks for the fixes!"
+                }
+            ],
+            "comments_total": 5,
+            "reviews": [],
+            "reviews_total": 24
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Bench",
+            "num": 314,
+            "title": "fix(reco): fetch ALLEGRO's renamed ECAL barrel noise files",
+            "url": "https://github.com/key4hep/k4Bench/pull/314",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Since the 2026-12-09 nightly, all four ALLEGRO reconstruction jobs (ALLEGRO_o1_v04 and ALLEGRO_o2_v01, Zbb and single e-) have failed before k4run starts. No runs were uploaded for those nights.\n\n```\ncurl: (22) The requested URL returned error: 404\n\u2026/filesForSimDigiReco/ALLEGRO/ALLEGRO_o1_v03/capacitances_ecalBarrelFCCee_theta.root\nERROR: the benchmark job did not start; nothing to upload\n```\n\nThe files were renamed by [HEP-FCC/FCC-config#426](https://github.com/HEP-FCC/FCC-config/pull/426), \"[ALLEGRO] update ECAL barrel noise files\" (merged 2026-12-08 15:32 UTC). The old files were removed from fccsw.web.cern.ch. `run_digi_reco_common.py` in the LCG devkey-head view reads the new names from the Wed (12-09) view onward.\n\n## This PR\n\nUpdates `data_files` in both ALLEGRO reco configs to matc\u2026",
+            "diff": {
+                "additions": 4,
+                "deletions": 8,
+                "files": 2
+            },
+            "files": [
+                ".github/benchmarks/reco/ALLEGRO/ALLEGRO_o1_v04.yml",
+                ".github/benchmarks/reco/ALLEGRO/ALLEGRO_o2_v01.yml"
+            ],
+            "comments": [
+                {
+                    "author": "codecov-commenter",
+                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/314?dropdown=cover\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 207,
+            "title": "Execution profiles and --on: run a study on HTCondor from the command line",
+            "url": "https://github.com/key4hep/k4Opt/pull/207",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "## What this adds\n\n#205 brought the HTCondor job manager and the batch backend, but nothing a user could reach. This\nmakes a study run on HTCondor from the command line, from a local checkout, with nothing set up\nby hand:\n\n```bash\nk4opt optimize STUDY --on condor --output /eos/user/j/jdoe/runs/my-study\nk4opt evaluate STUDY --on condor --output /eos/user/j/jdoe/runs/one-candidate\n```\n\n### Nothing to set up\n\n- **A built-in profile `condor`.** Its environment is the stack the shell has set up\n  (`source $KEY4HEP_STACK`) and the shell's Python packages; a `HOME` the batch machines have\n  and the directory HTCondor writes in are found. A profiles file\n  (`~/.config/k4opt/profiles.yaml`) is only for what the automatic settings do not fit.\n- **The run time is asked for, never assumed**: a prompt \u2026",
+            "diff": {
+                "additions": 7738,
+                "deletions": 432,
+                "files": 60
+            },
+            "files": [
+                "docs/guides/index.md",
+                "docs/guides/large-studies.md",
+                "docs/guides/run-on-htcondor.md",
+                "docs/reference/cli.md",
+                "docs/reference/environment.md",
+                "docs/reference/index.md",
+                "docs/reference/profiles.md",
+                "docs/reference/python-api.md",
+                "docs/reference/statuses.md",
+                "docs/roadmap.md",
+                "examples/workspace/studies/htcondor-check.yaml",
+                "k4opt/cli.py",
+                "k4opt/execution/__init__.py",
+                "k4opt/execution/_baseline.py",
+                "k4opt/execution/_drive.py",
+                "k4opt/execution/_placement.py",
+                "k4opt/execution/_publish.py",
+                "k4opt/execution/_restart.py",
+                "k4opt/execution/_reuse.py",
+                "k4opt/execution/_session.py",
+                "k4opt/execution/_snapshot.py",
+                "k4opt/execution/_where.py",
+                "k4opt/execution/_work.py",
+                "k4opt/execution/batch/__init__.py",
+                "k4opt/execution/batch/_backend.py",
+                "k4opt/execution/batch/_job.py",
+                "k4opt/execution/batch/_schedulers.py",
+                "k4opt/execution/batch/htcondor.py",
+                "k4opt/execution/cli.py",
+                "k4opt/execution/profiles.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 215,
+            "title": "build(deps): bump platformdirs from 4.14.9 to 4.14.10",
+            "url": "https://github.com/key4hep/k4Opt/pull/215",
+            "author": "dependabot",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [platformdirs](https://github.com/tox-dev/platformdirs) from 4.14.9 to 4.14.10.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/platformdirs/releases\">platformdirs's releases</a>.</em></p>\n<blockquote>\n<h2>4.14.10</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Bug fixes</h3>\n<ul>\n<li>Keep <code>python -m platformdirs</code> reporting when Unix finds no usable temporary directory for the runtime fallback, such as on a read-only file system, instead of stopping with a <code>FileNotFoundError</code> traceback (<a href=\"https://redirect.github.com/tox-dev/platformdirs/pull/763\">#763</a>) by <a href=\"https://github.com/YouKnowChatta\"><code>@\u200bYouKnowChatta</code></a>.</li>\n<li>Keep macOS runtime file searches on the nat\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 212,
+            "title": "build(deps): bump narwhals from 2.30.0 to 2.31.0 in /dashboard",
+            "url": "https://github.com/key4hep/k4Opt/pull/212",
+            "author": "dependabot",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [narwhals](https://github.com/narwhals-dev/narwhals) from 2.30.0 to 2.31.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/narwhals-dev/narwhals/releases\">narwhals's releases</a>.</em></p>\n<blockquote>\n<h2>Narwhals v2.31.0</h2>\n<h2>Highlights</h2>\n<ul>\n<li><strong>Python 3.10 is no longer supported</strong> (it reached end of life in October 2026), and <strong>Python 3.15 is now supported</strong> (<a href=\"https://redirect.github.com/narwhals-dev/narwhals/issues/4285\">#4285</a>, <a href=\"https://redirect.github.com/narwhals-dev/narwhals/issues/4286\">#4286</a>).</li>\n<li><strong>Narwhals now works on Pyodide</strong>: <code>repr</code> no longer raises, and an expression that raises no longer crashes later calls (<a href=\"https://redirect.g\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 210,
+            "title": "build(deps): bump uvicorn from 0.55.0 to 0.56.0 in /dashboard",
+            "url": "https://github.com/key4hep/k4Opt/pull/210",
+            "author": "dependabot",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [uvicorn](https://github.com/Kludex/uvicorn) from 0.55.0 to 0.56.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/Kludex/uvicorn/releases\">uvicorn's releases</a>.</em></p>\n<blockquote>\n<h2>Version 0.56.0</h2>\n<blockquote>\n<p>This project needs your help! <a href=\"https://marcelotryle.com/blog/sponsorship-fund-2027/\">Let's make this project sustainable together</a></p>\n</blockquote>\n<h2>\u267b\ufe0f Connections that rotate, so new replicas get traffic</h2>\n<p><code>uvicorn</code> 0.56.0 adds <code>--limit-connection-max-age</code>, which closes keep-alive connections once they reach a maximum age. You will notice it behind a load balancer that balances per connection, such as a Kubernetes <code>Service</code>. It also fixes truncated HTTP/2 responses\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 209,
+            "title": "build(deps): bump idna from 3.20 to 3.21 in /dashboard",
+            "url": "https://github.com/key4hep/k4Opt/pull/209",
+            "author": "dependabot",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [idna](https://github.com/kjd/idna) from 3.20 to 3.21.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/kjd/idna/releases\">idna's releases</a>.</em></p>\n<blockquote>\n<h2>v3.21</h2>\n<ul>\n<li>Raise the minimum supported Python version to 3.10</li>\n<li>Improve codec handling of overlong input</li>\n<li>Faster validation of plain ASCII letter-digit-hyphen labels.</li>\n<li>Clearer error messages when encode() or decode() is given an\ninput that is not a string or bytes.</li>\n<li>Various documentation and tooling fixes.</li>\n</ul>\n<p>Thanks to Jon Bailey, zydo, and tony1233200 for contributions to this\nrelease.</p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/kjd/idna/blob/master/HIST\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 211,
+            "title": "build(deps): bump zensical from 0.1.5 to 0.1.6",
+            "url": "https://github.com/key4hep/k4Opt/pull/211",
+            "author": "dependabot",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [zensical](https://github.com/zensical/zensical) from 0.1.5 to 0.1.6.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/zensical/zensical/releases\">zensical's releases</a>.</em></p>\n<blockquote>\n<h2>0.1.6</h2>\n<h2>Summary</h2>\n<p>This version brings relative navigation paths more closely in line with MkDocs and improves reporting of missing images, file discovery errors, and watcher failures. File watching now handles files disappearing during scans, and the git-authors plugin uses less memory. It also adds <code>git</code> and <code>pngquant</code> to the Docker image and updates the UI to 0.0.45.</p>\n<h2>Changelog</h2>\n<h3>Bug fixes</h3>\n<ul>\n<li>3dcf2f8 \u2013 update ui to v0.0.45</li>\n<li>4d8329d <strong>zensical</strong>, <strong>compat</stron\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "docs/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 214,
+            "title": "build(deps): bump altair from 6.3.0 to 6.4.0 in /dashboard",
+            "url": "https://github.com/key4hep/k4Opt/pull/214",
+            "author": "dependabot",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [altair](https://github.com/vega/altair) from 6.3.0 to 6.4.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/vega/altair/releases\">altair's releases</a>.</em></p>\n<blockquote>\n<h2>Version 6.4.0</h2>\n<!-- raw HTML omitted -->\n<h2>What's Changed</h2>\n<p>The documentation received a significant update as you are now able to try code from the gallery examples directly in the browser via marimo! Open any example from <a href=\"https://altair-viz.github.io/gallery/index.html\">the gallery page</a> and click the button &quot;Try this example&quot; to check it out. Another notable change in this release is the addition of the <code>bird_migration</code> and <code>gallery_examples</code> datasets, and fixes to the coordinates for three Pacific airport\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 216,
+            "title": "build(deps): bump virtualenv from 21.15.14 to 21.17.0",
+            "url": "https://github.com/key4hep/k4Opt/pull/216",
+            "author": "dependabot",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "[//]: # (dependabot-start)\n\u26a0\ufe0f  **Dependabot is rebasing this PR** \u26a0\ufe0f \n\nRebasing might not happen immediately, so don't worry if this takes some time.\n\nNote: if you make any changes to this PR yourself, they will take precedence over the rebase.\n\n---\n\n[//]: # (dependabot-end)\n\nBumps [virtualenv](https://github.com/pypa/virtualenv) from 21.15.14 to 21.17.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/pypa/virtualenv/releases\">virtualenv's releases</a>.</em></p>\n<blockquote>\n<h2>21.17.0</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Features</h3>\n<ul>\n<li>Accept any <code>Mapping[str, str]</code> as <code>env</code> in <code>cli_run</code>, <code>session_via_cli</code> and the other entry points (<a href=\"https://redirect.gith\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 213,
+            "title": "build(deps): bump filelock from 4.3.2 to 4.4.1",
+            "url": "https://github.com/key4hep/k4Opt/pull/213",
+            "author": "dependabot",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [filelock](https://github.com/tox-dev/filelock) from 4.3.2 to 4.4.1.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/filelock/releases\">filelock's releases</a>.</em></p>\n<blockquote>\n<h2>4.4.1</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Bug fixes</h3>\n<ul>\n<li><code>ReadWriteLock</code> logs the warning about a timeout too large for SQLite once per acquire instead of four times (<a href=\"https://redirect.github.com/tox-dev/filelock/pull/1175\">#1175</a>) by <a href=\"https://github.com/gaborbernat\"><code>@\u200bgaborbernat</code></a>.</li>\n</ul>\n<p><a href=\"https://pypi.org/project/filelock/4.4.1/\">\ud83d\udc0d PyPI release</a></p>\n<p><a href=\"https://github.com/tox-dev/filelock/compare/4.4.0...4.4.1\">\ud83d\udcdc Full Changelog</a></p>\n<h\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 73,
+            "title": "Cosmetic changes to material scan plots",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/73",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "Use different colours for different materials.\nAlso implement G4-based material scan (slower) for comparison to TGeo-based one",
+            "diff": {
+                "additions": 255,
+                "deletions": 6,
+                "files": 5
+            },
+            "files": [
+                "geometry/README.md",
+                "geometry/material_plot_vs_theta.py",
+                "geometry/material_scan.py",
+                "geometry/material_scan_g4.py",
+                "utils/run_all_chain.sh"
+            ],
+            "comments": [
+                {
+                    "author": "jbeirer",
+                    "body": "Hi @giovannimarchiori,\n\nI think this is an upstream DD4hep bug: MaterialManager does not relocate the navigator after a very short step, so the scan gets stuck in the drift-chamber gas. With the fix in [DD4hep#1753](https://github.com/AIDASoft/DD4hep/pull/1753), your material_scan.py --dchBuildLayer\u2026"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Hi @jbeirer \n\ngood to know! I will leave the PR dormant till https://github.com/AIDASoft/DD4hep/pull/1753 is merged, then will update the scripts to avoid the DCH workaround and keep the PR for the cosmetic changes."
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "Thanks @jbeirer \nnow that your PR is merged I removed the buildLayers workaround"
+                }
+            ],
+            "comments_total": 3,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 77,
+            "title": "Add LAr drift velocity and drift time plots to barrel geometry notebook",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/77",
+            "author": "gartrog",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "Adds a two-panel figure to `geometry/Barrel geometry calculations.ipynb`, right after the existing gap-thickness plot:\n\n- **Electron drift velocity in LAr** from the Walkowiak parametrization (NIM A 449, 2000), vs electric field;\n- **Drift time in ALLEGRO vs LAr gap thickness** for HV = 1.0, 1.5, 2.0, 2.5 kV, reusing `geo.gap_thickness(r)` from the geometry computed above (gap 1.25\u20132.42 mm), with the layers overlay (alternating gray bands + \"Layers\" secondary x-axis) copied from `plot_gap_thickness`.\n\nStyle follows the existing plots: opencolors palette (`cyan[5]`, `red/orange/green/violet[6]`, `gray[1]` bands), default rcParams font sizes, `lw=3`, hidden top/right spines, grid on the velocity panel only, no titles.\n\nThe jupytext `.py` pair was synced with `jupytext --sync`.\n\nNotebook exec\u2026",
+            "diff": {
+                "additions": 221,
+                "deletions": 0,
+                "files": 2
+            },
+            "files": [
+                "geometry/Barrel geometry calculations.ipynb",
+                "geometry/Barrel geometry calculations.py"
+            ],
+            "comments": [
+                {
+                    "author": "gartrog",
+                    "body": "<img width=\"1011\" height=\"442\" alt=\"Screenshot_20261211_165655\" src=\"https://github.com/user-attachments/assets/ab23cea5-f447-40f6-acfc-aa34a3c2822a\" />"
+                },
+                {
+                    "author": "giovannimarchiori",
+                    "body": "nice! the test fails because an old gcc version is searched for, I am opening a PR to fix that, then I will restart the CI tests"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4geo",
@@ -1080,30 +1500,6 @@
         {
             "org": "AIDASoft",
             "repo": "podio",
-            "num": 1104,
-            "title": "Disable the strace test for the Key4hep nightlies",
-            "url": "https://github.com/AIDASoft/podio/pull/1104",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-10",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Disable the strace test for the Key4hep nightlies, where ROOT 6.42 is being built, as it is already done for the dev4 LCG nightlies.\n\nENDRELEASENOTES\n\n```\nToo many lines in strace.log (52214), test failed!\n```\n\nFailing workflow: https://github.com/AIDASoft/podio/actions/runs/47774706993/job/146479101788",
-            "diff": {
-                "additions": 2,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/key4hep.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "podio",
             "num": 1105,
             "title": "Add a dictionary for std::tuple<std::string, std::string>",
             "url": "https://github.com/AIDASoft/podio/pull/1105",
@@ -1119,6 +1515,35 @@
             },
             "files": [
                 "src/selection.xml"
+            ],
+            "comments": [
+                {
+                    "author": "k4bench-bot",
+                    "body": "<!-- k4bench-blame-comment:v1 suite=reco window=2026-12-10..2026-12-11 -->\n<!-- k4bench-blame-facts:41999fea1c570d3b -->\n<!-- k4bench-blame-cumulative:v2 eNq9ks1qwzAQhN9FZ6tIIjX2MdhpCIS0lzYQExbZLKmILBtbVds8fZbkUijkoPyAENq5fDOjrSpWLEvoFASRs4T9ZCmkE44257umkSnvek9ynwEibOoasGlzSUqtR7TGIT2NM95oaw4II40syZ\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "podio",
+            "num": 1104,
+            "title": "Disable the strace test for the Key4hep nightlies",
+            "url": "https://github.com/AIDASoft/podio/pull/1104",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-10",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Disable the strace test for the Key4hep nightlies, where ROOT 6.42 is being built, as it is already done for the dev4 LCG nightlies.\n\nENDRELEASENOTES\n\n```\nToo many lines in strace.log (52214), test failed!\n```\n\nFailing workflow: https://github.com/AIDASoft/podio/actions/runs/47774706993/job/146479101788",
+            "diff": {
+                "additions": 2,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/key4hep.yml"
             ],
             "comments": [],
             "comments_total": 0,
@@ -2626,580 +3051,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 187,
-            "title": "metrics_for: metrics whose names depend on an evaluator's settings",
-            "url": "https://github.com/key4hep/k4Opt/pull/187",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## Why\n\nAn evaluator can only be judged by metrics it declares, and `metrics` is a class attribute: a measurement whose name depends on the evaluator's settings cannot be an objective or a constraint. In k4OptHub this hit two real cases: the energy resolution at reference energies a problem chooses (`resolution_at_45p6gev`), and the geometry quantities a geometry check is asked to report (constraining `ECalBarrelNumPlanes`, say). The alternative, hardcoding more metric names in evaluators, does not scale.\n\n## What\n\nAn optional classmethod beside `metrics`:\n\n```python\nsettings = {\"energies\": [10.0, 45.6, 100.0]}\n\n@classmethod\ndef metrics_for(cls, settings):\n    return {(\"analysis\", f\"resolution_at_{e:g}gev\".replace(\".\", \"p\")): \"%\" for e in settings[\"energies\"]}\n```\n\n- Declared per binding, \u2026",
-            "diff": {
-                "additions": 377,
-                "deletions": 24,
-                "files": 10
-            },
-            "files": [
-                "docs/evaluation.md",
-                "k4opt/evaluation/base.py",
-                "k4opt/evaluation/declaration.py",
-                "k4opt/execution/_binding.py",
-                "k4opt/execution/_drive.py",
-                "k4opt/execution/_instances.py",
-                "k4opt/execution/_session.py",
-                "k4opt/execution/_work.py",
-                "k4opt/problem/contract.py",
-                "tests/unit/execution/session/test_settings_metrics.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Review fixes:\n\n- **Stable contract across candidates (P1)**: before anything of a candidate runs, the session computes what `metrics_for` declares for the candidate's own settings and compares it with the session's; a candidate for which a metric's name or unit would change (a parameter setting a se\u2026"
-                },
-                {
-                    "author": "jbeirer",
-                    "body": "Review fixes (d03bcdd):\n\n- **Live vs. record**: a metric has one unit in every evaluation of a binding. Results are now checked, and a mapping result given its units, by the binding's declaration, which is what the record holds; whether a sample may be asked for a metric (objectives, constraints, ro\u2026"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 186,
-            "title": "geometry.set: values a problem writes into the geometry of every candidate",
-            "url": "https://github.com/key4hep/k4Opt/pull/186",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## Why\n\nThe first k4OptHub study (ALLEGRO ECAL absorber inclination) varies one design parameter whose value implies others elsewhere in the geometry: in ALLEGRO o1_v03 the ECAL constructor refuses a geometry unless `ECalBarrelNumPlanes` and the 11 layer lengths match the inclination. It also needs the absorbers to be sensitive for every candidate, to measure the sampling fraction of each layer. Neither is a parameter, and expressing them as fake single-choice parameters would pollute records, tables and the dashboard.\n\n## What\n\nA problem's `geometry` may be `{file, set}`:\n\n```yaml\ngeometry:\n  file: FCCee/ALLEGRO/compact/ALLEGRO_o1_v03/ALLEGRO_o1_v03.xml\n  set:\n    ECalBarrelNumPlanes: 2*round(pi/asin((Pb_thickness + 1.4*mm + Sensitive_thickness)/(2*EMBarrel_rmin*cos(InclinationAngle)))/2)\u2026",
-            "diff": {
-                "additions": 757,
-                "deletions": 47,
-                "files": 20
-            },
-            "files": [
-                "CONTRIBUTING.md",
-                "README.md",
-                "docs/geometry.md",
-                "docs/problem.md",
-                "k4opt/execution/_baseline.py",
-                "k4opt/execution/_session.py",
-                "k4opt/execution/_tasks.py",
-                "k4opt/execution/_work.py",
-                "k4opt/optimization/_evaluate.py",
-                "k4opt/optimization/_report.py",
-                "k4opt/optimization/_study.py",
-                "k4opt/problem/_parameters.py",
-                "k4opt/problem/candidate.py",
-                "k4opt/problem/config.py",
-                "k4opt/problem/models.py",
-                "k4opt/record/read.py",
-                "tests/unit/execution/session/test_geometry_set.py",
-                "tests/unit/optimization/test_geometry_set.py",
-                "tests/unit/problem/test_config.py",
-                "tests/unit/problem/test_geometry_set.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Review: `geometry.set` ordering. The values are now kept sorted by the reference they stand for (4e8775b), so the study identity, the overrides and the trial records all see one order whatever order the file writes them in. Added a regression test that resumes a study after reordering two fixed over\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 185,
-            "title": "Fix the findings of the 75a0dd1 review: provenance, resume, scheduling, publication, observation",
-            "url": "https://github.com/key4hep/k4Opt/pull/185",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Fixes the eight findings of the full review of `main` at 75a0dd1, one commit per area.\n\n**Geometry provenance (findings 1, 2)**\n- A file below the geometry's root that only a candidate's `ref` reaches (`candidate_files`) is now held alike across candidates, like the candidate-only external references already were. This applies within a session (`Baseline.check_read`/`remember`) and across a study's records (`check_candidate_files`).\n- On resume, both kinds are restored from every record of the tree, inner studies included (`_study_geometry`). Two records that disagree, or a local file that changed since, refuse the resume. Sibling inner studies therefore evaluate one geometry.\n\n**Refused resume writes nothing (finding 8)**\n- `session.reuse(runs, resumed=True)` now runs inside `Tree.__init_\u2026",
-            "diff": {
-                "additions": 964,
-                "deletions": 184,
-                "files": 21
-            },
-            "files": [
-                "docs/execution.md",
-                "docs/k4run.md",
-                "docs/publication.md",
-                "docs/software.md",
-                "k4opt/execution/_baseline.py",
-                "k4opt/execution/_publish.py",
-                "k4opt/execution/_session.py",
-                "k4opt/k4run/run.py",
-                "k4opt/optimization/_run.py",
-                "k4opt/optimization/_study.py",
-                "k4opt/optimization/_tree.py",
-                "k4opt/program.py",
-                "k4opt/publication/write.py",
-                "k4opt/software/observe.py",
-                "tests/support/fake_stack/bin/ddsim",
-                "tests/unit/execution/session/test_observation.py",
-                "tests/unit/k4run/test_run.py",
-                "tests/unit/optimization/test_level_strategies.py",
-                "tests/unit/optimization/test_resume.py",
-                "tests/unit/publication/test_publish.py",
-                "tests/unit/software/test_observe.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Unit tests of the changed components (optimization, publication, record, geometry, execution, software, k4run, program) on e48c720: 2890 passed, 105 skipped, 2 failed, neither from this PR:\n- `test_an_incomplete_record_still_says_it_needs_access`: also fails locally on main, because the secret scan \u2026"
-                },
-                {
-                    "author": "jbeirer",
-                    "body": "Review of e48c720 addressed in 4b27199 and f53804d:\n\n1. **A found path that goes is now refused by the session and on resume.** `Footprint.looked` now also returns paths found without being opened (`there`, or `granted <mode>`). `differing` (was `findable`) treats a found path as changed once it is \u2026"
-                },
-                {
-                    "author": "jbeirer",
-                    "body": "Second review pass of f53804d addressed in 44d53bf and 8515a08:\n\n1. **The study-made exemption is now per lookup answer.** `differing(looked, made)` lets a path the study made be found where a stage had *not* found it (missing, or refused). A lookup that *found* the path (`there`, `there as named`, \u2026"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 180,
-            "title": "build(deps): bump filelock from 4.3.1 to 4.3.2",
-            "url": "https://github.com/key4hep/k4Opt/pull/180",
-            "author": "dependabot",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [filelock](https://github.com/tox-dev/filelock) from 4.3.1 to 4.3.2.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/filelock/releases\">filelock's releases</a>.</em></p>\n<blockquote>\n<h2>4.3.2</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Bug fixes</h3>\n<ul>\n<li>Acquiring a <code>FileLock</code> with a group- or world-writable <code>mode</code> on <a href=\"https://github.com/Azure/azure-storage-fuse\">blobfuse2</a> with <code>create-empty-file: false</code> no longer fails with <code>EIO</code> (an input/output error). Before it creates such a lock file, filelock opens a temporary file to check that the directory supports <code>flock</code> locks. When the filesystem refuses to delete that file while it is open, f\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 179,
-            "title": "build(deps): bump virtualenv from 21.15.13 to 21.15.14",
-            "url": "https://github.com/key4hep/k4Opt/pull/179",
-            "author": "dependabot",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [virtualenv](https://github.com/pypa/virtualenv) from 21.15.13 to 21.15.14.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/pypa/virtualenv/releases\">virtualenv's releases</a>.</em></p>\n<blockquote>\n<h2>21.15.14</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Bug fixes</h3>\n<ul>\n<li>An explicit <code>--app-data</code> path that exists but is not a directory is now a usage error. When <code>VIRTUALENV_OVERRIDE_APP_DATA</code> or the default cache names such a path, writable runs warn and use temporary app-data instead of failing while seeding, and a file at the default cache location keeps its permissions (<a href=\"https://redirect.github.com/pypa/virtualenv/pull/3773\">#3773</a>) by <a href=\"https://github.com/qianeric-back\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 183,
-            "title": "build(deps): bump lxml from 6.1.3 to 6.2.1 in /dashboard",
-            "url": "https://github.com/key4hep/k4Opt/pull/183",
-            "author": "dependabot",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [lxml](https://github.com/lxml/lxml) from 6.1.3 to 6.2.1.\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/lxml/lxml/blob/master/CHANGES.txt\">lxml's changelog</a>.</em></p>\n<blockquote>\n<h1>6.2.1 (2026-11-29)</h1>\n<p>This release fixes regressions in lxml 6.2.0 and covers more edge cases for its security fixes.\nUpgrading is recommended.</p>\n<h2>Bugs fixed</h2>\n<ul>\n<li>\n<p>GH#620: Pull parsers with a parser target failed on comments and processing instructions\nwhen collecting <code>comment</code> or <code>pi</code> events since lxml 6.2.0.\nPatch by Pierre-Yves Le Borgne.</p>\n</li>\n<li>\n<p>LP#2178248: The parser target's <code>.start()</code> callback method stopped receiving a namespace\nmapping dict in lxml 6.2.0 if no <code>.end_ns()</code> meth\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 177,
-            "title": "build(deps): bump platformdirs from 4.14.8 to 4.14.9",
-            "url": "https://github.com/key4hep/k4Opt/pull/177",
-            "author": "dependabot",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [platformdirs](https://github.com/tox-dev/platformdirs) from 4.14.8 to 4.14.9.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/platformdirs/releases\">platformdirs's releases</a>.</em></p>\n<blockquote>\n<h2>4.14.9</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Bug fixes</h3>\n<ul>\n<li>Detect an Android app whose <code>sys.path</code> points into device-protected storage (<code>/data/user_de/&lt;user id&gt;</code>), and use that user ID for shared storage paths (<a href=\"https://redirect.github.com/tox-dev/platformdirs/pull/753\">#753</a>) by <a href=\"https://github.com/gaborbernat\"><code>@\u200bgaborbernat</code></a> and <a href=\"https://github.com/adityahaa\"><code>@\u200badityahaa</code></a>.</li>\n</ul>\n<p><!-- raw HTML omitte\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 182,
-            "title": "build(deps): bump uvicorn from 0.54.0 to 0.55.0 in /dashboard",
-            "url": "https://github.com/key4hep/k4Opt/pull/182",
-            "author": "dependabot",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [uvicorn](https://github.com/Kludex/uvicorn) from 0.54.0 to 0.55.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/Kludex/uvicorn/releases\">uvicorn's releases</a>.</em></p>\n<blockquote>\n<h2>Version 0.55.0</h2>\n<blockquote>\n<p>This project needs your help! <a href=\"https://marcelotryle.com/blog/sponsorship-fund-2027/\">Let's make this project sustainable together</a></p>\n</blockquote>\n<h2>\ud83d\udc0d Python 3.15 in, Python 3.10 out</h2>\n<p><code>uvicorn</code> 0.55.0 supports Python 3.15 and drops Python 3.10. It also removes a 40 ms delay on keep-alive requests with <code>--workers</code> or <code>--reload</code> on the asyncio loop, and fixes several HTTP and WebSocket edge cases.</p>\n<pre lang=\"console\"><code>uv add uvicorn==0.55.0\n</code></pre>\n<ul\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 181,
-            "title": "build(deps): bump streamlit from 1.67.0 to 1.68.0 in /dashboard",
-            "url": "https://github.com/key4hep/k4Opt/pull/181",
-            "author": "dependabot",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [streamlit](https://github.com/streamlit/streamlit) from 1.67.0 to 1.68.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/streamlit/streamlit/releases\">streamlit's releases</a>.</em></p>\n<blockquote>\n<h2>1.68.0</h2>\n<!-- raw HTML omitted -->\n<h2>What's Changed</h2>\n<h3>Breaking Changes \ud83d\udee0</h3>\n<ul>\n<li>[fix] Add at.bottom and keep icons in AppTest pills options by <a href=\"https://github.com/lukasmasuch\"><code>@\u200blukasmasuch</code></a> in <a href=\"https://redirect.github.com/streamlit/streamlit/pull/18069\">streamlit/streamlit#18069</a></li>\n</ul>\n<h3>New Features \ud83c\udf89</h3>\n<ul>\n<li>[feature] Add server.xsrfCookiePartitioned config option by <a href=\"https://github.com/sfc-gh-gwatters\"><code>@\u200bsfc-gh-gwatters</code></a> in <a href=\"https://redire\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 184,
-            "title": "build(deps): bump narwhals from 2.29.0 to 2.30.0 in /dashboard",
-            "url": "https://github.com/key4hep/k4Opt/pull/184",
-            "author": "dependabot",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [narwhals](https://github.com/narwhals-dev/narwhals) from 2.29.0 to 2.30.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/narwhals-dev/narwhals/releases\">narwhals's releases</a>.</em></p>\n<blockquote>\n<h2>Narwhals v2.30.0</h2>\n<h2>Highlights</h2>\n<ul>\n<li><strong>Plugins can customise how their native objects are shown</strong> in a Narwhals <code>repr</code> (<a href=\"https://redirect.github.com/narwhals-dev/narwhals/issues/4184\">#4184</a>).</li>\n<li><strong>New <code>{Expr,Series}.bin_intervals</code></strong> (<a href=\"https://redirect.github.com/narwhals-dev/narwhals/issues/4238\">#4238</a>).</li>\n<li><strong>Thread safety for DuckDB and <code>narwhals.sql</code></strong>, now covered by a free-threading test suite (<a href=\"https://red\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 178,
-            "title": "build(deps): bump pandas from 3.1.1 to 3.1.2 in /dashboard",
-            "url": "https://github.com/key4hep/k4Opt/pull/178",
-            "author": "dependabot",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [pandas](https://github.com/pandas-dev/pandas) from 3.1.1 to 3.1.2.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/pandas-dev/pandas/releases\">pandas's releases</a>.</em></p>\n<blockquote>\n<h2>pandas 3.1.2</h2>\n<p>We are pleased to announce the release of pandas 3.1.2.\nThis is a patch release in the 3.1.x series and includes some regression fixes and bug fixes. We recommend that all users of the 3.1.x series upgrade to this version.</p>\n<p>See the <a href=\"https://pandas.pydata.org/docs/whatsnew/v3.1.2.html\">full whatsnew</a> for a list of all the changes.</p>\n<p>The release can be installed from PyPI:</p>\n<pre><code>python -m pip install --upgrade pandas==3.1.*\n</code></pre>\n<p>Or from conda-forge</p>\n<pre><code>conda install -c conda-forge\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 176,
-            "title": "build(deps): bump library/python from `65a65fc` to `08a4c22` in /dashboard",
-            "url": "https://github.com/key4hep/k4Opt/pull/176",
-            "author": "dependabot",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "docker"
-            ],
-            "body": "Bumps library/python from `65a65fc` to `08a4c22`.\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=library/python&package-manager=docker&previous-version=3.15-slim&new-version=3.15-slim)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase \u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/Dockerfile"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 175,
-            "title": "Review findings: content-aware reuse, ledger-scoped resume, portable reuse, verified edits, publication hardening",
-            "url": "https://github.com/key4hep/k4Opt/pull/175",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Fixes the findings of the full repository review of main at 327b10f (one PR, as asked), and those of the review of this PR at e12eed9 (second commit).\n\n## Findings\n\n| # | Finding | Fix |\n| --- | --- | --- |\n| 1 | Reconstruction reuse ignored the simulation's actual output | A stage's signature names each upstream stage by its signature **and** the size and SHA-256 of the output it read (`made_identity`), in the session and in the record reader alike. A simulation made again otherwise (deleted output, non-deterministic program) now gets its reconstruction run again. A stage that makes no file (a gun) is read by its signature alone. |\n| 2 | Resume reused records found by walking the study directory | `Tree.runs` collects the run directories of the trials the tree checked against their ledger\u2026",
-            "diff": {
-                "additions": 1904,
-                "deletions": 192,
-                "files": 56
-            },
-            "files": [
-                "dashboard/views/trade_offs.py",
-                "docs/evaluation.md",
-                "docs/evaluators.md",
-                "docs/execution.md",
-                "docs/optimization.md",
-                "docs/problem.md",
-                "docs/record.md",
-                "docs/software.md",
-                "examples/workspace/evaluators/pfo_pi0.py",
-                "k4opt/evaluation/models.py",
-                "k4opt/execution/_binding.py",
-                "k4opt/execution/_drive.py",
-                "k4opt/execution/_preflight.py",
-                "k4opt/execution/_publish.py",
-                "k4opt/execution/_reuse.py",
-                "k4opt/execution/_session.py",
-                "k4opt/execution/_work.py",
-                "k4opt/optimization/_run.py",
-                "k4opt/optimization/_show.py",
-                "k4opt/optimization/_study.py",
-                "k4opt/optimization/_tradeoffs.py",
-                "k4opt/optimization/_tree.py",
-                "k4opt/problem/_evaluators.py",
-                "k4opt/problem/models.py",
-                "k4opt/publication/read.py",
-                "k4opt/publication/write.py",
-                "k4opt/record/__init__.py",
-                "k4opt/record/read.py",
-                "k4opt/record/signature.py",
-                "k4opt/record/write.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 174,
-            "title": "Studies own the statistics: events and seed move from the problem to the study",
-            "url": "https://github.com/key4hep/k4Opt/pull/174",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A problem now defines the scientific workflow (geometry, parameters and bindings, samples and their stages, evaluators). How many events of each sample a candidate is evaluated on, and the seed of their random numbers, belong to the **study**. The same problem then serves a 200-event search and a 2000-event check of one candidate, unchanged: the groundwork for k4OptHub and for strategies that choose the statistics of an evaluation.\n\n```yaml\nproblem: problems/cld-pi0.yaml\nseed: 42                   # evaluation seed: every stage's seed derives from it\nevents: {pi0_50gev: 200}\noptimization: {...}        # optional; without it the study evaluates one candidate\n```\n\n## What changes\n\n- **Problem:** stages refuse `events` and `seed`, and the error points to the study. `Statistics`, `check_statis\u2026",
-            "diff": {
-                "additions": 3980,
-                "deletions": 1702,
-                "files": 130
-            },
-            "files": [
-                "README.md",
-                "dashboard/tables.py",
-                "docs/dashboard.md",
-                "docs/ddsim.md",
-                "docs/evaluators.md",
-                "docs/execution.md",
-                "docs/k4run.md",
-                "docs/optimization.md",
-                "docs/problem.md",
-                "docs/record.md",
-                "examples/standalone/check.yaml",
-                "examples/standalone/problem.yaml",
-                "examples/standalone/study.yaml",
-                "examples/workspace/problems/cld-ecal-bindings.yaml",
-                "examples/workspace/problems/cld-ecal-granularity.yaml",
-                "examples/workspace/problems/cld-ecal-photon-energies.yaml",
-                "examples/workspace/problems/cld-ecal-pi0-reco.yaml",
-                "examples/workspace/problems/cld-ecal-pi0-rejection.yaml",
-                "examples/workspace/problems/cld-pi0-pandora.yaml",
-                "examples/workspace/problems/cld-pi0.yaml",
-                "examples/workspace/samples/pi0.yaml",
-                "examples/workspace/studies/cld-ecal-bindings.yaml",
-                "examples/workspace/studies/cld-ecal-granularity.yaml",
-                "examples/workspace/studies/cld-ecal-photon-energies.yaml",
-                "examples/workspace/studies/cld-ecal-pi0-reco.yaml",
-                "examples/workspace/studies/cld-ecal-pi0-rejection.yaml",
-                "examples/workspace/studies/cld-pi0-check.yaml",
-                "examples/workspace/studies/cld-pi0-compass.yaml",
-                "examples/workspace/studies/cld-pi0-cost.yaml",
-                "examples/workspace/studies/cld-pi0-evolution.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 173,
-            "title": "tests: two integration tests of main that expected what no longer holds",
-            "url": "https://github.com/key4hep/k4Opt/pull/173",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The nightly integration run of main (615f06a) failed in two tests:\n\n- `test_a_grid_scans_the_cell_size_in_order_without_optuna`: since #169 `values: [5, 10]` keeps the ints, so the grid preview says `ecal_cell_size 5, 10` and the candidates are `5` and `10` (`5*mm` in the geometry). The test still expected `5.0, 10.0`.\n- `test_each_stage_says_what_it_used`: on the current nightly (ROOT 6.42.00), cling searches every library on `LD_LIBRARY_PATH` for a symbol while DDG4 parses the DD4hep headers. It reads ~2200 libraries, `.a` archives and `/usr/lib64` included, so the simulation's footprint now names `marlin` (284 packages). The footprint is right: these files were read, and the library the search settles on decides what runs. The assertion described the stack, not k4opt, and the rule it st\u2026",
-            "diff": {
-                "additions": 5,
-                "deletions": 3,
-                "files": 2
-            },
-            "files": [
-                "tests/integration/execution/test_evaluate_reco.py",
-                "tests/integration/optimization/test_optimize_cld.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 171,
-            "title": "Each optimization level has its own strategy (#95)",
-            "url": "https://github.com/key4hep/k4Opt/pull/171",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Closes #95.\n\n## What changes\n\nEach optimization level states its own strategy, with one syntax at every level:\n\n```yaml\noptimization:\n  parameters: {ecal_cell_size: {range: [2.5, 10.0]}}\n  strategy: {name: optuna, seed: 42}\n  trials: 20\n  inner:\n    parameters: {ecal_mip_threshold: {values: [0.1, 0.5, 1.0, 2.0, 4.0]}}\n    objective: pi0.resolved\n    strategy: {name: grid}          # no trials: every point of the grid\n```\n\n- `strategy: {name | implementation, seed, settings}`. `seed` belongs to k4opt and is accepted by Optuna and by strategies of one's own; a grid refuses it. Optuna's `settings: {seed}` is gone.\n- An inner level without a `strategy` inherits the level above's declaration whole, including its seed. A level that states one replaces it; settings are never merged.\n- Budgets: th\u2026",
-            "diff": {
-                "additions": 2497,
-                "deletions": 933,
-                "files": 53
-            },
-            "files": [
-                "README.md",
-                "dashboard/tables.py",
-                "docs/dashboard.md",
-                "docs/optimization.md",
-                "examples/workspace/studies/cld-ecal-bindings.yaml",
-                "examples/workspace/studies/cld-ecal-granularity.yaml",
-                "examples/workspace/studies/cld-ecal-photon-energies.yaml",
-                "examples/workspace/studies/cld-ecal-pi0-reco.yaml",
-                "examples/workspace/studies/cld-ecal-pi0-rejection.yaml",
-                "examples/workspace/studies/cld-pi0-cost.yaml",
-                "examples/workspace/studies/cld-pi0-explore.yaml",
-                "examples/workspace/studies/cld-pi0-focused.yaml",
-                "examples/workspace/studies/cld-pi0-nested.yaml",
-                "examples/workspace/studies/cld-pi0-physics.yaml",
-                "k4opt/optimization/_config.py",
-                "k4opt/optimization/_custom.py",
-                "k4opt/optimization/_grid.py",
-                "k4opt/optimization/_keep.py",
-                "k4opt/optimization/_optuna.py",
-                "k4opt/optimization/_outline.py",
-                "k4opt/optimization/_proposal.py",
-                "k4opt/optimization/_results.py",
-                "k4opt/optimization/_run.py",
-                "k4opt/optimization/_scope.py",
-                "k4opt/optimization/_show.py",
-                "k4opt/optimization/_spec.py",
-                "k4opt/optimization/_strategy.py",
-                "k4opt/optimization/_study.py",
-                "k4opt/optimization/_tree.py",
-                "k4opt/optimization/_trials.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
             "repo": "k4OptHub",
             "num": 4,
             "title": "calo.energy_resolution: read as the analysis it performs",
@@ -3250,136 +3101,6 @@
                 "tests/test_configs.py",
                 "tests/unit/calorimetry/conftest.py",
                 "tests/unit/geometry/test_volume_ids.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4OptHub",
-            "num": 3,
-            "title": "ALLEGRO ECAL barrel: energy resolution vs. absorber inclination",
-            "url": "https://github.com/key4hep/k4OptHub/pull/3",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Stacked on #2. Needs `geometry.set` from key4hep/k4Opt#186: `requirements.txt` pins k4opt to that PR's head commit for now, to move to its merge commit once merged.\n\nThe first study of k4OptHub: how the energy resolution of the ALLEGRO ECAL barrel changes with the inclination of its absorber plates.\n\n**Problem** (`problems/allegro/o1_v03/ecal_plate_inclination.yaml`): ALLEGRO o1_v03, one parameter `ecal_plate_inclination` [deg]. The inclination alone does not give a valid geometry (the ECAL constructor refuses it unless the number of plates and the 11 layer lengths match), so `geometry.set` writes the design rule: plates for the nominal inner LAr gap (even number), the gap they leave, each layer the same share of the plate length; and it makes the absorbers and PCB sensitive, to calibrate \u2026",
-            "diff": {
-                "additions": 357,
-                "deletions": 20,
-                "files": 10
-            },
-            "files": [
-                "README.md",
-                "problems/allegro/o1_v03/ecal_plate_inclination.yaml",
-                "samples/photons/barrel_energy_grid.yaml",
-                "studies/allegro/o1_v03/ecal_plate_inclination/README.md",
-                "studies/allegro/o1_v03/ecal_plate_inclination/scan.yaml",
-                "studies/allegro/o1_v03/ecal_plate_inclination/smoke.yaml",
-                "tests/conftest.py",
-                "tests/test_configs.py",
-                "tests/unit/calorimetry/conftest.py",
-                "tests/unit/geometry/test_volume_ids.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Second review:\n\n- **Smoke study run** on real ALLEGRO events (`smoke.yaml`, nominal 50.18\u00b0, 100 photons per energy, 16 min on 8 cores): every evaluation valid; geometry check 1536 planes, no overlaps, IDs in range; a = 8.1 \u00b1 0.5 % \u221aGeV, c = 0.2 \u00b1 0.3 %, \u03c3/E at 10 / 45.6 / 100 GeV = 2.59 / 1.23 / 0.8\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4OptHub",
-            "num": 2,
-            "title": "Calorimetry evaluators: per-layer energies and energy resolution; geometry check",
-            "url": "https://github.com/key4hep/k4OptHub/pull/2",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Stacked on #1.\n\nThree evaluators for the first study, each stating in its docstring what it assumes of the detector.\n\n**`calo.layer_energies`** (`evaluators/calorimetry/layer_energies.py`): per event, the energy in the active and in the passive material of each longitudinal layer, and the true energy and direction of the generated particle (`.npz` artifact). Reads the EDM4hep file with uproot; the collection, cell ID encoding, layer field and active selection are settings.\n*Applies to* layered sampling calorimeters that record their passive deposits in the same collection, identified in the cell ID (in Key4hep today: ALLEGRO's noble-liquid calorimeters with sensitive absorbers), for single-particle samples. Not to CLD's SiW ECAL, IDEA's dual-readout calorimeter or crystals as they are. An \u2026",
-            "diff": {
-                "additions": 1434,
-                "deletions": 7,
-                "files": 18
-            },
-            "files": [
-                ".codespellrc",
-                ".github/workflows/ci.yml",
-                "evaluators/calorimetry/energy_resolution.py",
-                "evaluators/calorimetry/layer_energies.py",
-                "evaluators/calorimetry/resolution_fit.py",
-                "evaluators/calorimetry/sampling_calibration.py",
-                "evaluators/geometry/dd4hep_check.py",
-                "evaluators/geometry/dd4hep_geometry.py",
-                "pyproject.toml",
-                "requirements.txt",
-                "tests/integration/allegro_photons.yaml",
-                "tests/integration/allegro_photons_study.yaml",
-                "tests/integration/test_allegro.py",
-                "tests/unit/calorimetry/conftest.py",
-                "tests/unit/calorimetry/test_energy_resolution.py",
-                "tests/unit/calorimetry/test_helpers.py",
-                "tests/unit/calorimetry/toys.py",
-                "tests/unit/geometry/test_volume_ids.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Review fixes (8fe8580):\n\n- **Metrics usable in studies**: every metric a study may name is declared: `stochastic_term`, `constant_term`, their correlation, `fit_chi2_per_ndf`, `mean_sampling_fraction`, `linearity`, and \u03c3/E from the fit at 10, 45.6 and 100 GeV (`resolution_at_10gev`, `resolution_at_4\u2026"
-                },
-                {
-                    "author": "jbeirer",
-                    "body": "Second review (geometry.check): the volume-ID check now also checks the subdetector's own placement and looks into each logical volume by identity (its address), not by name. The walk is a plain function, `out_of_range`, with regression tests on placement trees whose answer is known: IDs that fit, a\u2026"
-                },
-                {
-                    "author": "jbeirer",
-                    "body": "Configurable metrics: with key4hep/k4Opt#187 (`metrics_for`), `calo.energy_resolution` takes its reference energies as a setting again and declares \u03c3/E at each, and `geometry.check` declares the quantities its settings name (e.g. `ECalBarrelNumPlanes` as a constraint). With a k4opt without `metrics_\u2026"
-                },
-                {
-                    "author": "jbeirer",
-                    "body": "Review: reference energies are now validated (7dea4e0): each must be a positive number of GeV and name a metric of its own (`10, 10` or `45.6, 45.600001` would both name `resolution_at_45p6gev`). Refused as the session opens (`metrics_for` raises) and by `check()`, before anything is simulated; test\u2026"
-                }
-            ],
-            "comments_total": 4,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4OptHub",
-            "num": 1,
-            "title": "Repository setup",
-            "url": "https://github.com/key4hep/k4OptHub/pull/1",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Sets up k4OptHub as the repository of detector optimization studies built on k4Opt.\n\n- `setup.sh`: the Key4hep release the studies are validated with (`KEY4HEP_VERSION`, default 2026-04-08), a CVMFS-aware venv, and k4opt pinned by commit in `requirements.txt`. `K4OPT_SOURCE=/path/to/k4Opt` installs a local k4Opt checkout instead, to develop both together.\n- `.k4opt-root`: problems and studies resolve their paths against the repository root.\n- README for users, CONTRIBUTING for contributors (what belongs here, naming and units, documenting a study, evaluators, other geometry versions, review).\n- pre-commit (ruff, codespell, YAML and file checks, shellcheck, actionlint) and a lint CI job.\n\nNo science yet: the calorimetry evaluators and the first study (ALLEGRO ECAL absorber inclination) foll\u2026",
-            "diff": {
-                "additions": 387,
-                "deletions": 0,
-                "files": 11
-            },
-            "files": [
-                ".codespellrc",
-                ".editorconfig",
-                ".github/workflows/ci.yml",
-                ".gitignore",
-                ".k4opt-root",
-                ".pre-commit-config.yaml",
-                "CONTRIBUTING.md",
-                "README.md",
-                "pyproject.toml",
-                "requirements.txt",
-                "setup.sh"
             ],
             "comments": [],
             "comments_total": 0,
