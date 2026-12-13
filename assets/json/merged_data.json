@@ -1,6 +1,134 @@
 {
-    "updated_at": "2026-12-12T21:26:18Z",
+    "updated_at": "2026-12-13T20:45:36Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4Bench",
+            "num": 318,
+            "title": "feat(dashboard): add an AI chat that answers questions about k4Bench data",
+            "url": "https://github.com/key4hep/k4Bench/pull/318",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-13",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Answering \"why did this regress?\" means reading the nightly report, the blame sidecar and the stack diff by hand, across several tabs. This PR adds a chat to every dashboard page that does that reading and answers in a few sentences, with links to the views and pull requests it used.\n\nIt uses CERN's AI Gateway (`aigw.cern.ch`), so it costs nothing. The dashboard stays public with no login.\n\n## This PR\n\n- **Chat window.** A round button at the bottom right of the Simulation and Reconstruction pages opens a small chat window. The window is non-modal, so the page stays usable. It is a fragment, so a question reruns only the window. The conversation lasts for the session. Answers stream in under a collapsible \"N data lookups\" line and name the model that wrote them.\n- **Read-only tools, `dashb\u2026",
+            "diff": {
+                "additions": 3757,
+                "deletions": 25,
+                "files": 24
+            },
+            "files": [
+                "dashboard/chat/__init__.py",
+                "dashboard/chat/agent.py",
+                "dashboard/chat/limits.py",
+                "dashboard/chat/llm.py",
+                "dashboard/chat/prompt.py",
+                "dashboard/chat/store.py",
+                "dashboard/chat/tools.py",
+                "dashboard/chat/ui.py",
+                "dashboard/chat/view.py",
+                "dashboard/config.py",
+                "dashboard/remote_cache.py",
+                "dashboard/suite_page.py",
+                "dashboard/tabs/reports/stack_changes.py",
+                "docs/user-guide/features/dashboard.md",
+                "k4bench/blame/models.py",
+                "k4bench/provenance/diff.py",
+                "k4bench/regression/render.py",
+                "k4bench/remote.py",
+                "openshift/deployment.yaml",
+                "tests/integration/test_links.py",
+                "tests/unit/test_dashboard_chat.py",
+                "tests/unit/test_dashboard_stack_changes.py",
+                "tests/unit/test_provenance_diff.py",
+                "tests/unit/test_remote.py"
+            ],
+            "comments": [
+                {
+                    "author": "codecov-commenter",
+                    "body": "### :x: 1 Tests Failed:\n| Tests completed | Failed | Passed | Skipped |\n|---|---|---|---|\n| 3146 | 1 | 3145 | 37 |\n<details><summary>View the top 1 failed test(s) by shortest run time</summary>\n\n> <pre><code class=\"language-python\">tests/integration/test_links.py::test_link_resolves[https://doi.org/\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 220,
+            "title": "Grid integration test: one trial of the grid reads as 1 of a grid of 2 points",
+            "url": "https://github.com/key4hep/k4Opt/pull/220",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-13",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Follow-up to #219, which was merged before this commit reached its branch.\n\n`test_a_grid_scans_the_cell_size_in_order_without_optuna` runs `k4opt optimize` with `--trials 1` on a grid of two cell sizes. The outline then reads `search ECAL cell size (1 of a grid of 2 points)`, not `(grid of 2 points)` as #219 expects, so the nightly would still fail on it.\n\nChecked with the Key4hep nightly on lxplus: this test passes, and so do the two other tests #219 changed (`test_the_quickstart_runs_and_reads_back`, `test_each_cell_size_is_judged_at_its_best_threshold_on_new_events`).",
+            "diff": {
+                "additions": 2,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "tests/integration/optimization/test_optimize_cld.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 219,
+            "title": "Nightly CI: integration tests read the new explain header, unit job gets 30 min",
+            "url": "https://github.com/key4hep/k4Opt/pull/219",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-13",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Last night's Pipeline run failed on main in two places.\n\n## Integration tests (shards 1, 4 and 5)\n\n#217 replaced the one-line header of `k4opt explain` and `k4opt optimize` (`grid: 2 points: ecal_cell_size 5.1, 20.0`) with a drawn outline. The integration tests run only nightly, so three of them still looked for the old line:\n\n- `docs/test_getting_started.py::test_the_quickstart_runs_and_reads_back`\n- `optimization/test_optimize_cld.py::test_a_grid_scans_the_cell_size_in_order_without_optuna`\n- `optimization/test_optimize_cld_nested.py::test_each_cell_size_is_judged_at_its_best_threshold_on_new_events`\n\nThey now check the outline: the parameter's values (`ECAL cell size 5.1 \u00b7 20 mm \u2192 \u2026`), the search (`search ECAL cell size (grid of 2 points)`, and for the nested study `for each ECAL cell s\u2026",
+            "diff": {
+                "additions": 15,
+                "deletions": 8,
+                "files": 4
+            },
+            "files": [
+                ".github/workflows/ci.yml",
+                "tests/integration/docs/test_getting_started.py",
+                "tests/integration/optimization/test_optimize_cld.py",
+                "tests/integration/optimization/test_optimize_cld_nested.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 218,
+            "title": "setup.sh: make py-venv again when it no longer fits, install with uv",
+            "url": "https://github.com/key4hep/k4Opt/pull/218",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-13",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "`source setup.sh` no longer stops with \"py-venv was made elsewhere \u2026 rm -rf py-venv\" after the checkout was used in a container. It now makes the venv again by itself whenever the venv no longer fits this checkout or this Key4hep stack.\n\n## What changes for a user\n\n- **A venv that no longer fits is made again by itself.** The venv carries a stamp, `py-venv/made-for`, with its path and the stack's Python. `setup.sh` makes it again when the stamp differs, which covers:\n  - a container that mounts the checkout elsewhere (at `/srv`),\n  - a moved checkout,\n  - another stack or weekday's build, or a new Python in the nightly,\n  - a venv whose creation was cut short.\n\n  Instead of an error and an `rm -rf` to type, `setup.sh` prints one line:\n  ```\n  \ud83d\udd04 'py-venv' was made for another path or Key4he\u2026",
+            "diff": {
+                "additions": 71,
+                "deletions": 50,
+                "files": 2
+            },
+            "files": [
+                "requirements.txt",
+                "setup.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4RecCalorimeter",
@@ -50,6 +178,101 @@
         {
             "org": "key4hep",
             "repo": "k4Bench",
+            "num": 316,
+            "title": "perf(report): read a retired series only as its successor's history",
+            "url": "https://github.com/key4hep/k4Bench/pull/316",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Every night the sim report reads 42 triples, and 24 of them are retired series: `ALLEGRO_o1_v03`, `CLD_o2_v08`, `IDEA_o1_v03`, and everything still on `x86_64-almalinux9-gcc14.2.0-opt`. For each, `build_nightly_report` downloads its 28-run window, builds a full group report, and `_finalize_report` then drops it:\n\n```\nINFO k4bench.regression.report_builder: _finalize_report: dropping CLD_o2_v08/x86_64-el9-gcc16-opt/p8_ee_Zbb_ecm91 \u2014 replaced by a platform or detector config that has run (last run 2026-10-06)\n```\n\nBuilding a retired triple takes about 8.5 s (CLD_o2_v08 Zbb, measured), so roughly 3.5 min a night in total. 6 of the 24 are nobody's predecessor and are downloaded only for that build. The sim report's read deadline is 60 min and the step runs 45\u201361 min, so this time comes out of \u2026",
+            "diff": {
+                "additions": 177,
+                "deletions": 12,
+                "files": 2
+            },
+            "files": [
+                "k4bench/regression/report_builder.py",
+                "tests/unit/test_regression_report.py"
+            ],
+            "comments": [
+                {
+                    "author": "codecov-commenter",
+                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/316?dropdown=cover\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Bench",
+            "num": 315,
+            "title": "perf(report): fetch each run's records without its logs",
+            "url": "https://github.com/key4hep/k4Bench/pull/315",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The sim `regression-report` job's \"Build the report\" step took 45\u201361 min on each night from 2026-12-08 to 2026-12-12, with no EOS retries. The report's reads stop at 60 min (`READ_DEADLINE_S`), so SiD, the last triple in alphabetical order, was not judged on 2026-12-04 or 2026-12-08:\n\n```\nWARNING k4bench.regression.report_builder: build_nightly_report: not reading SiD/x86_64-el9-gcc16-opt/p8_ee_Zbb_ecm91 \u2014 EOS reads stopped: the report's 60-minute read deadline passed\n```\n\nMost of the step is downloading. The report fetches each triple's 28-run window, and the window of the series it continues, as whole runs. A sim run is about 250 files and 23 MB, and 72% of the bytes are the per-label `.log` files. Nothing in the report or in blame reads them. Over WebEOS, one CLD_o2_v09 Zbb run takes 12\u2026",
+            "diff": {
+                "additions": 130,
+                "deletions": 7,
+                "files": 7
+            },
+            "files": [
+                ".github/scripts/blame_report.py",
+                "docs/architecture/data-flow.md",
+                "k4bench/artifacts.py",
+                "k4bench/regression/report_builder.py",
+                "tests/integration/test_regression_report.py",
+                "tests/unit/test_artifacts.py",
+                "tests/unit/test_regression_report.py"
+            ],
+            "comments": [
+                {
+                    "author": "codecov-commenter",
+                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/315?dropdown=cover\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Bench",
+            "num": 317,
+            "title": "fix(report): link a missing run to tonight's CI run, not its last good one",
+            "url": "https://github.com/key4hep/k4Bench/pull/317",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "From 2026-12-09 to 2026-12-12, the four ALLEGRO reco jobs failed before k4run started (fixed by #314), and the report listed them as missing runs:\n\n```\nno run uploaded for 2026-12-12 (latest is 2026-12-08)\n```\n\nThe groups kept the `github_run_url` of their last upload, the 2026-12-08 nightly (`actions/runs/47976325037`). The email's \"Open CI run\" button uses `group.github_run_url` before the report's own CI run (`email.py`, `_attention_card`), so for four nights it opened a run where those jobs had succeeded. The failing job was in that night's nightly run.\n\n`RunGroupReport.github_run_url` is documented as *tonight's* benchmarking job's CI run. A missing-run group has no run tonight, so the old link does not fit that contract.\n\n## This PR\n\nWhen `_finalize_report` turns a stale triple into \u2026",
+            "diff": {
+                "additions": 24,
+                "deletions": 1,
+                "files": 2
+            },
+            "files": [
+                "k4bench/regression/report_builder.py",
+                "tests/unit/test_regression_report.py"
+            ],
+            "comments": [
+                {
+                    "author": "codecov-commenter",
+                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/317?dropdown=cover\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Bench",
             "num": 314,
             "title": "fix(reco): fetch ALLEGRO's renamed ECAL barrel noise files",
             "url": "https://github.com/key4hep/k4Bench/pull/314",
@@ -74,6 +297,47 @@
                 }
             ],
             "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 217,
+            "title": "k4opt explain draws the problem: parameters, search and what each candidate runs",
+            "url": "https://github.com/key4hep/k4Opt/pull/217",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-12",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "## What this changes\n\n`k4opt explain` (and `k4opt optimize`, when a new study starts) printed four lines of prose:\n\n```text\ngrid: 3 points: ecal_cell_size 5.0, 10.0, 20.0\nSearch ECAL cell size (grid of 3 points) by ecal_barrel.angular_residual (minimize) and ...\neach candidate evaluated on 50 events of 10 GeV \u03b3, evaluation seed 42\nat most, if every stage succeeds: simulation 3 \u00b7 calo.photon 3\n```\n\nIt did not say what a parameter changes, which stages run for each sample, what is shared\nbetween candidates, or which evaluation measures which objective. It now prints what the\ndashboard's graph shows, top to bottom:\n\n```text\ncld-pi0-nested \u00b7 problem cld-pi0 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nParameters\nECAL cell size               2.5 \u2013 10 mm             \u2192 geometry ECal_cell_size,\u2026",
+            "diff": {
+                "additions": 1948,
+                "deletions": 1086,
+                "files": 18
+            },
+            "files": [
+                ".pre-commit-config.yaml",
+                "dashboard/requirements.txt",
+                "docs/getting-started/quickstart.md",
+                "docs/reference/cli.md",
+                "k4opt/optimization/_outline.py",
+                "k4opt/optimization/cli.py",
+                "k4opt/optimization/graph.py",
+                "k4opt/program.py",
+                "k4opt/visualization/graph.py",
+                "pyproject.toml",
+                "tests/support/studies.py",
+                "tests/unit/execution/test_parallel.py",
+                "tests/unit/optimization/test_cli.py",
+                "tests/unit/optimization/test_outline.py",
+                "tests/unit/optimization/test_render.py",
+                "tests/unit/optimization/test_study_statistics.py",
+                "tests/unit/test_deployment.py",
+                "tests/unit/visualization/test_pipeline.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
             "reviews": [],
             "reviews_total": 0
         },
@@ -1519,7 +1783,7 @@
             "comments": [
                 {
                     "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 suite=reco window=2026-12-10..2026-12-11 -->\n<!-- k4bench-blame-facts:41999fea1c570d3b -->\n<!-- k4bench-blame-cumulative:v2 eNq9ks1qwzAQhN9FZ6tIIjX2MdhpCIS0lzYQExbZLKmILBtbVds8fZbkUijkoPyAENq5fDOjrSpWLEvoFASRs4T9ZCmkE44257umkSnvek9ynwEibOoasGlzSUqtR7TGIT2NM95oaw4II40syZ\u2026"
+                    "body": "<!-- k4bench-blame-comment:v1 suite=reco window=2026-12-10..2026-12-11 -->\n<!-- k4bench-blame-facts:a9e45b6c079e766a -->\n<!-- k4bench-blame-cumulative:v2 eNq9kl9LwzAUxb9LnhtJ4gzro7QqgqgvTnCMS1ouMyxNSxuj26ffxb0o_qENbC8h97yc3zn3LpesuCuhVRBFzjL2MdegZxxdztd1LTVvu0ByNwdEeKkqwLrJJSmVGdBZj_S13gZrnN0hDDSyLN\u2026"
                 }
             ],
             "comments_total": 1,
@@ -2706,406 +2970,6 @@
             "comments_total": 0,
             "reviews": [],
             "reviews_total": 1
-        },
-        {
-            "org": "key4hep",
-            "repo": "EDM4hep",
-            "num": 565,
-            "title": "Do not link edm4hepRDF against ROOT::Physics",
-            "url": "https://github.com/key4hep/EDM4hep/pull/565",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-06",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Do not link `edm4hepRDF` against `ROOT::Physics`, which is not used (and brings in `GenVector`, `Matrix` and `MathCore`).\n\nENDRELEASENOTES\n\nFound with `ldd -u`. There are other entries reported, but they are false positives or come from the interface link libraries of the ROOT targets, so it would be hard to put a check like this in CI.",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "utils/CMakeLists.txt"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "downstream build didn't fail because of this, so it looks safe"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 202,
-            "title": "Docs footer: pinned on laptops and larger only, styled like the header",
-            "url": "https://github.com/key4hep/k4Opt/pull/202",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-06",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Follow-up to #201.\n\n- The footer bar is pinned to the bottom of the window only from 1220 px wide (the width at which the navigation sidebar appears), so laptops and larger screens. On tablets and phones it sits at the end of the page again, in the theme's layout, and no longer takes screen space.\n- The bar is styled like the header: translucent and blurred, with a hairline edge.\n\nChecked with `zensical build --strict` and screenshots at 1440, 1280 and 390 px wide, light and dark.",
-            "diff": {
-                "additions": 31,
-                "deletions": 34,
-                "files": 1
-            },
-            "files": [
-                "docs/stylesheets/extra.css"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 201,
-            "title": "Docs footer: credit line centred, pinned to the bottom",
-            "url": "https://github.com/key4hep/k4Opt/pull/201",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-06",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "- The footer bar stays at the bottom of the window. Page content, the Previous/Next links, the end of the navigation sidebar and the floating buttons (back to top, table of contents on phones) keep clear of it.\n- \"Created by Joshua Falco Beirer (CERN)\" sits in the middle of the bar, between the copyright and the GitHub link; on narrow screens it goes below the copyright.\n- \"Made with Zensical\" is switched off (`extra: generator: false`).\n\nChecked with `zensical build --strict` and screenshots at 1440, 900 and 390 px wide, light and dark.",
-            "diff": {
-                "additions": 63,
-                "deletions": 2,
-                "files": 2
-            },
-            "files": [
-                "docs/stylesheets/extra.css",
-                "mkdocs.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 200,
-            "title": "setup.sh: the LCG nightly, another build sourced before it",
-            "url": "https://github.com/key4hep/k4Opt/pull/200",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-06",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "`setup.sh` chose between the Spack releases and dated Spack nightlies with `KEY4HEP_VERSION`. Those are no longer the current builds, and Key4hep's setup now warns that `--spack` will soon fail. The current builds are the LCG views, which `KEY4HEP_VERSION` could not select.\n\n- `setup.sh` sources the current LCG nightly, as k4OptHub's `setup.sh` does. Another build, for example a weekday's, is sourced before it:\n  ```bash\n  source /cvmfs/sw-nightlies.hsf.org/key4hep/setup.sh -r Fri\n  source setup.sh\n  ```\n  Checked on lxplus: `k4opt software show` then reports `LCG devkey-head, built Fri Dec 4`.\n- The `$K4GEO` hint names a weekday's build instead of a Spack date.\n- *Installation* says that the nightly cannot be pinned, and shows how to use another weekday's build or a tagged release.\n\n**Pin\u2026",
-            "diff": {
-                "additions": 36,
-                "deletions": 14,
-                "files": 2
-            },
-            "files": [
-                "docs/getting-started/installation.md",
-                "setup.sh"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 199,
-            "title": "Shorter CLI help, study show counts what a rerun needs, Pandora example note",
-            "url": "https://github.com/key4hep/k4Opt/pull/199",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-06",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Three small fixes from the open issues.\n\n**CLI help texts (#193).** `k4opt geometry` and `geometry inspect` have descriptions, and `inspect --format` has a help text. The help texts of `evaluate`/`optimize` `--evaluator`, `--input`, `--reuse` and `--workers` are one line each. The details they held are now in the guides: `--evaluator` in the problem reference, `--input` in *Write an evaluator*, `--workers inline` in *Run large studies*. `--reuse` was already covered in *Reuse*. `docs/reference/cli.md` is regenerated.\n\n**`study show` (#191).** What a rerun needs is now one line: the number of requirements, counted by kind (`N: 1 base, 1 k4opt, 1 evaluator, ... input (each listed with --needs)`). A requirement found gone or altered is still listed in full below that line, since it explains t\u2026",
-            "diff": {
-                "additions": 124,
-                "deletions": 62,
-                "files": 12
-            },
-            "files": [
-                "docs/guides/inspect-results.md",
-                "docs/guides/large-studies.md",
-                "docs/guides/write-an-evaluator.md",
-                "docs/reference/cli.md",
-                "docs/reference/problem.md",
-                "examples/workspace/problems/cld-pi0-pandora.yaml",
-                "examples/workspace/studies/cld-pi0-pandora.yaml",
-                "k4opt/geometry/cli.py",
-                "k4opt/optimization/_show.py",
-                "k4opt/optimization/cli.py",
-                "tests/unit/optimization/test_cli.py",
-                "tests/unit/optimization/test_render.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 190,
-            "title": "Add Zensical documentation ",
-            "url": "https://github.com/key4hep/k4Opt/pull/190",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-06",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## Documentation site\n\nReplaces the 13 component pages (`docs/<component>.md`, ~77k words) with a documentation site\nfor physicists using k4Opt, built with [Zensical](https://zensical.org) and published to\nGitHub Pages at https://key4hep.github.io/k4Opt/. The user-facing pages total ~16k words.\n\n**Structure** (modelled on Astral's uv docs): Introduction \u00b7 Getting started (installation,\nquickstart, a first scientific study, adapting it, features, help) \u00b7 Guides (one task each,\nbuilt on a runnable example) \u00b7 **k4OptHub** \u00b7 Concepts \u00b7 Reference \u00b7 Contributing \u00b7 Roadmap.\n\n**One site for both projects.** The k4OptHub section (explore, run, adapt, reuse, contribute)\nlives here, in `docs/hub/`. Its catalog of studies, evaluators and samples is generated by\n`scripts/hub_catalog.py` from a checkout\u2026",
-            "diff": {
-                "additions": 5123,
-                "deletions": 7483,
-                "files": 135
-            },
-            "files": [
-                ".github/workflows/docs.yml",
-                ".gitignore",
-                ".pre-commit-config.yaml",
-                "CONTRIBUTING.md",
-                "README.md",
-                "assets/k4opt-logo-dark.svg",
-                "assets/k4opt-logo-light.svg",
-                "dashboard/app.py",
-                "dashboard/data.py",
-                "docs/assets/figures/cell-size-scan-dark.png",
-                "docs/assets/figures/cell-size-scan-light.png",
-                "docs/assets/mark.svg",
-                "docs/concepts/components.md",
-                "docs/concepts/evaluators.md",
-                "docs/concepts/index.md",
-                "docs/concepts/parameters.md",
-                "docs/concepts/problems-and-studies.md",
-                "docs/concepts/reproducibility.md",
-                "docs/concepts/reuse.md",
-                "docs/concepts/samples-and-stages.md",
-                "docs/concepts/statistical-precision.md",
-                "docs/concepts/strategies.md",
-                "docs/contributing/architecture.md",
-                "docs/contributing/dashboard.md",
-                "docs/contributing/development.md",
-                "docs/contributing/documentation.md",
-                "docs/contributing/index.md",
-                "docs/dashboard.md",
-                "docs/ddsim.md",
-                "docs/evaluation.md"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Addressed the review in a5c9459:\n\n1. **Fired cells vs. channels**: the landing page and the getting-started pages now speak of the cells one photon fires; the first study explains that the calorimeter's channel count grows with the inverse square of the cell size (\u2248 9.2 \u00d7 10\u2077 at 5.1 mm vs 3.8 \u00d7 10\u2078 \u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 189,
-            "title": "observe: a relative path strace does not place is from where the program started",
-            "url": "https://github.com/key4hep/k4Opt/pull/189",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-06",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Fixes the nightly integration failures of https://github.com/key4hep/k4Opt/actions/runs/47611205244 (shards 3 and 6).\n\n## Why they failed\n\nSince #185, a stage observed at the `files` level traces `stat` and `access` as well. ROOT looks for the vDSO by its bare name:\n\n```\naccess(\"linux-vdso.so\", R_OK) = -1 ENOENT (No such file or directory)\n```\n\n`access`, `stat` and `lstat` take no directory, so strace cannot say what a relative path is relative to. That line could not be read, so every footprint of ddsim and k4run was incomplete. The four failing tests all follow from that:\n\n- `test_evaluate_reco.py::test_each_stage_says_what_it_used`: the stage says `complete: False`.\n- `test_evaluate_reco.py::test_another_run_reuses_stages_whose_footprints_hold`: the stage is not reused, because it was n\u2026",
-            "diff": {
-                "additions": 168,
-                "deletions": 45,
-                "files": 8
-            },
-            "files": [
-                "k4opt/execution/_conditions.py",
-                "k4opt/execution/_reconstruction.py",
-                "k4opt/execution/_stages.py",
-                "k4opt/execution/_work.py",
-                "k4opt/program.py",
-                "k4opt/software/observe.py",
-                "tests/integration/k4run/test_k4run.py",
-                "tests/unit/software/test_observe.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 188,
-            "title": "Tasks run as attempts: portable task execution and attempt isolation",
-            "url": "https://github.com/key4hep/k4Opt/pull/188",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-06",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "First step towards running studies on batch systems (HTCondor, then Slurm): a task can now run independently of the coordinator that described it, and every execution of a task is isolated, so that retries, orphaned jobs and re-runs can never mix their files. Scientific behaviour is unchanged.\n\n## What changes\n\n**Attempts.** Every task that writes files runs as an *attempt* with a random id, in its own directory below the task's directory:\n\n```\nsamples/gamma/simulation/\n  attempts/\n    <attempt>/                 the task's files (events.edm4hep.root, logs, footprint)\n    <attempt>.claim            created exclusively before anything of the attempt runs\n    <attempt>.outcome.json     what the attempt ended with, plain JSON, written last, never over another\n  accepted.json                wri\u2026",
-            "diff": {
-                "additions": 2347,
-                "deletions": 155,
-                "files": 43
-            },
-            "files": [
-                "docs/evaluation.md",
-                "docs/execution.md",
-                "docs/optimization.md",
-                "k4opt/execution/_attempts.py",
-                "k4opt/execution/_backends.py",
-                "k4opt/execution/_describe.py",
-                "k4opt/execution/_drive.py",
-                "k4opt/execution/_files.py",
-                "k4opt/execution/_job.py",
-                "k4opt/execution/_process.py",
-                "k4opt/execution/_publish.py",
-                "k4opt/execution/_session.py",
-                "k4opt/execution/_tasks.py",
-                "k4opt/execution/_work.py",
-                "k4opt/geometry/materialize.py",
-                "k4opt/optimization/_tree.py",
-                "k4opt/problem/plan.py",
-                "k4opt/record/read.py",
-                "k4opt/record/write.py",
-                "tests/support/common.py",
-                "tests/support/fake_stack/bin/ddsim",
-                "tests/support/worker_probe.py",
-                "tests/unit/execution/session/test_command.py",
-                "tests/unit/execution/session/test_descriptions.py",
-                "tests/unit/execution/session/test_file_targets.py",
-                "tests/unit/execution/session/test_observation.py",
-                "tests/unit/execution/session/test_reconstruction.py",
-                "tests/unit/execution/session/test_records.py",
-                "tests/unit/execution/session/test_samples.py",
-                "tests/unit/execution/session/test_session.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4OptHub",
-            "num": 8,
-            "title": "setup.sh: source Key4hep's current LCG build instead of the Spack release 2026-04-08",
-            "url": "https://github.com/key4hep/k4OptHub/pull/8",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-06",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Closes #7.\n\n`setup.sh` pinned the Spack release 2026-04-08, which lacks newer geometries such as `CLD_o2_v09`. Key4hep's current builds are LCG views, and none of them can be pinned:\n\n- the LCG nightlies (`devkey-head`, `devkey`) exist only as weekday slots (`Mon`\u2026`Sat`), each overwritten a week later;\n- no stable LCG release ships k4geo (checked LCG_110a);\n- the dated Spack nightlies are no longer built, and `sw-nightlies` prunes old dates.\n\nSo `setup.sh` now sources Key4hep's current build, like k4Opt's `setup.sh`: the LCG `devkey-head` view on AlmaLinux 9/10. What the studies are validated with is the pinned k4opt (`requirements.txt`) and the current build, which the nightly CI checks. k4opt records the build each run ran on (`k4opt.software`), so a result can still be traced to its bui\u2026",
-            "diff": {
-                "additions": 16,
-                "deletions": 27,
-                "files": 3
-            },
-            "files": [
-                ".github/workflows/ci.yml",
-                "requirements.txt",
-                "setup.sh"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4OptHub",
-            "num": 6,
-            "title": "README with the logo; documentation in the k4Opt site",
-            "url": "https://github.com/key4hep/k4OptHub/pull/6",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-06",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## README with the logo; documentation in the k4Opt site\n\nk4OptHub's documentation is now a section of the k4Opt site (https://key4hep.github.io/k4Opt/hub/,\nkey4hep/k4Opt#190): guides to run, adapt and reuse studies and to contribute, and a catalog of\nthe studies, evaluators and samples that the k4Opt docs build generates from this repository\nevery day.\n\nHere:\n- **README** with the logo (as k4Bench shows it), what k4OptHub is, how to run a study, and\n  links into the site; **CONTRIBUTING.md** points to the contribution guide there.\n- **Study READMEs start with their topics** (`---\\ntopics: [calorimetry, ...]\\n---`), which the\n  catalog shows and filters by. GitHub renders the header as a small table.\n- **`tests/test_readmes.py`**: every study README has what the catalog needs (topics, titl\u2026",
-            "diff": {
-                "additions": 215,
-                "deletions": 117,
-                "files": 8
-            },
-            "files": [
-                ".github/workflows/docs.yml",
-                ".pre-commit-config.yaml",
-                "CONTRIBUTING.md",
-                "README.md",
-                "assets/k4opthub-logo-dark.svg",
-                "assets/k4opthub-logo-light.svg",
-                "studies/allegro/o1_v03/ecal_plate_inclination/README.md",
-                "tests/test_readmes.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Added `.github/workflows/docs.yml` (1cda18c): for every change it generates the catalog from this branch with k4Opt's `scripts/hub_catalog.py`, builds the k4Opt site with it strictly, and checks the commands and YAML of k4OptHub's pages there against the pinned k4opt (`tests/test_readmes.py` with `K\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4OptHub",
-            "num": 4,
-            "title": "calo.energy_resolution: read as the analysis it performs",
-            "url": "https://github.com/key4hep/k4OptHub/pull/4",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Restructures `evaluators/calorimetry/energy_resolution.py` so that `evaluate` follows the steps in the module docstring. The physics is unchanged.\n\n- `calibrate()` gives the sampling fractions from the even-numbered events; `measure()` reconstructs E_rec/E_true of the odd-numbered ones and takes the Gaussian core at each energy. The nominal measurement and every bootstrap replica call both, so it is visible that the bootstrap repeats the whole procedure, calibration included. Only a failure of `calibrate()` is reported as a calibration failure.\n- `linearity()` serves the nominal value and the replicas alike; `spread()` is the bootstrap uncertainty; `resample()` is a plain function.\n- Each metric is one line (`measured(metric, value, unit, uncertainty)`).\n- The summary reuses each sample's \u2026",
-            "diff": {
-                "additions": 132,
-                "deletions": 110,
-                "files": 2
-            },
-            "files": [
-                "evaluators/calorimetry/energy_resolution.py",
-                "tests/unit/calorimetry/test_energy_resolution.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4OptHub",
-            "num": 5,
-            "title": "ALLEGRO ECAL barrel: energy resolution vs. absorber inclination (to main)",
-            "url": "https://github.com/key4hep/k4OptHub/pull/5",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-05",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "#3 was merged into `calorimetry-evaluators` after that branch had already been merged into `main` as #2, so the study never reached `main`. This PR brings it there: the #3 commit cherry-picked onto `main`, unchanged.\n\nThe content is the same as #3 (see its description for the problem, the studies and what was checked):\n\n- `problems/allegro/o1_v03/ecal_plate_inclination.yaml`\n- `studies/allegro/o1_v03/ecal_plate_inclination/` (`scan.yaml`, `smoke.yaml`, README)\n- `samples/photons/barrel_energy_grid.yaml`\n- `tests/test_configs.py`; `tests/conftest.py` replaces `tests/unit/calorimetry/conftest.py`\n\nAfter this PR, `main` has the same files as `calorimetry-evaluators`. `pytest tests` passes (slow test excluded).",
-            "diff": {
-                "additions": 357,
-                "deletions": 20,
-                "files": 10
-            },
-            "files": [
-                "README.md",
-                "problems/allegro/o1_v03/ecal_plate_inclination.yaml",
-                "samples/photons/barrel_energy_grid.yaml",
-                "studies/allegro/o1_v03/ecal_plate_inclination/README.md",
-                "studies/allegro/o1_v03/ecal_plate_inclination/scan.yaml",
-                "studies/allegro/o1_v03/ecal_plate_inclination/smoke.yaml",
-                "tests/conftest.py",
-                "tests/test_configs.py",
-                "tests/unit/calorimetry/conftest.py",
-                "tests/unit/geometry/test_volume_ids.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
         }
     ]
 }
