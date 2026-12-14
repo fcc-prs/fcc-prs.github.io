@@ -1,219 +1,269 @@
 {
-  "updated_at": "2026-12-13T14:18:59Z",
-  "period_start": "2026-12-06",
-  "period_end": "2026-12-13",
+  "updated_at": "2026-12-14T15:27:35Z",
+  "period_start": "2026-12-07",
+  "period_end": "2026-12-14",
   "summary": [
-    "- **[AIDASoft/DD4hep#1732](https://github.com/AIDASoft/DD4hep/pull/1732)** — Geant4Output2EDM4hep can optionally merge calorimeter hit contributions per MCParticle and time bin, configurable per sensitive detector, greatly shrinking ALLEGRO simulation files while keeping per-particle energy deposits (see also **hep-fcc/ALLEGRO#76**).",
-    "- **[key4hep/CLDConfig#101](https://github.com/key4hep/CLDConfig/pull/101)** — CLD reconstruction gains MLPF (PFHitML from k4PFHitML) as a particle-flow option via --particleFlow, selecting Pandora, MLPF or both, with a configurable ONNX model directory.",
-    "- **[key4hep/k4geo#696](https://github.com/key4hep/k4geo/pull/696)** — Detailed vertex barrel and endcap drivers provide insensitive helper surfaces, so DDKalTest and conformal tracking account for passive material in IDEA_o1_v04, ALLEGRO_o1_v03 and CLD_o5_v01 vertex and silicon wrapper detectors (see also **key4hep/k4geo#698**).",
-    "- **[AIDASoft/DD4hep#1753](https://github.com/AIDASoft/DD4hep/pull/1753)** — MaterialManager relocates the navigator after very short steps, restoring the material behind the IDEA and ALLEGRO drift chambers in material scans and other materialsBetween queries.",
-    "- **[hep-fcc/ALLEGRO#72](https://github.com/HEP-FCC/ALLEGRO/pull/72)** — New ECAL barrel capacitance and electronics-noise scripts derive parameters from the simulated geometry with updated trace capacitance and ENC values, producing renamed ALLEGRO noise files used by reconstruction (see also **hep-fcc/FCC-config#426**, **hep-fcc/ALLEGRO#74**, **key4hep/k4RecCalorimeter#307**, **key4hep/k4Bench#314**).",
-    "- **[AIDASoft/DD4hep#1745](https://github.com/AIDASoft/DD4hep/pull/1745)** — BitFieldCoder value ranges fixed for unsigned and wide fields, with minValue and maxValue returning FieldID, and undefined behaviour fixed for 64-bit and negative-valued fields (see also **AIDASoft/DD4hep#1746**).",
-    "- **[key4hep/k4RecCalorimeter#305](https://github.com/key4hep/k4RecCalorimeter/pull/305)** — Topological clustering for ALLEGRO (CaloTopoClusterFCCee) relies far less on hash maps, reducing the memory required by calorimeter reconstruction by roughly 200 MB.",
-    "- **[AIDASoft/DD4hep#1751](https://github.com/AIDASoft/DD4hep/pull/1751)** — Geant4GFlashShowerModel passes Emin, Emax and Ekill in Geant4 internal units, so configured GFlash energy bounds apply as intended instead of 1000 times too small.",
-    "- **[key4hep/EDM4hep#567](https://github.com/key4hep/EDM4hep/pull/567)** — Python CovMatrixNf components behave like sequences with len, iteration and bounds-checked indexing, preventing out-of-bounds reads and assertion crashes when converting covariance matrices to lists.",
-    "- **[key4hep/k4Opt#207](https://github.com/key4hep/k4Opt/pull/207)** — k4opt optimize and evaluate accept --on condor, running studies on HTCondor from a local checkout via a built-in execution profile, with optional user profiles for custom settings (see also **key4hep/k4Opt#205**)."
+    "- **[AIDASoft/DD4hep#1745](https://github.com/AIDASoft/DD4hep/pull/1745)** — BitFieldCoder fixes allowed value ranges, so unsigned fields reject overflow and wide or 64-bit fields work correctly; minValue and maxValue return FieldID, affecting downstream callers.",
+    "- **[AIDASoft/DD4hep#1746](https://github.com/AIDASoft/DD4hep/pull/1746)** — BitFieldCoder lookups take std::string_view, malformed field descriptions throw instead of being silently misparsed, and the unused StringTokenizer class is deprecated.",
+    "- **[AIDASoft/DD4hep#1732](https://github.com/AIDASoft/DD4hep/pull/1732)** — Geant4Output2EDM4hep optionally merges calorimeter hit contributions per MCParticle and time bin, configurable per sensitive detector, greatly reducing simulation file sizes while keeping per-particle energy deposits (see also **[hep-fcc/ALLEGRO#76](https://github.com/HEP-FCC/ALLEGRO/pull/76)**).",
+    "- **[key4hep/CLDConfig#101](https://github.com/key4hep/CLDConfig/pull/101)** — CLD reconstruction gains MLPF particle flow via k4PFHitML's HitPF, selectable with --particleFlow as Pandora, MLPF or Both, with ONNX models read from CVMFS by default.",
+    "- **[AIDASoft/DD4hep#1753](https://github.com/AIDASoft/DD4hep/pull/1753)** — MaterialManager relocates the TGeo navigator after very short steps, restoring material behind the IDEA and ALLEGRO drift chamber and volumes previously dropped from material scans.",
+    "- **[key4hep/k4geo#696](https://github.com/key4hep/k4geo/pull/696)** — Detailed vertex barrel and endcap drivers add insensitive helper surfaces so DDKalTest and conformal tracking see the full vertex and silicon-wrapper material in IDEA, ALLEGRO and CLD (see also **[key4hep/k4geo#698](https://github.com/key4hep/k4geo/pull/698)**).",
+    "- **[AIDASoft/DD4hep#1751](https://github.com/AIDASoft/DD4hep/pull/1751)** — Geant4GFlashShowerModel passes Emin, Emax and Ekill in Geant4 internal units, fixing energy bounds applied 1000 times too small that produced NaN shower spot positions.",
+    "- **[hep-fcc/ALLEGRO#72](https://github.com/HEP-FCC/ALLEGRO/pull/72)** — New ALLEGRO ECAL barrel capacitance and electronics-noise scripts derive parameters from the simulated geometry and use updated trace capacitance and ENC values, producing renamed noise files for reconstruction (see also **[hep-fcc/FCC-config#426](https://github.com/HEP-FCC/FCC-config/pull/426)**).",
+    "- **[key4hep/EDM4hep#567](https://github.com/key4hep/EDM4hep/pull/567)** — CovMatrixNf Python bindings behave like sequences with len, iteration and bounds-checked indexing, preventing list(cov) from reading past the underlying storage.",
+    "- **[key4hep/k4RecCalorimeter#305](https://github.com/key4hep/k4RecCalorimeter/pull/305)** — CaloTopoClusterFCCee replaces most unordered maps with leaner structures, cutting memory needed for topological clustering in ALLEGRO reconstruction by roughly 200 MB."
   ],
   "omitted": [
     {
+      "pr": "key4hep/k4Bench#318",
+      "url": "https://github.com/key4hep/k4Bench/pull/318",
+      "reason": "Adds an AI chat to the k4Bench dashboard that answers regression questions using read-only data lookups; benchmarking tooling, lower priority."
+    },
+    {
+      "pr": "key4hep/k4Opt#220",
+      "url": "https://github.com/key4hep/k4Opt/pull/220",
+      "reason": "Fixes the expected outline text in a grid integration test; test-only change."
+    },
+    {
+      "pr": "key4hep/k4Opt#219",
+      "url": "https://github.com/key4hep/k4Opt/pull/219",
+      "reason": "Updates nightly integration tests to the new explain header and extends the unit job timeout; CI/test change."
+    },
+    {
+      "pr": "key4hep/k4Opt#218",
+      "url": "https://github.com/key4hep/k4Opt/pull/218",
+      "reason": "setup.sh recreates a stale py-venv automatically and installs with uv; developer environment tooling."
+    },
+    {
+      "pr": "key4hep/k4Bench#316",
+      "url": "https://github.com/key4hep/k4Bench/pull/316",
+      "reason": "Nightly report reads retired series only as successor history, saving several minutes per night; benchmarking infrastructure."
+    },
+    {
+      "pr": "key4hep/k4Bench#315",
+      "url": "https://github.com/key4hep/k4Bench/pull/315",
+      "reason": "Report fetches run records without per-label log files to shorten report builds; benchmarking infrastructure."
+    },
+    {
+      "pr": "key4hep/k4Bench#317",
+      "url": "https://github.com/key4hep/k4Bench/pull/317",
+      "reason": "Missing-run groups link to the current night's CI run instead of the last successful one; benchmarking report fix."
+    },
+    {
+      "pr": "key4hep/k4Bench#314",
+      "url": "https://github.com/key4hep/k4Bench/pull/314",
+      "reason": "Updates ALLEGRO reco benchmark configs to the renamed ECAL barrel noise files; benchmark configuration change."
+    },
+    {
+      "pr": "key4hep/k4Opt#217",
+      "url": "https://github.com/key4hep/k4Opt/pull/217",
+      "reason": "k4opt explain prints a structured outline of parameters, search and per-candidate stages; optimisation tooling, lower priority."
+    },
+    {
+      "pr": "key4hep/k4Opt#207",
+      "url": "https://github.com/key4hep/k4Opt/pull/207",
+      "reason": "Adds execution profiles and --on condor to run k4Opt studies on HTCondor from the command line; optimisation tooling, lower priority."
+    },
+    {
       "pr": "key4hep/k4Opt#215",
       "url": "https://github.com/key4hep/k4Opt/pull/215",
-      "reason": "Dependabot bump of platformdirs from 4.14.9 to 4.14.10."
+      "reason": "Dependabot bump of platformdirs to 4.14.10."
     },
     {
       "pr": "key4hep/k4Opt#212",
       "url": "https://github.com/key4hep/k4Opt/pull/212",
-      "reason": "Dependabot bump of narwhals in the dashboard requirements from 2.30.0 to 2.31.0."
+      "reason": "Dependabot bump of narwhals to 2.31.0 in the dashboard."
     },
     {
       "pr": "key4hep/k4Opt#210",
       "url": "https://github.com/key4hep/k4Opt/pull/210",
-      "reason": "Dependabot bump of uvicorn in the dashboard requirements from 0.55.0 to 0.56.0."
+      "reason": "Dependabot bump of uvicorn to 0.56.0 in the dashboard."
     },
     {
       "pr": "key4hep/k4Opt#209",
       "url": "https://github.com/key4hep/k4Opt/pull/209",
-      "reason": "Dependabot bump of idna in the dashboard requirements from 3.20 to 3.21."
+      "reason": "Dependabot bump of idna to 3.21 in the dashboard."
     },
     {
       "pr": "key4hep/k4Opt#211",
       "url": "https://github.com/key4hep/k4Opt/pull/211",
-      "reason": "Dependabot bump of zensical in the docs requirements from 0.1.5 to 0.1.6."
+      "reason": "Dependabot bump of zensical to 0.1.6 for docs."
     },
     {
       "pr": "key4hep/k4Opt#214",
       "url": "https://github.com/key4hep/k4Opt/pull/214",
-      "reason": "Dependabot bump of altair in the dashboard requirements from 6.3.0 to 6.4.0."
+      "reason": "Dependabot bump of altair to 6.4.0 in the dashboard."
     },
     {
       "pr": "key4hep/k4Opt#216",
       "url": "https://github.com/key4hep/k4Opt/pull/216",
-      "reason": "Dependabot bump of virtualenv from 21.15.14 to 21.17.0."
+      "reason": "Dependabot bump of virtualenv to 21.17.0."
     },
     {
       "pr": "key4hep/k4Opt#213",
       "url": "https://github.com/key4hep/k4Opt/pull/213",
-      "reason": "Dependabot bump of filelock from 4.3.2 to 4.4.1."
+      "reason": "Dependabot bump of filelock to 4.4.1."
     },
     {
       "pr": "hep-fcc/ALLEGRO#73",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/73",
-      "reason": "Cosmetic per-material colours in material scan plots and a slower Geant4-based material scan for comparison with TGeo."
+      "reason": "Cosmetic colour changes to material scan plots plus a Geant4-based material scan script; analysis utility, lower priority."
     },
     {
       "pr": "hep-fcc/ALLEGRO#77",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/77",
-      "reason": "Adds LAr drift velocity and drift time plots to the barrel geometry notebook."
+      "reason": "Adds LAr drift velocity and drift time plots to the barrel geometry notebook; documentation notebook."
     },
     {
       "pr": "key4hep/k4geo#700",
       "url": "https://github.com/key4hep/k4geo/pull/700",
-      "reason": "Build-system fix removing unnecessary links of k4geo, k4geoG4 and detectorCommon to DDG4, Geant4 and DDRec."
+      "reason": "Removes unnecessary library linking among k4geo, k4geoG4 and detectorCommon; build-system change."
     },
     {
       "pr": "key4hep/EDM4hep#569",
       "url": "https://github.com/key4hep/EDM4hep/pull/569",
-      "reason": "Documentation update for README, contributing guide and vertex–reco-particle relation docs."
+      "reason": "Updates outdated README, contributing guide and vertex-link documentation; documentation only."
     },
     {
       "pr": "key4hep/key4hep-spack#993",
       "url": "https://github.com/key4hep/key4hep-spack/pull/993",
-      "reason": "Packaging: adds the k4reco 0.6.0 version to Spack."
+      "reason": "Adds k4reco 0.6.0 to Spack; packaging."
     },
     {
       "pr": "key4hep/key4hep-spack#991",
       "url": "https://github.com/key4hep/key4hep-spack/pull/991",
-      "reason": "Packaging: adds the k4pfhitml 00-03 version to Spack."
+      "reason": "Adds k4pfhitml 00-03 to Spack; packaging."
     },
     {
       "pr": "key4hep/k4GaudiPandora#71",
       "url": "https://github.com/key4hep/k4GaudiPandora/pull/71",
-      "reason": "Test change allowing a small absolute tolerance in calorimeter hit time comparisons to absorb FMA differences."
+      "reason": "Allows a small absolute tolerance in calo hit time comparison tests; test-only change."
     },
     {
       "pr": "key4hep/k4Bench#312",
       "url": "https://github.com/key4hep/k4Bench/pull/312",
-      "reason": "Dependabot bump of streamlit from 1.67.0 to 1.68.0."
+      "reason": "Dependabot bump of streamlit to 1.68.0."
     },
     {
       "pr": "key4hep/k4Bench#313",
       "url": "https://github.com/key4hep/k4Bench/pull/313",
-      "reason": "Dependabot bump of streamlit in the dashboard from 1.67.0 to 1.68.0."
+      "reason": "Dependabot bump of streamlit to 1.68.0 in the dashboard."
     },
     {
       "pr": "hep-fcc/fcc-tutorials#209",
       "url": "https://github.com/HEP-FCC/fcc-tutorials/pull/209",
-      "reason": "Tutorial rework of the FCCAnalyses introduction and Higgs recoil and flavour-tagging exercises; lower priority."
+      "reason": "Reworks the FCCAnalyses introduction and Higgs recoil and flavour-tagging tutorial; tutorial material, lower priority."
     },
     {
       "pr": "hep-fcc/FCCAnalyses#603",
       "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/603",
-      "reason": "CI change mounting CVMFS inside the benchmark container."
+      "reason": "Mounts CVMFS inside the benchmark container across workflows; CI change."
     },
     {
       "pr": "hep-fcc/FCCAnalyses#606",
       "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/606",
-      "reason": "CI change mounting CVMFS inside the documentation container."
+      "reason": "Mounts CVMFS inside the documentation container; CI change."
     },
     {
       "pr": "hep-fcc/FCCAnalyses#607",
       "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/607",
-      "reason": "CI fix comparing clang-format against the workflow event base."
+      "reason": "Compares clang-format against the workflow event base; CI change."
     },
     {
       "pr": "hep-fcc/FCCAnalyses#604",
       "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/604",
-      "reason": "CI change building and deploying man pages and docs for the dev branch."
+      "reason": "Builds and deploys man pages and docs for the dev branch; CI change."
     },
     {
       "pr": "hep-fcc/FCCAnalyses#602",
       "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/602",
-      "reason": "CI change switching the benchmark to the alma9-cvmfs image with in-container CVMFS mount."
+      "reason": "Mounts CVMFS inside the benchmark container; CI change."
     },
     {
       "pr": "hep-fcc/FCCAnalyses#598",
       "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/598",
-      "reason": "CI switch from ubuntu24 to alma10 nightlies and recognition of el10 stack paths."
+      "reason": "Switches CI from ubuntu24 to alma10 nightlies; CI change."
     },
     {
       "pr": "hep-fcc/ALLEGRO#79",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/79",
-      "reason": "CI update of the Key4hep build workflow to the current template."
+      "reason": "Updates the Key4hep build workflow to the current template; CI change."
     },
     {
       "pr": "hep-fcc/ALLEGRO#78",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/78",
-      "reason": "CI fix using the gcc16 nightly view for notebook tests."
+      "reason": "Uses the gcc16 nightly view for notebook CI; CI change."
     },
     {
       "pr": "AIDASoft/DD4hep#1752",
       "url": "https://github.com/AIDASoft/DD4hep/pull/1752",
-      "reason": "DDG4 handles -N -1 gracefully for EDM4hep and LCIO input in multithreaded mode; lower priority."
+      "reason": "DDG4 handles -N -1 with EDM4hep and LCIO input in multithreading mode; lower priority."
     },
     {
       "pr": "key4hep/k4geo#699",
       "url": "https://github.com/key4hep/k4geo/pull/699",
-      "reason": "CMake cleanup removing the obsolete DDRec/DCH_info.h check."
+      "reason": "Removes the CMake check for DDRec/DCH_info.h; build-system change."
     },
     {
       "pr": "key4hep/key4hep-spack#990",
       "url": "https://github.com/key4hep/key4hep-spack/pull/990",
-      "reason": "CI tests of the setup scripts on AlmaLinux 9/10 and Ubuntu 26."
+      "reason": "Tests setup scripts on AlmaLinux 9/10 and Ubuntu 26; CI change."
     },
     {
       "pr": "key4hep/key4hep-doc#180",
       "url": "https://github.com/key4hep/key4hep-doc/pull/180",
-      "reason": "Dependabot bump of astral-sh/setup-uv from 10.4.0 to 10.4.2."
+      "reason": "Dependabot bump of astral-sh/setup-uv to 10.4.2."
     },
     {
       "pr": "key4hep/k4ActsTracking#184",
       "url": "https://github.com/key4hep/k4ActsTracking/pull/184",
-      "reason": "Mechanical migration passing an IVertexSeeder to the AMVF config to avoid an ACTS deprecation warning."
+      "reason": "Passes an IVertexSeeder to the AMVF config to avoid an ACTS deprecation; mechanical API migration."
     },
     {
       "pr": "key4hep/k4ActsTracking#179",
       "url": "https://github.com/key4hep/k4ActsTracking/pull/179",
-      "reason": "Test change using a fixed ddsim random seed for reproducible CI runs."
+      "reason": "Uses a fixed ddsim random seed in tests; test infrastructure."
     },
     {
       "pr": "key4hep/key4hep-actions#67",
       "url": "https://github.com/key4hep/key4hep-actions/pull/67",
-      "reason": "CI change using mold from the stack only for the CMake build."
+      "reason": "Uses mold from the stack only for the CMake build; CI change."
     },
     {
       "pr": "key4hep/k4RecTracker#133",
       "url": "https://github.com/key4hep/k4RecTracker/pull/133",
-      "reason": "CMake cleanup removing the unused DDRec/DCH_info.h check."
+      "reason": "Removes an unused CMake check for DDRec/DCH_info.h; build-system change."
     },
     {
       "pr": "key4hep/CLDConfig#102",
       "url": "https://github.com/key4hep/CLDConfig/pull/102",
-      "reason": "Removes non-existent PDG 3120 from the MCParticlesSkimmed keep list; minor fix."
+      "reason": "Removes a non-existent PDG code from the MCParticlesSkimmed keep list; minor cleanup."
     },
     {
       "pr": "key4hep/k4Reco#83",
       "url": "https://github.com/key4hep/k4Reco/pull/83",
-      "reason": "Test infrastructure: BIBUtils C++ unit tests now run with Catch2."
+      "reason": "Runs BIBUtils C++ unit tests with Catch2; test infrastructure."
     },
     {
       "pr": "key4hep/k4GeneratorsConfig#99",
       "url": "https://github.com/key4hep/k4GeneratorsConfig/pull/99",
-      "reason": "Harmonises electroweak scheme settings across generators and updates reference outputs; lower priority."
+      "reason": "Harmonises electroweak scheme settings across generators and updates reference results; lower priority."
     },
     {
       "pr": "AIDASoft/DD4hep#1750",
       "url": "https://github.com/AIDASoft/DD4hep/pull/1750",
-      "reason": "LCIO output writes the energy of calorimeter hits without MC contributions; lower priority."
+      "reason": "LCIO output writes energy for calorimeter hits without MC contributions; LCIO-only fix, lower priority."
     },
     {
       "pr": "AIDASoft/DD4hep#1727",
       "url": "https://github.com/AIDASoft/DD4hep/pull/1727",
-      "reason": "Dependabot bump of cvmfs-contrib/github-action-cvmfs from 5.6 to 5.7."
+      "reason": "Dependabot bump of github-action-cvmfs to 5.7."
     },
     {
       "pr": "AIDASoft/DD4hep#1749",
       "url": "https://github.com/AIDASoft/DD4hep/pull/1749",
-      "reason": "DDG4.py passes action parameters correctly to readouts with multiple hits collections; lower priority."
+      "reason": "DDG4.py setupDetector correctly applies action parameters to readouts with multiple hit collections; lower priority."
     },
     {
       "pr": "AIDASoft/podio#1105",
@@ -223,177 +273,132 @@
     {
       "pr": "AIDASoft/podio#1104",
       "url": "https://github.com/AIDASoft/podio/pull/1104",
-      "reason": "CI change disabling the strace test for the Key4hep nightlies."
+      "reason": "Disables the strace test for Key4hep nightlies; CI change."
     },
     {
       "pr": "PandoraPFAOrg/LCContent#54",
       "url": "https://github.com/PandoraPFAOrg/LCContent/pull/54",
-      "reason": "CI workflow updates to latest versions."
+      "reason": "Updates CI workflows to the latest versions; CI change."
     },
     {
       "pr": "key4hep/k4geo#684",
       "url": "https://github.com/key4hep/k4geo/pull/684",
-      "reason": "Build requirement raised to DD4hep 1.39."
+      "reason": "Requires DD4hep 1.39 in CMake; build-system change."
     },
     {
       "pr": "key4hep/key4hep-spack#987",
       "url": "https://github.com/key4hep/key4hep-spack/pull/987",
-      "reason": "Packaging: adds a k4Gen test dependency for k4SimDelphes 00-10."
+      "reason": "Adds a k4Gen test dependency for k4SimDelphes 00-10; packaging."
     },
     {
       "pr": "key4hep/key4hep-spack#988",
       "url": "https://github.com/key4hep/key4hep-spack/pull/988",
-      "reason": "Setup script fix making k4_local_repo point package and DD4hep variables to the local installation."
+      "reason": "k4_local_repo points package and DD4hep variables to local installations; environment tooling."
     },
     {
       "pr": "key4hep/key4hep-dev-utils#47",
       "url": "https://github.com/key4hep/key4hep-dev-utils/pull/47",
-      "reason": "Developer tooling: parallelises the check-commits-after-tag script."
+      "reason": "Parallelises check-commits-after-tag.sh; developer tooling."
     },
     {
       "pr": "key4hep/key4hep-actions#66",
       "url": "https://github.com/key4hep/key4hep-actions/pull/66",
-      "reason": "CI template no longer fails the workflow when the release build fails."
+      "reason": "Release build failures no longer fail the workflow; CI change."
     },
     {
       "pr": "key4hep/key4hep-images#42",
       "url": "https://github.com/key4hep/key4hep-images/pull/42",
-      "reason": "Container images gain libtirpc development headers for Whizard process library linking."
+      "reason": "Adds libtirpc development headers to build images; CI/image change."
     },
     {
       "pr": "key4hep/k4GeneratorsConfig#98",
       "url": "https://github.com/key4hep/k4GeneratorsConfig/pull/98",
-      "reason": "Generated run scripts use set -e so generator failures fail the tests."
+      "reason": "Generated run scripts fail when a generator command fails; test infrastructure."
     },
     {
       "pr": "key4hep/k4Opt#208",
       "url": "https://github.com/key4hep/k4Opt/pull/208",
-      "reason": "CI fixes for two failing unit tests and the daily link check."
+      "reason": "Fixes two failing unit tests and the daily link check; CI/test change."
     },
     {
       "pr": "key4hep/k4OptHub#10",
       "url": "https://github.com/key4hep/k4OptHub/pull/10",
-      "reason": "CI workflow pinning and nightly testing of the newest k4Opt main."
+      "reason": "Nightly workflow pins and tests k4Opt's newest main; CI change."
     },
     {
       "pr": "hep-fcc/ALLEGRO#75",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/75",
-      "reason": "Scripts evaluating photon ID and MVA calibration on reconstruction outputs; lower priority."
+      "reason": "Adds scripts evaluating photon ID and MVA calibration on reconstruction outputs; analysis utilities, lower priority."
+    },
+    {
+      "pr": "key4hep/k4RecCalorimeter#307",
+      "url": "https://github.com/key4hep/k4RecCalorimeter/pull/307",
+      "reason": "Updates ALLEGRO test downloads to renamed ECAL barrel noise files; test configuration."
     },
     {
       "pr": "key4hep/k4Opt#206",
       "url": "https://github.com/key4hep/k4Opt/pull/206",
-      "reason": "setup.sh suppresses build warnings on first setup and drops tagged-release documentation."
+      "reason": "Silences build warnings on first setup.sh run and removes tagged-release docs; developer tooling."
+    },
+    {
+      "pr": "key4hep/k4Opt#205",
+      "url": "https://github.com/key4hep/k4Opt/pull/205",
+      "reason": "Adds the HTCondor job manager and batch-layer refinements for k4Opt; optimisation tooling, lower priority."
     },
     {
       "pr": "key4hep/k4OptHub#9",
       "url": "https://github.com/key4hep/k4OptHub/pull/9",
-      "reason": "setup.sh suppresses build warnings and removes the Spack reference."
+      "reason": "Silences build warnings in setup.sh and drops the Spack reference; developer tooling."
+    },
+    {
+      "pr": "hep-fcc/ALLEGRO#74",
+      "url": "https://github.com/HEP-FCC/ALLEGRO/pull/74",
+      "reason": "Re-enables CI noise comparisons against the new ECAL barrel reference files; CI/test change."
     },
     {
       "pr": "AIDASoft/DD4hep#1736",
       "url": "https://github.com/AIDASoft/DD4hep/pull/1736",
-      "reason": "Cleanup removing unused deprecated ROOT headers Hoption.h and Hparam.h."
+      "reason": "Removes unused deprecated ROOT headers from DrawBField.cpp; minor cleanup."
     },
     {
       "pr": "AIDASoft/DD4hep#1723",
       "url": "https://github.com/AIDASoft/DD4hep/pull/1723",
-      "reason": "CMake fix for library directories in fill_dd4hep_library_path."
+      "reason": "Sets correct library directories in fill_dd4hep_library_path; build-system change."
     },
     {
       "pr": "AIDASoft/DD4hep#1740",
       "url": "https://github.com/AIDASoft/DD4hep/pull/1740",
-      "reason": "Fixes DDCond dictionary link rules for IOV::Key pairs; internal fix."
+      "reason": "Fixes dictionary rules for IOV::Key pairs in DDCond; internal fix, lower priority."
     },
     {
       "pr": "AIDASoft/DD4hep#1737",
       "url": "https://github.com/AIDASoft/DD4hep/pull/1737",
-      "reason": "CMake fix stopping .components files from regenerating on every build."
+      "reason": "Stops .components files being regenerated on every build; build-system change."
     },
     {
       "pr": "key4hep/key4hep-spack#986",
       "url": "https://github.com/key4hep/key4hep-spack/pull/986",
-      "reason": "Packaging: adds the k4simdelphes 00-10 version to Spack."
+      "reason": "Adds k4simdelphes 00-10 to Spack; packaging."
     },
     {
       "pr": "key4hep/k4CEDViewer#7",
       "url": "https://github.com/key4hep/k4CEDViewer/pull/7",
-      "reason": "Mechanical rename of getPhi to getIPhi call sites."
+      "reason": "Renames getPhi to getIPhi at call sites; mechanical API migration."
     },
     {
       "pr": "key4hep/k4Opt#203",
       "url": "https://github.com/key4hep/k4Opt/pull/203",
-      "reason": "Generic batch backend, fake batch system and lost-attempt semantics as groundwork for HTCondor; lower priority."
+      "reason": "Adds a generic batch backend, fake batch system and failure semantics to k4Opt; optimisation tooling, lower priority."
     },
     {
       "pr": "key4hep/k4Opt#204",
       "url": "https://github.com/key4hep/k4Opt/pull/204",
-      "reason": "Integration test fixes for ddsim attempt paths and an unclosed CSV."
+      "reason": "Fixes two nightly integration test failures; test-only change."
     },
     {
       "pr": "AIDASoft/podio#1092",
       "url": "https://github.com/AIDASoft/podio/pull/1092",
-      "reason": "Linting change ignoring cppyy members in pylint."
-    },
-    {
-      "pr": "key4hep/EDM4hep#565",
-      "url": "https://github.com/key4hep/EDM4hep/pull/565",
-      "reason": "Build change dropping the unused ROOT::Physics link from edm4hepRDF."
-    },
-    {
-      "pr": "key4hep/k4Opt#202",
-      "url": "https://github.com/key4hep/k4Opt/pull/202",
-      "reason": "Docs styling: footer pinned only on wide screens and styled like the header."
-    },
-    {
-      "pr": "key4hep/k4Opt#201",
-      "url": "https://github.com/key4hep/k4Opt/pull/201",
-      "reason": "Docs styling: centred credit line and footer pinned to the bottom."
-    },
-    {
-      "pr": "key4hep/k4Opt#200",
-      "url": "https://github.com/key4hep/k4Opt/pull/200",
-      "reason": "setup.sh sources the current LCG nightly instead of Spack builds."
-    },
-    {
-      "pr": "key4hep/k4Opt#199",
-      "url": "https://github.com/key4hep/k4Opt/pull/199",
-      "reason": "Shorter CLI help texts, condensed study show output and a Pandora example note."
-    },
-    {
-      "pr": "key4hep/k4Opt#190",
-      "url": "https://github.com/key4hep/k4Opt/pull/190",
-      "reason": "New Zensical documentation site for k4Opt and k4OptHub; lower priority."
-    },
-    {
-      "pr": "key4hep/k4Opt#189",
-      "url": "https://github.com/key4hep/k4Opt/pull/189",
-      "reason": "Fixes footprint observation of relative paths that strace cannot place."
-    },
-    {
-      "pr": "key4hep/k4Opt#188",
-      "url": "https://github.com/key4hep/k4Opt/pull/188",
-      "reason": "Tasks run as isolated attempts as groundwork for batch execution; lower priority."
-    },
-    {
-      "pr": "key4hep/k4OptHub#8",
-      "url": "https://github.com/key4hep/k4OptHub/pull/8",
-      "reason": "setup.sh sources Key4hep's current LCG build instead of a pinned Spack release."
-    },
-    {
-      "pr": "key4hep/k4OptHub#6",
-      "url": "https://github.com/key4hep/k4OptHub/pull/6",
-      "reason": "README with logo and documentation moved into the k4Opt site."
-    },
-    {
-      "pr": "key4hep/k4OptHub#4",
-      "url": "https://github.com/key4hep/k4OptHub/pull/4",
-      "reason": "Restructures the calorimeter energy resolution evaluator code."
-    },
-    {
-      "pr": "key4hep/k4OptHub#5",
-      "url": "https://github.com/key4hep/k4OptHub/pull/5",
-      "reason": "Brings the ALLEGRO ECAL plate inclination study to main via cherry-pick; lower priority."
+      "reason": "Ignores cppyy members in pylint; linting change."
     }
   ],
   "usage": {
@@ -401,12 +406,12 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "us",
-    "input_tokens": 55463,
-    "output_tokens": 11819,
-    "output_tokens_details": "OutputTokensDetails(thinking_tokens=5076)",
+    "input_tokens": 53700,
+    "output_tokens": 11515,
+    "output_tokens_details": "OutputTokensDetails(thinking_tokens=4681)",
     "server_tool_use": null,
     "service_tier": "standard",
     "speed": "standard"
   },
-  "cost_usd": 0.458232
+  "cost_usd": 0.4451
 }
