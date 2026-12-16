@@ -1,6 +1,89 @@
 {
-    "updated_at": "2026-12-16T01:50:55Z",
+    "updated_at": "2026-12-16T16:37:02Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4MarlinWrapper",
+            "num": 495,
+            "title": "Fix the type name of RecDqdx collections when converting to LCIO",
+            "url": "https://github.com/key4hep/k4MarlinWrapper/pull/495",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Fix the type name of `RecDqdx` collections when converting from EDM4hep to LCIO (`edm4hep::RecDqDx` -> `edm4hep::RecDqdx`), so that they are converted instead of failing with:\n```\nWARNING Error trying to convert requested edm4hep::RecDqdx with name ClupatraTrackSegments_dQdx\n```\n\nENDRELEASENOTES\n\nFixes #494",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "k4MarlinWrapper/src/components/EDM4hep2Lcio.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "tmadlener",
+                    "body": "I would merge this as a sort of quick fix for now and then we can address the comments from the AI review in a second one? They should probably be both be added."
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [
+                {
+                    "author": "key4hep-detective",
+                    "state": "COMMENTED",
+                    "body": "### AI review\n\n**Minor issues found**\n\nThe nightly build succeeded without warnings. `clicRec_lcio_mt` crashed during track refitting with conversion disabled and passed on rerun. Four focused CTests passed, and a one-event `k4run` check confirmed that both LCIO dE/dx fields are populated when the t\u2026"
+                }
+            ],
+            "reviews_total": 2
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 997,
+            "title": "Add k4fwcore 1.9",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/997",
+            "author": "key4hep-spack-bot",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Add k4fwcore 1.9",
+            "diff": {
+                "additions": 3,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "packages/k4fwcore/package.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 996,
+            "title": "Add fcc-config 0.5.0",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/996",
+            "author": "key4hep-spack-bot",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Add fcc-config 0.5.0",
+            "diff": {
+                "additions": 4,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "packages/fcc-config/package.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4Bench",
@@ -29,6 +112,319 @@
             "comments_total": 1,
             "reviews": [],
             "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 230,
+            "title": "Tests: the account of the placement tests has a home",
+            "url": "https://github.com/key4hep/k4Opt/pull/230",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Fixes the unit tests on `main`, which fail since #229.\n\nWhat is copied for a job leaves out the credentials in the account's home directory, which k4opt looks up (`pwd.getpwuid(...).pw_dir`). The account that four placement tests make up had a name and no home, so they ended in an `AttributeError`. It now has both. Only tests change: a real account always has a home.",
+            "diff": {
+                "additions": 8,
+                "deletions": 2,
+                "files": 2
+            },
+            "files": [
+                "tests/unit/execution/test_snapshot.py",
+                "tests/unit/optimization/test_placement.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 229,
+            "title": "k4opt auth: keep a study's Kerberos ticket valid for as long as it runs",
+            "url": "https://github.com/key4hep/k4Opt/pull/229",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A study on lxplus stops when its Kerberos ticket ends: after a day with the ticket `ssh` brings, after five at most with one from `kinit`. With this, a one-time setup keeps the ticket valid for as long as a study runs. Builds on #228.\n\n## What the user sees\n\nOnce:\n\n```\n$ k4opt auth setup\n\n  Studies can keep their Kerberos ticket valid for as long as they run.\n  CERN's cern-get-keytab asks for your password and makes a key from it, kept in\n  ~/.config/k4opt/kerberos, readable by you alone. Ctrl-C to cancel.\n\nPassword for jdoe:\nDone: a ticket for jdoe@CERN.CH was made with the key.\n```\n\nThen the usual commands, natively or in a container, which say\n\n```\n  Kerberos   jdoe@CERN.CH, renewed automatically\n```\n\n- `k4opt auth status` asks Kerberos whether the key works, `k4opt auth disable` remove\u2026",
+            "diff": {
+                "additions": 2005,
+                "deletions": 111,
+                "files": 29
+            },
+            "files": [
+                "docs/contributing/development.md",
+                "docs/getting-started/features.md",
+                "docs/guides/combine-samples.md",
+                "docs/guides/large-studies.md",
+                "docs/guides/run-in-a-container.md",
+                "docs/guides/run-on-htcondor.md",
+                "docs/guides/run-on-slurm.md",
+                "docs/reference/cli.md",
+                "docs/reference/environment.md",
+                "docs/reference/profiles.md",
+                "k4opt/auth/__init__.py",
+                "k4opt/auth/cli.py",
+                "k4opt/auth/errors.py",
+                "k4opt/auth/key.py",
+                "k4opt/cli.py",
+                "k4opt/credentials.py",
+                "k4opt/execution/_kerberos.py",
+                "k4opt/execution/_placement.py",
+                "k4opt/execution/_snapshot.py",
+                "k4opt/execution/_start_kept.py",
+                "k4opt/execution/cli.py",
+                "k4opt/publication/artifacts.py",
+                "k4opt/software/identity.py",
+                "tests/conftest.py",
+                "tests/unit/auth/test_auth.py",
+                "tests/unit/execution/test_kerberos.py",
+                "tests/unit/execution/test_snapshot.py",
+                "tests/unit/publication/test_artifacts.py",
+                "tests/unit/test_components.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 228,
+            "title": "Say when a Kerberos ticket cannot be renewed, and how a study outlives a logout",
+            "url": "https://github.com/key4hep/k4Opt/pull/228",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Two messages of a long study said too little, or the wrong thing.\n\n**A ticket that cannot be renewed.** The ticket `ssh` brings to lxplus cannot be renewed. k4opt looked only at \"renew until\", which such a ticket does not have, so it said nothing and the study stopped within a day. It now says it as the study starts:\n\n```\nk4opt: warning: your Kerberos ticket ends 16 Dec 20:53 and cannot be renewed: run kinit on this machine before then, or the study stops\n```\n\n- Each ticket is said once. A new one that also ends soon is said again.\n- The end is that of the ticket the others are made from (`krbtgt/`), not of any service ticket listed after it.\n\n**Surviving a logout.** The advice was `systemd-run --scope --user tmux`. That keeps `tmux` out of the login session, but the user's own systemd end\u2026",
+            "diff": {
+                "additions": 197,
+                "deletions": 43,
+                "files": 6
+            },
+            "files": [
+                "docs/guides/large-studies.md",
+                "docs/guides/run-on-htcondor.md",
+                "k4opt/execution/_entry.py",
+                "k4opt/execution/_placement.py",
+                "k4opt/execution/cli.py",
+                "tests/unit/execution/test_snapshot.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 225,
+            "title": "HTCondor jobs in a container, with HTCondor's helper run on the submit node",
+            "url": "https://github.com/key4hep/k4Opt/pull/225",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "HTCondor jobs in a container, the last piece of the container plan after #222 (studies on one machine) and #224 (Slurm).\n\n```yaml\ncondor-el9:\n  backend: htcondor\n  jobs: 50\n  container: apptainer exec -B /cvmfs,/eos,/afs /path/to/el9.sif\n  htcondor: {flavour: workday, submit: {requirements: 'HasSingularity'}}\n```\n\n## Design\n\nThe same relay as Slurm, and no new mechanism. The k4opt in the container has no HTCondor. Its manager's one call point, `HTCondorJobs._call`, sends `{op, request, helper settings}` to the host. The host makes an `HTCondorJobs` of those settings and calls it as it does natively, deadline and kill of a helper that does not answer included. The answer carries the helper's reply, the schedd it reached, and the Python that ran it. The helper process (`_htcondor_client.py`)\u2026",
+            "diff": {
+                "additions": 1249,
+                "deletions": 75,
+                "files": 12
+            },
+            "files": [
+                "docs/guides/run-in-a-container.md",
+                "docs/reference/profiles.md",
+                "k4opt/execution/_entry.py",
+                "k4opt/execution/_placement.py",
+                "k4opt/execution/batch/htcondor.py",
+                "k4opt/execution/cli.py",
+                "k4opt/software/identity.py",
+                "tests/unit/execution/test_entry.py",
+                "tests/unit/execution/test_htcondor.py",
+                "tests/unit/execution/test_profiles.py",
+                "tests/unit/execution/test_relay.py",
+                "tests/unit/optimization/test_placement.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1759,
+            "title": "Geant4ParticleHandler: cache the sensitive type per sensitive detector",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1759",
+            "author": "davidlange6",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "MarkusFrankATcernch",
+            "labels": [],
+            "body": "For every track that started in a calorimeter, end() did a dynamic_cast of the end volume's sensitive detector and copied its sensitive type string. Both are fixed per detector, so look them up once and cache them.\r\n(about a 20% speedup of Geant4ParticleHandler::end). Then apply similar changes to ::begin and ::mark.\r\n\r\n(total gain is about 4% of IDEA o2 event loop)\r\n\r\nBEGINRELEASENOTES\r\n- Geant4ParticleHandler::end,::begin,::mark: Cache the sensitive type per sensitive detector avoiding expensive string calls\r\n\r\nENDRELEASENOTES",
+            "diff": {
+                "additions": 33,
+                "deletions": 14,
+                "files": 2
+            },
+            "files": [
+                "DDG4/include/DDG4/Geant4ParticleHandler.h",
+                "DDG4/src/Geant4ParticleHandler.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u200210h 17m 36s \u23f1\ufe0f\n\u2007\u2008388 tests\u2003\u2007\u2008388 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008412 runs\u200a\u20033\u2008412 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit dfb9293f.\n\n[test-results]:data:application/gzip;base64,H4sIAJxhImsC/12MSw7CIBQAr9KwdgE8acHLGHhAQuzHUFg13l0ktUWXM5PMRnwY3UpuHZOXjqw5pJNsjjqFZS4MAxV9UaWmTwcpv3RfM+K/eo\u2026"
+                },
+                {
+                    "author": "MarkusFrankATcernch",
+                    "body": "@davidlange6\r\nWhy not return a const reference instead of a pointer here:\r\n```\r\nconst std::string* Geant4ParticleHandler::sensitiveType(G4VSensitiveDetector* g4)\r\n```\r\nThe function does not return a null-pointer. Hence references in principle are more handy."
+                },
+                {
+                    "author": "davidlange6",
+                    "body": "Thanks - however,  it can actually return null.  The function is called with whatever G4VSensitiveDetector* the track's current volume has, which for most volumes is none (or not a DDG4 SD), and mark() treats that differently from a DDG4 SD of unknown type. \r\n\r\nWorking through this helped me underst\u2026"
+                },
+                {
+                    "author": "MarkusFrankATcernch",
+                    "body": "I wonder if storing the real string by value would not be even more efficient in a \r\n```\r\nstd::unordered_map<const G4VSensitiveDetector*, std::string> m_sensitiveTypes;\r\n```\r\nto do the lookup of the type:\r\n```\r\nif( const std::string* typ = sensitiveTypeOf(g4); typ && *typ == \"calorimeter\" )   { ... \u2026"
+                },
+                {
+                    "author": "davidlange6",
+                    "body": "let me investigate that.."
+                },
+                {
+                    "author": "davidlange6",
+                    "body": "I tried measuring this. In IDEA_o2 most calls are for volumes without an SD or for the same SD as the previous track (optical photons), so I added a shortcut for those two cases (new commit): a null SD returns immediately, and the last SD looked up is remembered, so the map is only used when the SD \u2026"
+                }
+            ],
+            "comments_total": 6,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "podio",
+            "num": 1095,
+            "title": "podio-dump: reject an entry range that ends before it starts",
+            "url": "https://github.com/AIDASoft/podio/pull/1095",
+            "author": "harshitsaini17",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- `podio-dump --entries 3:1` (end before start) now shows a clear error instead of crashing with `cannot create std::vector larger than max_size()`.\n\nENDRELEASENOTES\n\nThe tool didn't check that the range end comes after the start, so a reversed range made it try to allocate a huge list. I added that check and a small test for it. The test fails without the fix, and all tests pass with it.",
+            "diff": {
+                "additions": 9,
+                "deletions": 0,
+                "files": 2
+            },
+            "files": [
+                "tools/CMakeLists.txt",
+                "tools/src/podio-dump-tool.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "harshitsaini17",
+                    "body": "gentle ping @tmadlener, I moved the test out of the ROOT block like you suggested, could you take another look?"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [
+                {
+                    "author": "copilot-pull-request-reviewer",
+                    "state": "COMMENTED",
+                    "body": "Copilot was unable to review this pull request because the user who requested the review has insufficient remaining quota. Try requesting a review at a lower effort level.\n\nAn organization owner can choose the repository organization as the billing source for reviews requested by members with a paid\u2026"
+                }
+            ],
+            "reviews_total": 5
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "podio",
+            "num": 1097,
+            "title": "Do not link the podio dictionaries against unneeded ROOT libraries",
+            "url": "https://github.com/AIDASoft/podio/pull/1097",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Only link the podio dictionaries (`podioDict`, `podioRootIODict`, ...) against the corresponding podio library and `ROOT::Core`, removing the unneeded `ROOT::Tree` and `ROOT::ROOTNTuple` (and everything they bring in). `libpodioDict.so` goes from 15 to 6 `NEEDED` entries.\n\nENDRELEASENOTES\n\nFound with `ldd -u`. There are many other entries reported, but most are false positives (e.g. `libm`, dictionaries that need the library loaded for cling, datamodel libraries in tests) or come from the interface link libraries of the ROOT targets (e.g. `ROOT::Tree` -> `Net`, `ROOT::ROOTNTuple` -> `Imt`, `RCurlHttp`), so it would be hard to put a check like this in CI.",
+            "diff": {
+                "additions": 1,
+                "deletions": 4,
+                "files": 1
+            },
+            "files": [
+                "src/CMakeLists.txt"
+            ],
+            "comments": [
+                {
+                    "author": "tmadlener",
+                    "body": "~This seems to break the python bindings (unless the `pre-commit` failure was just a fluke)~ unrelated, see: #1092"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "podio",
+            "num": 1102,
+            "title": "Reset the available entry ranges at the start of every event loop in the DataSource",
+            "url": "https://github.com/AIDASoft/podio/pull/1102",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Fix a second event loop on the same `RDataFrame` created from a `podio::DataSource` processing 0 entries. The available entry ranges were only filled in `SetNSlots`, so the first loop used them up; they are now reset in `Initialize`, which is called at the start of every event loop.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 4,
+                "deletions": 1,
+                "files": 2
+            },
+            "files": [
+                "src/DataSource.cc",
+                "tests/root_io/read_datasource.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 1
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "podio",
+            "num": 1101,
+            "title": "Make collections from a Frame keep the Frame alive in python",
+            "url": "https://github.com/AIDASoft/podio/pull/1101",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-16",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Make the collections returned by `Frame.get` and `Frame.put` in python keep the `Frame` alive. Previously using a collection from a temporary `Frame` accessed already freed memory, e.g. `len(frames[0].get(\"mcparticles\"))` returned random numbers. Fixes #642\n- Document that objects obtained from a collection do not keep the collection alive in python.\n\nENDRELEASENOTES\n\nThis last bullet point can be also worked around the same way, keeping objects alive, but it has a larger cost than for the frame (where there is basically no cost) so I've decided not to do that.",
+            "diff": {
+                "additions": 53,
+                "deletions": 2,
+                "files": 3
+            },
+            "files": [
+                "doc/python.md",
+                "python/podio/frame.py",
+                "python/podio/test_Frame.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "tmadlener",
+                    "state": "COMMENTED",
+                    "body": "To be checked if my proposed re-orderings are still failing with the original implementation."
+                }
+            ],
+            "reviews_total": 2
         },
         {
             "org": "AIDASoft",
@@ -3757,159 +4153,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4geo",
-            "num": 684,
-            "title": "Require DD4hep 1.39",
-            "url": "https://github.com/key4hep/k4geo/pull/684",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-09",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "As discussed in https://github.com/key4hep/k4geo/pull/672#issuecomment-6771523183, require the next DD4hep release for the calorimeter face surfaces with `symmetry=0`. The latest release is 1.38; 1.39 is not released yet.\n\nBEGINRELEASENOTES\n - Require DD4hep 1.39.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "CMakeLists.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 987,
-            "title": "Add k4Gen dependency for k4SimDelphes 00-10",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/987",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-09",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "require k4Gen 0.1pre19 or newer for 00-10 and newer when building the integration tests, since the tests use the `EventHeader` output of `HepMCToEDMConverter` (https://github.com/key4hep/k4Gen/pull/76, https://github.com/key4hep/k4SimDelphes/pull/181).",
-            "diff": {
-                "additions": 5,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/k4simdelphes/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 988,
-            "title": "k4_local_repo: point <pkg>_DIR and DD4hep variables to the local installation",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/988",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-09",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "`k4_local_repo`: set `<pkg>_DIR` (if already set in the environment) to the local installation, and for DD4hep also `DD4hepINSTALL` and `DD4HEP`. With the LCG views `DD4hep_DIR` points to the stack, so `find_package(DD4hep)` was finding the stack version instead of the local one.",
-            "diff": {
-                "additions": 18,
-                "deletions": 0,
-                "files": 2
-            },
-            "files": [
-                "scripts/cvmfs/setup-nightlies.sh",
-                "scripts/cvmfs/setup-releases.sh"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "@neskongarr @s6anloes"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-dev-utils",
-            "num": 47,
-            "title": "Make check-commits-after-tag.sh faster",
-            "url": "https://github.com/key4hep/key4hep-dev-utils/pull/47",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-09",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Run the checks in parallel (~150 s -> ~10 s) and print the results as they become available. Also list all the repositories in each organization (`gh repo list` only returns 30 by default, this was unintended previously) and exclude the ones that don't need to be checked.",
-            "diff": {
-                "additions": 40,
-                "deletions": 14,
-                "files": 1
-            },
-            "files": [
-                "scripts/check-commits-after-tag.sh"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-actions",
-            "num": 66,
-            "title": "Don't fail the workflow when the release build fails",
-            "url": "https://github.com/key4hep/key4hep-actions/pull/66",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-09",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Set `continue-on-error` for the release job in the key4hep-build workflow template so that a failing release build doesn't mark the workflow as failed and trigger a failure notification, which I get every day for basically every package.",
-            "diff": {
-                "additions": 1,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "workflows/key4hep-build.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-images",
-            "num": 42,
-            "title": "Add libtirpc development headers to AlmaLinux 9/10 and Ubuntu 24/26 images",
-            "url": "https://github.com/key4hep/key4hep-images/pull/42",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-09",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Whizard in the nightlies links its process libraries with `-I/usr/include/tirpc -ltirpc`, which fails in the images because only the runtime library is installed:\n\n```\nld: cannot find -ltirpc: No such file or directory\nmake: *** [default_lib.makefile:70: default_lib.la] Error 1\n*** FATAL ERROR: System command returned with nonzero status code\n```",
-            "diff": {
-                "additions": 8,
-                "deletions": 4,
-                "files": 4
-            },
-            "files": [
-                "Docker/alma10/alma10-build/Dockerfile",
-                "Docker/alma9/alma9-build/Dockerfile",
-                "Docker/ubuntu24/ubuntu24-build/Dockerfile",
-                "Docker/ubuntu26/ubuntu26-build/Dockerfile"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
             "repo": "k4GeneratorsConfig",
             "num": 98,
             "title": "Make generator scripts fail when a command fails",
@@ -3955,121 +4198,6 @@
                 "test/ref-results/Pythia/MuonColliderZH/Run_MuonColliderZH.sh",
                 "test/ref-results/Pythia/MuonNeutrino350/Run_MuonNeutrino350.sh",
                 "test/ref-results/Pythia/MuonNeutrino91.2/Run_MuonNeutrino91.2_ISR.sh"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 208,
-            "title": "CI: two unit tests failing on main, and the daily link check",
-            "url": "https://github.com/key4hep/k4Opt/pull/208",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-09",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Main's Pipeline and Documentation workflows fail. Three causes, none in k4opt itself:\n\n- **`test_filesystem_faults[0]`** (failing on main since #205): the unit job runs with `--cov`, and coverage stats a module of k4opt the first time its code runs. The test took that for a look of k4opt's, which a fresh session never repeats (\"never taken, so never failed\"). Looks made from coverage's frames are no longer counted. Reproduced locally: unchanged main fails with `--cov` and passes without it; with this change it passes with `--cov`.\n- **`test_study_show_trial_and_export_read_a_study_and_change_nothing`**: `study show` and `study show --needs` each check availability again, and their `rerun: \u2026 (checked <time>)` lines differ when a second passes between them. The test now ignores that time.\n- \u2026",
-            "diff": {
-                "additions": 15,
-                "deletions": 3,
-                "files": 3
-            },
-            "files": [
-                ".github/workflows/docs.yml",
-                "tests/unit/execution/test_filesystem_faults.py",
-                "tests/unit/optimization/test_cli.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4OptHub",
-            "num": 10,
-            "title": "Keep k4opt at k4Opt's newest main, tested every night",
-            "url": "https://github.com/key4hep/k4OptHub/pull/10",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-09",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Adds `.github/workflows/k4opt-update.yml`: every night (02:00 UTC, before the nightly CI) and by hand, it pins k4Opt's newest main in `requirements.txt`, runs every test on it in the Key4hep container (stack, real detectors, statistical checks, the hub guides of the k4Opt documentation), and commits the pin to main only if all pass. If a test fails, the pin stays and the run fails.\n\nChecked locally with k4Opt main c77e0d2 on today's Key4hep build: all tests pass. After merging, `gh workflow run k4opt-update.yml` moves the pin from 1c495b4 to main.",
-            "diff": {
-                "additions": 55,
-                "deletions": 1,
-                "files": 2
-            },
-            "files": [
-                ".github/workflows/k4opt-update.yml",
-                "requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "ALLEGRO",
-            "num": 76,
-            "title": "merge the calorimeter hit contributions in ddsim by default in productions",
-            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/76",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-12-09",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "ddsim can merge the contributions of the same MCParticle to each calorimeter hit (`--action.mergeCaloContributions`, AIDASoft/DD4hep#1732, available in the Key4hep nightlies with DD4hep 1.39). The energy deposited by each MCParticle in each hit is kept, and the simulation files are much smaller, especially for high-energy photons. This PR turns the merging on by default in the production scripts, `utils/runParallel.py` and `utils/run_all_chain.sh`",
-            "diff": {
-                "additions": 85,
-                "deletions": 66,
-                "files": 2
-            },
-            "files": [
-                "utils/runParallel.py",
-                "utils/run_all_chain.sh"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "ALLEGRO",
-            "num": 75,
-            "title": "Scripts for evaluation of the photon ID and MVA calibration",
-            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/75",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-12-09",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "Two new scripts to measure the performance of the ML models of the clusters with the outputs of the reconstruction\n(`run_digi_reco.py`), i.e. as they are applied by the Gaudi algorithms, instead of in Python on the training inputs.\n\n- Photon ID: `pi0_photon_identification/evaluate_pid.py`\nexample:\n```\npython evaluate_pid.py --clusters EMBCaloClusters --gamma <reconstructed photons>.root \\\n    --pi0 <reconstructed pi0s>.root --outdir evaluation\n```\nThe same script evaluates TRAPPIST (`--method trappist`), on samples reconstructed with `--reconstructPi0s\n--runTRAPPIST`, e.g. the same as for the BDT, with the ROC curve of the BDT drawn with that of TRAPPIST (`--compare`):\n\n```\npython evaluate_pid.py --method trappist --clusters EMBCaloClusters --gamma <reconstructed photons>.root \\\n    --pi0 \u2026",
-            "diff": {
-                "additions": 1022,
-                "deletions": 175,
-                "files": 16
-            },
-            "files": [
-                "mva_cluster_calibrations/README.md",
-                "mva_cluster_calibrations/evaluate_calibration_reco.py",
-                "mva_cluster_calibrations/getMetaData.sh",
-                "mva_cluster_calibrations/test_calibration.py",
-                "mva_cluster_calibrations/train_calibration.py",
-                "pi0_photon_identification/README.md",
-                "pi0_photon_identification/bdt/README.md",
-                "pi0_photon_identification/bdt/optimise.py",
-                "pi0_photon_identification/bdt/printMetaData.py",
-                "pi0_photon_identification/bdt/train2.py",
-                "pi0_photon_identification/bdt/train_BDT.py",
-                "pi0_photon_identification/evaluate_pid.py",
-                "utils/getMetaData.sh",
-                "utils/mva_tools.py",
-                "utils/printMetaData.py",
-                "utils/run_all_chain.sh"
             ],
             "comments": [],
             "comments_total": 0,
