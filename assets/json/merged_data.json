@@ -1,6 +1,73 @@
 {
-    "updated_at": "2026-12-17T12:14:36Z",
+    "updated_at": "2026-12-18T11:54:09Z",
     "data": [
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1769,
+            "title": "Fix shadowing warning in geant3_geometry",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1769",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-18",
+            "mergedBy": "MarkusFrankATcernch",
+            "labels": [],
+            "body": "```\nexamples/DDG3/src/geant3_geometry.cpp:657:10: warning: declaration shadows a variable in namespace 'dd4hep' [-Wshadow]\n  657 |   double cm = units::cm;\n      |          ^\nDDParsers/include/Evaluator/DD4hepUnits.h:78:29: note: previous declaration is here\n   78 |     static constexpr double cm = centimeter;\n      |                             ^\n```\n\nBEGINRELEASENOTES\n- Fix a shadowing warning in the DDG3 example by renaming a local variable\n\nENDRELEASENOTES\n\nNote they have different values, so it makes even more sense to make sure they are not mixed.",
+            "diff": {
+                "additions": 19,
+                "deletions": 19,
+                "files": 1
+            },
+            "files": [
+                "examples/DDG3/src/geant3_geometry.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u200212h 44m 55s \u23f1\ufe0f\n\u2007\u2008388 tests\u2003\u2007\u2008388 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008412 runs\u200a\u20033\u2008412 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit 79aaaefb.\n\n[test-results]:data:application/gzip;base64,H4sIAKlgJGsC/12MSw7CIBQAr9KwdsGntA8vY14REmJbDJ9V491FUlt0OTPJbMS62URy7RhcOhKzSyfdc8Dk/Fq4l6BkUaWmTxcAX7rFrPW/er\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4geo",
+            "num": 702,
+            "title": "Change GetFullLengthFibers and GetShortFibers to return by const ref",
+            "url": "https://github.com/key4hep/k4geo/pull/702",
+            "author": "davidlange6",
+            "mergedAt": "2026-12-17",
+            "mergedBy": "jmcarcell",
+            "labels": [
+                "IDEA"
+            ],
+            "body": "Noticed that most time in the IDEA_o1_v03 simulation was going into copying some structs to then not change them. Given that these are complex types, it is better to get them by const ref. Proposed change does not change the output and should speed up ddsim for this geometry by 3x. \n\nBEGINRELEASENOTES\n- Change GetFullLengthFibers and GetShortFibers to return their structs by const ref to speed up IDEA_o1_v03 simulation\nENDRELEASENOTES",
+            "diff": {
+                "additions": 3,
+                "deletions": 5,
+                "files": 2
+            },
+            "files": [
+                "detectorSegmentations/include/detectorSegmentations/DRparamBase_k4geo.h",
+                "detectorSegmentations/src/DRparamBase_k4geo.cpp"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "key4hep-detective",
+                    "state": "COMMENTED",
+                    "body": "### AI review\n\n**Minor issues found**\n\nThe simulation can avoid the fiber map copy while preserving the installed API\u2019s value semantics. The supplied nightly run stopped before building or testing because DNS resolution failed for the optional beampipe CAD download.\n\nWith CAD downloads disabled, `de\u2026"
+                },
+                {
+                    "author": "key4hep-detective",
+                    "state": "COMMENTED",
+                    "body": "### AI review\n\n**Minor issues found**\n\nThe nightly build completed without compiler warnings and all 62 tests passed, including `test_IDEA_withDRC_o1_v03`. A two-tower C++ check verified short- and full-length fiber hit positions and reproduced the existing concurrent position error on both `origin/\u2026"
+                }
+            ],
+            "reviews_total": 7
+        },
         {
             "org": "key4hep",
             "repo": "key4hep-doc",
@@ -34,6 +101,37 @@
             "reviews_total": 0
         },
         {
+            "org": "key4hep",
+            "repo": "k4RecCalorimeter",
+            "num": 301,
+            "title": "Create truth links several sim hits per calo hit",
+            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/301",
+            "author": "dudarboh",
+            "mergedAt": "2026-12-17",
+            "mergedBy": "scott-snyder",
+            "labels": [],
+            "body": "Depends on #300.\n\nThe calibration factor used only the energy of the current sim hit, so a calo hit made of several sim hits got weight 1 for each of them. It now uses the summed energy of all sim hits of the calo hit, so the weights of a calo hit sum to 1.\n\nFixes test case 19.\n\nBEGINRELEASENOTES\n\n- `CreateTruthLinks`: a calo hit made of several sim hits is shared among their particles by sim hit energy.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 11,
+                "deletions": 4,
+                "files": 2
+            },
+            "files": [
+                "RecCalorimeter/src/components/CreateTruthLinks.cpp",
+                "RecCalorimeter/tests/scripts/check_truth_links.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "scott-snyder",
+                    "state": "APPROVED",
+                    "body": "Thanks!"
+                }
+            ],
+            "reviews_total": 3
+        },
+        {
             "org": "hep-fcc",
             "repo": "fcc-tutorials",
             "num": 222,
@@ -60,6 +158,68 @@
             "comments_total": 0,
             "reviews": [],
             "reviews_total": 1
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "fcc-cvmfs",
+            "num": 30,
+            "title": "Add Delphes cards config bundle v0.5.0",
+            "url": "https://github.com/HEP-FCC/fcc-cvmfs/pull/30",
+            "author": "kjvbrt",
+            "mergedAt": "2026-12-17",
+            "mergedBy": "davidlange6",
+            "labels": [],
+            "body": "Hi, this PR adds FCCConfig_Delphes release `v0.5.0`, version `01` --- the Delphes detector and EDM4hep output cards (IDEA, CLD) from FCC-config release v0.5.0, no additions.",
+            "diff": {
+                "additions": 8,
+                "deletions": 0,
+                "files": 2
+            },
+            "files": [
+                "production_bundles/fccconfigdelphes-v0.5.0-submission.yml",
+                "production_bundles/fccconfigdelphes-v0.5.0.tgz"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "DD4hep",
+            "num": 1767,
+            "title": "Don't pass argc = 0 and argv = nullptr when creating TRint",
+            "url": "https://github.com/AIDASoft/DD4hep/pull/1767",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-17",
+            "mergedBy": "andresailer",
+            "labels": [],
+            "body": "Fixes #1766.\n\nWith ROOT 6.42 (so 6.42.00 and 6.42.02, the ones already released), `geoDisplay`, `geoWebDisplay` and `geoPluginRun -interpreter` crash in `ROOT::RCmdLineOpts::Parse` when creating the `TRint`. DD4hep created it with a pointer to `argc = 0` and `argv = nullptr`:\n\n```cpp\nstd::pair<int, char**> a(0,0);\nTRint app(name, &a.first, a.second);\n```\n\nROOT 6.42 now parses the command line with `RCmdLineOpts` and calls `Parse(argv + 1, *argc - 1)`, which with `*argc = 0` reads past the end of `argv`. This is being fixed in ROOT (root-project/root#24639), but `argc = 0` with `argv = nullptr` isn't a valid command line anyway. Passing `nullptr` for both is how ROOT itself creates an application without a command line (e.g. `rootbrowse`), and works with all ROOT versions.\n\nThe plugins `DD4\u2026",
+            "diff": {
+                "additions": 14,
+                "deletions": 24,
+                "files": 9
+            },
+            "files": [
+                "DDCore/src/DD4hepUI.cpp",
+                "DDCore/src/RootDictionary.h",
+                "DDCore/src/graphics/DrawBField.cpp",
+                "DDCore/src/plugins/StandardPlugins.cpp",
+                "DDEve/DDEve/DDEve.cpp",
+                "UtilityApps/src/run_plugin.h",
+                "examples/ClientTests/main/MultipleGeometries.cpp",
+                "examples/DDDB/src/plugins/DDDBExecutor.cpp",
+                "examples/DDG3/src/geant3_geometry.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "github-actions",
+                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u20029h 50m 24s \u23f1\ufe0f\n\u2007\u2008388 tests\u2003\u2007\u2008388 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008412 runs\u200a\u20033\u2008412 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit 792b21c0.\n\n[test-results]:data:application/gzip;base64,H4sIAFXRIWsC/12MQQ7CIBAAv9Jw9gALBOpnDF0gIbbFUDgZ/y6S2qLHmUnmSXyY3UauA9OXgWwl5JNsSSaHuFbmUoCoqtb86VzrL922gviv7uF\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 4
         },
         {
             "org": "AIDASoft",
@@ -90,6 +250,36 @@
             "comments_total": 1,
             "reviews": [],
             "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "podio",
+            "num": 1119,
+            "title": "Use ROOT_INCLUDE_PATH in the Python bindings documentation",
+            "url": "https://github.com/AIDASoft/podio/pull/1119",
+            "author": "AnmOlGupta9",
+            "mergedAt": "2026-12-17",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "Replace `ROOT_INCLUDE_HEADERS` with `ROOT_INCLUDE_PATH` in `doc/python.md`.\n\nROOT uses `ROOT_INCLUDE_PATH` to locate C++ headers at runtime. This correction makes the documentation consistent with PODIO's existing [environment setup](https://github.com/AIDASoft/podio/blob/master/env.sh#L40).\n\nThis is a documentation-only change with no impact on runtime behavior.\n\nBEGINRELEASENOTES\n\n- Correct the environment variable for locating C++ headers in the Python bindings documentation.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "doc/python.md"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "m-fila",
+                    "state": "APPROVED",
+                    "body": "Ah right, it was a typo"
+                }
+            ],
+            "reviews_total": 2
         },
         {
             "org": "key4hep",
@@ -3502,163 +3692,6 @@
             "reviews_total": 1
         },
         {
-            "org": "key4hep",
-            "repo": "EDM4hep",
-            "num": 569,
-            "title": "Update outdated documentation",
-            "url": "https://github.com/key4hep/EDM4hep/pull/569",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Update outdated documentation\n  - README: remove the beta status note, add missing dependencies (C++20, nlohmann_json, Catch2), bump the minimum ROOT version to 6.28/04 (required by podio), fix the python bindings install path in `PYTHONPATH`\n  - `contributing.md`: use `main` instead of `master`, use `EDM4hep` in URLs and remove the statement about only allowing rebase merges\n  - `VertexRecoParticleRecos.md`: fix the description of the relations (`decayVertex` instead of `startVertex`), use the correct `VertexRecoParticleLink` type, fix the code examples and mention that links for different purposes should be stored in separate collections\n\nENDRELEASENOTES\n\nAll the code snippets in `doc/VertexRecoParticleRecos.md` have been compiled and run (including the LCIO ones) and\u2026",
-            "diff": {
-                "additions": 62,
-                "deletions": 46,
-                "files": 3
-            },
-            "files": [
-                "README.md",
-                "doc/VertexRecoParticleRecos.md",
-                "doc/contributing.md"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 993,
-            "title": "Add k4reco 0.6.0",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/993",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Add k4reco 0.6.0",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/k4reco/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 991,
-            "title": "Add k4pfhitml 00-03",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/991",
-            "author": "key4hep-spack-bot",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Add k4pfhitml 00-03",
-            "diff": {
-                "additions": 4,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "packages/k4pfhitml/package.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4GaudiPandora",
-            "num": 71,
-            "title": "Allow small absolute tolerance for calo hit time comparison",
-            "url": "https://github.com/key4hep/k4GaudiPandora/pull/71",
-            "author": "tmadlener",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Loosen the comparison requirements in tests to avoid running into differences caused by compiler-dependent math operations (FMA).\n\nENDRELEASENOTES\n\n\nThe digitizers subtract a time of flight correction from the absolute hit time, both in float. The correction can differ by a float ULP between builds (e.g. FMA contraction), and since it almost cancels the hit time this becomes a sizeable relative difference of the corrected time. Compare the time with an absolute tolerance of 10 fs instead of exactly.\n\nFixes #70",
-            "diff": {
-                "additions": 14,
-                "deletions": 3,
-                "files": 1
-            },
-            "files": [
-                "test/scripts/compare-calohits.py"
-            ],
-            "comments": [
-                {
-                    "author": "tmadlener",
-                    "body": "@SanghyunKo tagging you here because you did something in this direction already in https://github.com/key4hep/k4GaudiPandora/pull/62 which for some reason was not enough.\n\nThis should fix current failures of the `downstream-build` workflows that we see in many key4hep PRs."
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 312,
-            "title": "chore(deps): bump streamlit from 1.67.0 to 1.68.0",
-            "url": "https://github.com/key4hep/k4Bench/pull/312",
-            "author": "dependabot",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [streamlit](https://github.com/streamlit/streamlit) from 1.67.0 to 1.68.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/streamlit/streamlit/releases\">streamlit's releases</a>.</em></p>\n<blockquote>\n<h2>1.68.0</h2>\n<!-- raw HTML omitted -->\n<h2>What's Changed</h2>\n<h3>Breaking Changes \ud83d\udee0</h3>\n<ul>\n<li>[fix] Add at.bottom and keep icons in AppTest pills options by <a href=\"https://github.com/lukasmasuch\"><code>@\u200blukasmasuch</code></a> in <a href=\"https://redirect.github.com/streamlit/streamlit/pull/18069\">streamlit/streamlit#18069</a></li>\n</ul>\n<h3>New Features \ud83c\udf89</h3>\n<ul>\n<li>[feature] Add server.xsrfCookiePartitioned config option by <a href=\"https://github.com/sfc-gh-gwatters\"><code>@\u200bsfc-gh-gwatters</code></a> in <a href=\"https://redire\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 313,
-            "title": "chore(deps): bump streamlit from 1.67.0 to 1.68.0 in /dashboard",
-            "url": "https://github.com/key4hep/k4Bench/pull/313",
-            "author": "dependabot",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [streamlit](https://github.com/streamlit/streamlit) from 1.67.0 to 1.68.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/streamlit/streamlit/releases\">streamlit's releases</a>.</em></p>\n<blockquote>\n<h2>1.68.0</h2>\n<!-- raw HTML omitted -->\n<h2>What's Changed</h2>\n<h3>Breaking Changes \ud83d\udee0</h3>\n<ul>\n<li>[fix] Add at.bottom and keep icons in AppTest pills options by <a href=\"https://github.com/lukasmasuch\"><code>@\u200blukasmasuch</code></a> in <a href=\"https://redirect.github.com/streamlit/streamlit/pull/18069\">streamlit/streamlit#18069</a></li>\n</ul>\n<h3>New Features \ud83c\udf89</h3>\n<ul>\n<li>[feature] Add server.xsrfCookiePartitioned config option by <a href=\"https://github.com/sfc-gh-gwatters\"><code>@\u200bsfc-gh-gwatters</code></a> in <a href=\"https://redire\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
             "org": "hep-fcc",
             "repo": "fcc-tutorials",
             "num": 209,
@@ -3843,69 +3876,6 @@
         },
         {
             "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 602,
-            "title": "Mount CVMFS inside the benchmark container",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/602",
-            "author": "bndikt",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "kjvbrt",
-            "labels": [],
-            "body": "The benchmark stopped before Docker started because the runner-side CVMFS action hit an Ubuntu package download error. Switch to the Key4hep `alma9-cvmfs:latest` image and run `/mount.sh` inside the container, following the Key4hep CI setup. This removes the runner-side CVMFS action and bind mount.\n\nBoth the production and nightly jobs passed all 57 tests and prepared their outputs in the [validation run](https://github.com/HEP-FCC/FCCAnalyses/actions/runs/48757991229). Publishing was disabled for validation. This PR retains the existing `master` trigger and publishing steps.",
-            "diff": {
-                "additions": 4,
-                "deletions": 4,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/bench.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "kjvbrt",
-                    "state": "APPROVED",
-                    "body": "Looks good, thanks :)"
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 598,
-            "title": "Switch CI from ubuntu24 to alma10",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/598",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "bndikt",
-            "labels": [],
-            "body": "The ubuntu24 nightlies are no longer updated, so the nightly build and test move to alma10. Also recognise the alma10 nightlies (`-el10-` in the stack path) and drop ubuntu22.",
-            "diff": {
-                "additions": 12,
-                "deletions": 11,
-                "files": 5
-            },
-            "files": [
-                ".github/workflows/key4hep-build.yaml",
-                ".github/workflows/test.yml",
-                "examples/data_source/standalone.py",
-                "python/run_analysis.py",
-                "python/run_fccanalysis.py"
-            ],
-            "comments": [
-                {
-                    "author": "kjvbrt",
-                    "body": "CVMFS is temporarily unavailable in the ubuntu24 images."
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 2
-        },
-        {
-            "org": "hep-fcc",
             "repo": "ALLEGRO",
             "num": 79,
             "title": "CI: update the Key4hep build workflow to the current template",
@@ -3985,224 +3955,6 @@
             "comments_total": 1,
             "reviews": [],
             "reviews_total": 2
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4geo",
-            "num": 699,
-            "title": "Remove the check for DDRec/DCH_info.h since it is always available",
-            "url": "https://github.com/key4hep/k4geo/pull/699",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-10",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Remove the CMake check for `DDRec/DCH_info.h` (DD4hep < 1.29) and the `DCH_INFO_H_EXIST` variable guarding tests, since DD4hep 1.39 is now required.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 17,
-                "deletions": 40,
-                "files": 2
-            },
-            "files": [
-                "CMakeLists.txt",
-                "test/CMakeLists.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "EDM4hep",
-            "num": 567,
-            "title": "Make the covariance matrices behave like python sequences",
-            "url": "https://github.com/key4hep/EDM4hep/pull/567",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-10",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Make the `CovMatrixNf` components behave like python sequences: add `__len__` and `__iter__` and bounds check `__getitem__` and `__setitem__`. Previously `list(cov)` read past the end of the underlying storage since `operator[]` is not bounds checked:\n```\narray:210: reference std::array<float, 6>::operator[](size_type) [_Tp = float, _Nm = 6]: Assertion '__n < this->size()' failed.\n```\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 53,
-                "deletions": 3,
-                "files": 3
-            },
-            "files": [
-                "python/edm4hep/__init__.py",
-                "test/test_EDM4hepFile.py",
-                "test/test_ExtraCode.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 5
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4ActsTracking",
-            "num": 184,
-            "title": "Pass an IVertexSeeder to the AMVF config",
-            "url": "https://github.com/key4hep/k4ActsTracking/pull/184",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-10",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Pass an `IVertexSeeder` to the `AdaptiveMultiVertexFinder` config, since passing an `IVertexFinder` is deprecated in acts-project/acts#6633.\n\nENDRELEASENOTES\n\nFixes the deprecation warning with ACTS main, which makes the `check-deprecation-warnings` job fail:\n```\nVertexFindingAlg.cpp:326:97: warning: 'Acts::AdaptiveMultiVertexFinder::Config::Config(Acts::AdaptiveMultiVertexFinder::VertexFitter, std::shared_ptr<const Acts::IVertexFinder>, Acts::ImpactPointEstimator, std::shared_ptr<const Acts::MagneticFieldProvider>)' is deprecated: Pass an IVertexSeeder to the config constructor [-Wdeprecated-declarations]\n```",
-            "diff": {
-                "additions": 3,
-                "deletions": 3,
-                "files": 1
-            },
-            "files": [
-                "k4ActsTracking/src/components/VertexFindingAlg.cpp"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4RecTracker",
-            "num": 133,
-            "title": "Remove the check for DDRec/DCH_info.h, which is no longer used",
-            "url": "https://github.com/key4hep/k4RecTracker/pull/133",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-10",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Remove the CMake check for `DDRec/DCH_info.h`, which is no longer included anywhere (the wire tracker info now comes from `detectorCommon/WireTracker_info.h` in k4geo) and whose exclusion regex did not match any source file.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 0,
-                "deletions": 10,
-                "files": 1
-            },
-            "files": [
-                "WireTrackerDigi/CMakeLists.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1753,
-            "title": "MaterialManager: relocate the navigator after a very short step",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1753",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-10",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\r\n- `MaterialManager::materialsBetween`: call `FindNode()` after moving the point over a step shorter than `MINSTEP`, and read the step length after the following step. Fixes the missing material behind the IDEA/ALLEGRO drift chamber ([k4geo#496](https://github.com/key4hep/k4geo/issues/496)) and volumes dropped after a short step.\r\n\r\nENDRELEASENOTES\r\n\r\nIn the drift chamber of IDEA/ALLEGRO, TGeo returns many steps shorter than `MINSTEP`. `materialsBetween` then moves the point with `SetCurrentPoint`, which only changes the coordinates, so the navigator is still in the old volume. After this the scan stays in the drift-chamber gas until the end of the world, and the barrel shows no material behind it ([k4geo#496](https://github.com/key4hep/k4geo/issues/496)). Also, `GetStep(\u2026",
-            "diff": {
-                "additions": 5,
-                "deletions": 2,
-                "files": 1
-            },
-            "files": [
-                "DDRec/src/MaterialManager.cpp"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200718 files\u2004\u2003\u2007\u2008\u200718 suites\u2004\u2003\u20021d 1h 55m 48s \u23f1\ufe0f\n\u2007\u2008388 tests\u2003\u2007\u2008388 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n3\u2008412 runs\u200a\u20033\u2008412 \u2705\u20030 \ud83d\udca4\u20030 \u274c\n\nResults for commit 4f1b1182.\n\n[test-results]:data:application/gzip;base64,H4sIAEa0GmsC/12MSwrDIBQArxJcd+Hzk5hephg/IE1i8bMqvXuNBGO7nBmYN7JuNRHdBxC3AcXs0kU6B5mc3wvPlLJDlZqOTkWjR8xK/aun\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1750,
-            "title": "LCIO: write the energy of calorimeter hits without MC contributions",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1750",
-            "author": "mattleblanc",
-            "mergedAt": "2026-12-10",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- DDG4/LCIO: `SimCalorimeterHit`s from hits without MC contributions now carry their energy (they were written with energy 0).\nENDRELEASENOTES\n\nSplit out of #1744, this one should get merged first.\n\nThe LCIO conversion never sets a hit's energy directly: LCIO sums it from the `addMCParticleContribution` calls, so a hit with no contributions ends up with energy 0.\n\nThe existing calorimeter actions always add contributions, so nothing changes for them, but calibration hits have no contributions by default. Now a hit without contributions gets `setEnergy(energyDeposit)`.\n\nEDM4hep and ROOT output need no fix as they were already correct.",
-            "diff": {
-                "additions": 3,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "DDG4/lcio/LCIOConversions.cpp"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "copilot-pull-request-reviewer",
-                    "state": "COMMENTED",
-                    "body": "<!-- ccr-overview-v2 -->\n\n### \ud83d\udfe2 Approval recommended\n\nNo active review issues are reported for the change preserving energy in calorimeter hits without MC contributions.\n\n**No open issues** \ud83c\udf89\n\n<details>\n<summary><strong>What changed in this PR</strong></summary>\n\nFixes DDG4\u2019s LCIO output so calorime\u2026"
-                }
-            ],
-            "reviews_total": 10
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1746,
-            "title": "Use C++17 features in the BitFieldCoder",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1746",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-10",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- BitFieldCoder: use C++17 features. Lookups by name take a `std::string_view`, so no temporary `std::string` is created for literals, and the description is parsed with `std::string_view` and `std::from_chars`. Add `constexpr` and `noexcept`, and remove the defaulted special members (there was no move assignment, so moves were copies).\n- BitFieldCoder: invalid numbers in the description now throw instead of being parsed silently as something else, for example `a:1:x` was accepted as a field of width 0 and `a:3x` as width 3.\n- Deprecate `StringTokenizer`, which is no longer used.\n\nENDRELEASENOTES\n\nThe output of `fieldDescription()`, `valueString()` and the parsing of valid descriptions (including whitespace, a leading `+` and empty tokens) don't change. Files written with\u2026",
-            "diff": {
-                "additions": 156,
-                "deletions": 177,
-                "files": 3
-            },
-            "files": [
-                "DDCore/include/DDSegmentation/BitFieldCoder.h",
-                "DDCore/src/segmentations/BitFieldCoder.cpp",
-                "DDTest/src/test_bitfieldcoder.cc"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200714 files\u2004\u2003\u2007\u2008\u200714 suites\u2004\u2003\u200222h 8m 34s \u23f1\ufe0f\n\u2007\u2008387 tests\u2003\u2007\u2008383 \u2705\u20030 \ud83d\udca4\u20034 \u274c\n2\u2008395 runs\u200a\u20032\u2008383 \u2705\u20035 \ud83d\udca4\u20037 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/148541115405).\n\nResults for commit dbe659f0.\n\n[test-results]:data:application/gzip;base64,H4\u2026"
-                },
-                {
-                    "author": "andresailer",
-                    "body": "There are now conflicts in this PR"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "PandoraPFAOrg",
-            "repo": "LCContent",
-            "num": 54,
-            "title": "Update CI workflows to latest versions",
-            "url": "https://github.com/PandoraPFAOrg/LCContent/pull/54",
-            "author": "tmadlener",
-            "mergedAt": "2026-12-10",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "",
-            "diff": {
-                "additions": 16,
-                "deletions": 14,
-                "files": 2
-            },
-            "files": [
-                ".github/workflows/downstream-build.yaml",
-                ".github/workflows/key4hep-build.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
         }
     ]
 }
