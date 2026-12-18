@@ -59,6 +59,7 @@ Prioritise in this order:
 - If every PR from a given repository is excluded, that repository must be omitted from
   the Summary entirely — no bullet, no heading, no mention. It will be represented only
   through its individual entries in the Omitted section.
+- Order bullets by descending importance, following the Include priority order: breaking changes / API modifications first, then significant new features, then bug fixes.
 - One bullet per pull request. Exception: if a PR is a minor direct follow-up to
   another PR already included (e.g. a thread-safety fix that completes the previous
   PR's work), reference it as "(see also **org/repo#N**)" at the end of the parent

@@ -2,8 +2,9 @@ name: generate weekly PR summary
 
 on:
   schedule:
-    # Runs daily at 07:00 UTC (~8am CET / 9am CEST), one hour after the merged PR fetch
-    - cron: '0 1 * * *'
+    # Runs Mon–Sat at 01:00 UTC for daily freshness; Sunday at 21:00 UTC for the weekly email snapshot
+    - cron: '0 1 * * 1-6'
+    - cron: '0 21 * * 0'
   workflow_dispatch:
 
 jobs:
@@ -22,8 +23,8 @@ jobs:
       - name: Generate summary
         run: |
           EXTRA=""
-          # Save snapshot only on Monday scheduled runs
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date +%u)" = "1" ]; then EXTRA="--scheduled"; fi
+          # Save snapshot on the Sunday evening scheduled run (21:00 UTC, day-of-week = 0)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date +%u)" = "0" ]; then EXTRA="--scheduled"; fi
           python3 assets/scripts/generate_summary.py $EXTRA
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
