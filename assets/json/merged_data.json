@@ -1,6 +1,115 @@
 {
-    "updated_at": "2026-12-18T11:54:09Z",
+    "updated_at": "2026-12-19T11:21:36Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 236,
+            "title": "A simulation that finished is kept when its study is interrupted",
+            "url": "https://github.com/key4hep/k4Opt/pull/236",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-18",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Part of #103: the finished simulations of trials that did not end. The shared catalogue stays open.\n\nA simulation or reconstruction that has finished is no longer run again because its study stopped afterwards. Until now a stage could be reused only through its candidate's `summary.json`, which is written when the whole candidate ends.\n\n```console\n$ k4opt optimize studies/example.yaml --resume --output runs/example\n  \u2714 Found 12 completed stages from interrupted trials\n```\n\n- **`--resume` finds them by itself**, at every level of a nested study.\n- **`--reuse DIR` finds them too**, for example to repeat a study after correcting an evaluator.\n- **A trial whose evaluator or job is lost is evaluated again without simulating again**, within the same session.\n- No new options, and nothing to conf\u2026",
+            "diff": {
+                "additions": 1743,
+                "deletions": 63,
+                "files": 21
+            },
+            "files": [
+                "docs/concepts/reuse.md",
+                "docs/contributing/architecture.md",
+                "docs/guides/large-studies.md",
+                "docs/reference/outputs.md",
+                "k4opt/execution/_attempts.py",
+                "k4opt/execution/_baseline.py",
+                "k4opt/execution/_drive.py",
+                "k4opt/execution/_kept.py",
+                "k4opt/execution/_publish.py",
+                "k4opt/execution/_reuse.py",
+                "k4opt/execution/_session.py",
+                "k4opt/optimization/_run.py",
+                "k4opt/optimization/_tree.py",
+                "k4opt/record/read.py",
+                "k4opt/software/readiness.py",
+                "tests/integration/optimization/test_optimize_cld.py",
+                "tests/unit/execution/session/test_kept_stages.py",
+                "tests/unit/execution/test_task_boundaries.py",
+                "tests/unit/optimization/test_batch_studies.py",
+                "tests/unit/optimization/test_recovery.py",
+                "tests/unit/software/test_readiness.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 235,
+            "title": "k4opt init: start a workspace of one's own",
+            "url": "https://github.com/key4hep/k4Opt/pull/235",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-18",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Closes #196.\n\nUntil now, starting a study of one's own meant copying `examples/workspace` from a checkout and deleting most of it. `k4opt init` writes a small workspace that runs as it is:\n\n```console\n$ k4opt init my-study\n\n  \u2714 Created workspace my-study\n\n    problems/example.yaml       Detector and parameters\n    studies/example.yaml        Optimization study\n    evaluators/example.py       Physics measurements\n\n  Inspect your study\n\n    cd my-study\n    k4opt explain studies/example.yaml\n\n  Run with Key4hep\n\n    k4opt optimize studies/example.yaml --workers 2 --output runs/example\n    k4opt study show runs/example\n```\n\n- **The files are written for a first study.** Two cell sizes of the CLD ECAL, 50 photons each, and a short evaluator that compares the measured direction of a photon with \u2026",
+            "diff": {
+                "additions": 1063,
+                "deletions": 42,
+                "files": 18
+            },
+            "files": [
+                ".github/workflows/ci.yml",
+                "README.md",
+                "docs/concepts/evaluators.md",
+                "docs/contributing/architecture.md",
+                "docs/getting-started/adapt.md",
+                "docs/getting-started/index.md",
+                "docs/reference/cli.md",
+                "docs/reference/workspaces.md",
+                "k4opt/cli.py",
+                "k4opt/init/__init__.py",
+                "k4opt/init/cli.py",
+                "k4opt/init/template/evaluator.py.txt",
+                "k4opt/init/template/problem.yaml",
+                "k4opt/init/template/study.yaml",
+                "pyproject.toml",
+                "tests/integration/docs/test_getting_started.py",
+                "tests/unit/init/test_init.py",
+                "tests/unit/test_components.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "fcc-tutorials",
+            "num": 223,
+            "title": "Event generation: fixing flags on pythia.py",
+            "url": "https://github.com/HEP-FCC/fcc-tutorials/pull/223",
+            "author": "michmx",
+            "mergedAt": "2026-12-18",
+            "mergedBy": "michmx",
+            "labels": [],
+            "body": "A quick fix to replace outdated flags on the pythia.py example.\r\n\r\nPart of the fixes suggested on #211",
+            "diff": {
+                "additions": 6,
+                "deletions": 6,
+                "files": 1
+            },
+            "files": [
+                "2-gen-and-fastsim/2-1-event-generation/README.md"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "AIDASoft",
             "repo": "DD4hep",
@@ -1207,9 +1316,13 @@
                 {
                     "author": "jmcarcell",
                     "body": "Ok, merging"
+                },
+                {
+                    "author": "k4bench-bot",
+                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-15..2026-12-17 -->\n<!-- k4bench-blame-facts:ecb6817699c61ad0 -->\n<!-- k4bench-blame-cumulative:v2 eNrNnV1v2lgURf8Lz2EEO1WUPjYkM0Rqp5mQadWpKsuQqwQFbGRD2v77cUtD-DBgSjjrvEQKD9mbs699gy9b6_PnWuvteZQqemy8rh3Vvp2eRCev6mHwun7X6zVP6uloXLw8Oo1CiP7rdqPQG75uFq8kaXSZJ\u2026"
                 }
             ],
-            "comments_total": 6,
+            "comments_total": 7,
             "reviews": [
                 {
                     "author": "key4hep-detective",
@@ -3096,52 +3209,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4RecCalorimeter",
-            "num": 305,
-            "title": "createTopoCluster: Reduce use of maps.  Some clean up.",
-            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/305",
-            "author": "scott-snyder",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "scott-snyder",
-            "labels": [],
-            "body": "Reduce the use of std::unordered_map in CaloTopoClusterFCCee.\nIn the end, doesn't make much difference in runtime. but reduces memory requirements by about 200MB.\n\nBEGINRELEASENOTES\n- Reduced memory required for topo clustering.\nENDRELEASENOTES",
-            "diff": {
-                "additions": 291,
-                "deletions": 172,
-                "files": 2
-            },
-            "files": [
-                "RecFCCeeCalorimeter/src/components/CaloTopoClusterFCCee.cpp",
-                "RecFCCeeCalorimeter/src/components/CaloTopoClusterFCCee.h"
-            ],
-            "comments": [
-                {
-                    "author": "scott-snyder",
-                    "body": "Verified that ALLEGRO reconstruction results are unchanged."
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "Hi @scott-snyder \r\nthe PR looks good to me. I am wondering if we need the deduplication code (clusterMembers, dstMembers). Aren't the cells assigned to only one cluster by the algorithm as it is implemented?"
-                },
-                {
-                    "author": "scott-snyder",
-                    "body": "> Hi @scott-snyder the PR looks good to me. I am wondering if we need the deduplication code (clusterMembers, dstMembers). Aren't the cells assigned to only one cluster by the algorithm as it is implemented?\r\n\r\nVery good point; thanks.  Indeed, I think you're right; by construction, there shouldn't \u2026"
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "Hi @scott-snyder , very good. I just have some suggestions on updating the documentation of the class since it remained a bit ouf of sync with your modifications, and to fix also a few typos somewhere else."
-                },
-                {
-                    "author": "scott-snyder",
-                    "body": "Thanks for the fixes!"
-                }
-            ],
-            "comments_total": 5,
-            "reviews": [],
-            "reviews_total": 24
-        },
-        {
-            "org": "key4hep",
             "repo": "k4Bench",
             "num": 316,
             "title": "perf(report): read a retired series only as its successor's history",
@@ -3574,387 +3641,6 @@
             "comments_total": 0,
             "reviews": [],
             "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "ALLEGRO",
-            "num": 73,
-            "title": "Cosmetic changes to material scan plots",
-            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/73",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "Use different colours for different materials.\nAlso implement G4-based material scan (slower) for comparison to TGeo-based one",
-            "diff": {
-                "additions": 255,
-                "deletions": 6,
-                "files": 5
-            },
-            "files": [
-                "geometry/README.md",
-                "geometry/material_plot_vs_theta.py",
-                "geometry/material_scan.py",
-                "geometry/material_scan_g4.py",
-                "utils/run_all_chain.sh"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Hi @giovannimarchiori,\n\nI think this is an upstream DD4hep bug: MaterialManager does not relocate the navigator after a very short step, so the scan gets stuck in the drift-chamber gas. With the fix in [DD4hep#1753](https://github.com/AIDASoft/DD4hep/pull/1753), your material_scan.py --dchBuildLayer\u2026"
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "Hi @jbeirer \n\ngood to know! I will leave the PR dormant till https://github.com/AIDASoft/DD4hep/pull/1753 is merged, then will update the scripts to avoid the DCH workaround and keep the PR for the cosmetic changes."
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "Thanks @jbeirer \nnow that your PR is merged I removed the buildLayers workaround"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "ALLEGRO",
-            "num": 77,
-            "title": "Add LAr drift velocity and drift time plots to barrel geometry notebook",
-            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/77",
-            "author": "gartrog",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "Adds a two-panel figure to `geometry/Barrel geometry calculations.ipynb`, right after the existing gap-thickness plot:\n\n- **Electron drift velocity in LAr** from the Walkowiak parametrization (NIM A 449, 2000), vs electric field;\n- **Drift time in ALLEGRO vs LAr gap thickness** for HV = 1.0, 1.5, 2.0, 2.5 kV, reusing `geo.gap_thickness(r)` from the geometry computed above (gap 1.25\u20132.42 mm), with the layers overlay (alternating gray bands + \"Layers\" secondary x-axis) copied from `plot_gap_thickness`.\n\nStyle follows the existing plots: opencolors palette (`cyan[5]`, `red/orange/green/violet[6]`, `gray[1]` bands), default rcParams font sizes, `lw=3`, hidden top/right spines, grid on the velocity panel only, no titles.\n\nThe jupytext `.py` pair was synced with `jupytext --sync`.\n\nNotebook exec\u2026",
-            "diff": {
-                "additions": 221,
-                "deletions": 0,
-                "files": 2
-            },
-            "files": [
-                "geometry/Barrel geometry calculations.ipynb",
-                "geometry/Barrel geometry calculations.py"
-            ],
-            "comments": [
-                {
-                    "author": "gartrog",
-                    "body": "<img width=\"1011\" height=\"442\" alt=\"Screenshot_20261211_165655\" src=\"https://github.com/user-attachments/assets/ab23cea5-f447-40f6-acfc-aa34a3c2822a\" />"
-                },
-                {
-                    "author": "giovannimarchiori",
-                    "body": "nice! the test fails because an old gcc version is searched for, I am opening a PR to fix that, then I will restart the CI tests"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4geo",
-            "num": 700,
-            "title": "Fix overlinking of k4geo, k4geoG4 and detectorCommon",
-            "url": "https://github.com/key4hep/k4geo/pull/700",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Fix overlinking: `detectorCommon` no longer links to DDG4 (it did not use it, remove unused DDG4 and Geant4 includes) and links to CLHEP instead, which is the only thing it needs. `k4geo` no longer links to `detectorCommon` (only the header-only `WireTracker_info.h` is used) and therefore it does not depend on Geant4 anymore. `k4geoG4` no longer links to `DDRec` and `detectorCommon`, which were unused.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 10,
-                "files": 3
-            },
-            "files": [
-                "CMakeLists.txt",
-                "detectorCommon/CMakeLists.txt",
-                "detectorCommon/src/DetUtils_k4geo.cpp"
-            ],
-            "comments": [
-                {
-                    "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-11..2026-12-12 -->\n<!-- k4bench-blame-facts:5db5e5089ca37b26 -->\n<!-- k4bench-blame-cumulative:v2 eNrNnW1v2zYURv_K4M_xYDtdkHyMZbcKlixebKRYi4KgFM4RLJGCKDnNvy8dpYnlaBsWP9ZDoOiL0eKee67IkNRl-vVr7_zycvrp5lqYkVgPhr2j3vfTE3Hyoa_Ss_4yjocnfZOX7uP8VCglvkSRUHF2tvmLk\u2026"
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "This report seems wrong, it's likely a bug fixed in ROOT."
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [
-                {
-                    "author": "key4hep-detective",
-                    "state": "COMMENTED",
-                    "body": "### AI review\n\n**Minor issues found**\n\nThe nightly configure failure came from a DNS error in the existing optional beam-pipe CAD download. With the download disabled, the build and install passed without compiler warnings, both CLIC tests passed, the SiD test passed on retry, and a downstream progr\u2026"
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "fcc-tutorials",
-            "num": 209,
-            "title": "Improve FCCAnalyses introduction and rework Higgs analysis",
-            "url": "https://github.com/HEP-FCC/fcc-tutorials/pull/209",
-            "author": "bndikt",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "michmx",
-            "labels": [],
-            "body": "Introduces a more complete introduction to FCCAnalyses and updates the Higgs analysis to follow the 2026 BNL-CERN School exercises, with recoil and flavour-tagging workflows. \r\n\r\nTested full suite of examples on lxplus.",
-            "diff": {
-                "additions": 1108,
-                "deletions": 1470,
-                "files": 14
-            },
-            "files": [
-                "3-analysis/3-1-higgs-analysis/README.md",
-                "3-analysis/3-1-higgs-analysis/analysis.py",
-                "3-analysis/3-1-higgs-analysis/doPlots.py",
-                "3-analysis/3-1-higgs-analysis/finalSel.py",
-                "3-analysis/3-1-higgs-analysis/functions.h",
-                "3-analysis/3-1-higgs-analysis/histmaker_flavor.py",
-                "3-analysis/3-1-higgs-analysis/histmaker_recoil.py",
-                "3-analysis/3-1-higgs-analysis/plots.py",
-                "3-analysis/3-1-higgs-analysis/plots_flavor.py",
-                "3-analysis/3-1-higgs-analysis/plots_recoil.py",
-                "3-analysis/3-1-higgs-analysis/plots_ttmm.py",
-                "3-analysis/3-1-higgs-analysis/selection_flavor.py",
-                "3-analysis/3-1-higgs-analysis/treemaker_flavor.py",
-                "3-analysis/README.md"
-            ],
-            "comments": [
-                {
-                    "author": "michmx",
-                    "body": "This PR has been open for a while. I am ok with the modifications if there are no other comments."
-                },
-                {
-                    "author": "kjvbrt",
-                    "body": "Also a look from @jeyserma might be nice :)"
-                },
-                {
-                    "author": "jeyserma",
-                    "body": "Looks very nice; thank you for this work! I don't have too many comments, except that the integrated luminosity at the ZH threshold is 10.8 ab-1, not 10.6, as I can see in a few files."
-                },
-                {
-                    "author": "michmx",
-                    "body": "This has been open for enough time (sorry for the delay!). Let's merge this one and fix the 10.6 --> 10.8 ab-1 in a parallel one (to prevent messing up with Benedikt branch)."
-                },
-                {
-                    "author": "bndikt",
-                    "body": "Thanks @michmx,\nsorry for not having fixed the lumi yet - that's my bad."
-                }
-            ],
-            "comments_total": 5,
-            "reviews": [],
-            "reviews_total": 4
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 603,
-            "title": "Mount CVMFS inside the benchmark container (#602)",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/603",
-            "author": "bndikt",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "bndikt",
-            "labels": [],
-            "body": "The benchmark stopped before Docker started because the runner-side CVMFS action hit an Ubuntu package download error. Switch to the Key4hep `alma9-cvmfs:latest` image and run `/mount.sh` inside the container, following the Key4hep CI setup. This removes the runner-side CVMFS action and bind mount.",
-            "diff": {
-                "additions": 24,
-                "deletions": 17,
-                "files": 3
-            },
-            "files": [
-                ".github/workflows/bench.yml",
-                ".github/workflows/docs.yml",
-                ".github/workflows/format.yml"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "If the only thing this workflow does is to save some files after ctest we do the same for other repos in the \"regular\" build workflows, see https://github.com/key4hep/key4hep-actions/blob/main/key4hep-build/action.yml#L169, I'm not sure if we the parsing, that would have to be checked."
-                },
-                {
-                    "author": "kjvbrt",
-                    "body": "> If the only thing this workflow does is to save some files after ctest we do the same for other repos in the \"regular\" build workflows, see https://github.com/key4hep/key4hep-actions/blob/main/key4hep-build/action.yml#L169, I'm not sure if we the parsing, that would have to be checked.\n\nHi, we wou\u2026"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 606,
-            "title": "Mount CVMFS inside the documentation container",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/606",
-            "author": "bndikt",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "kjvbrt",
-            "labels": [],
-            "body": "Mount CVMFS inside the Key4hep container, matching Benchmark #602.",
-            "diff": {
-                "additions": 6,
-                "deletions": 4,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/docs.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "kjvbrt",
-                    "state": "APPROVED",
-                    "body": "Thanks :)"
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 607,
-            "title": "Compare clang-format against the workflow event base",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/607",
-            "author": "bndikt",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "kjvbrt",
-            "labels": [],
-            "body": "Compare against the PR target or the branch tip before a push, so formatting checks work on both master and dev.",
-            "diff": {
-                "additions": 14,
-                "deletions": 9,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/format.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "kjvbrt",
-                    "state": "APPROVED",
-                    "body": "Thanks :)"
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 604,
-            "title": "ci: build and deploy man pages and docs for dev branch",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/604",
-            "author": "ShreyasBakare",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "kjvbrt",
-            "labels": [],
-            "body": "Trigger the man and docs jobs on pushes to dev in addition to master. Deployment destination is dynamic:\n  master -> man/latest, doc/latest\n  dev    -> man/dev, doc/dev",
-            "diff": {
-                "additions": 3,
-                "deletions": 2,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/docs.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "kjvbrt",
-                    "state": "APPROVED",
-                    "body": "Thanks :)"
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "ALLEGRO",
-            "num": 79,
-            "title": "CI: update the Key4hep build workflow to the current template",
-            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/79",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "Copy of https://github.com/key4hep/key4hep-actions/blob/main/workflows/key4hep-build.yaml, which this repository does not receive automatically: the nightly ubuntu24 build is replaced by ubuntu26 (the ubuntu24 image no longer mounts CVMFS: /usr/sbin/automount is missing), a nightly alma10 build is added, and a failure of the release build (main needs a newer FCC-config and k4geo than the Key4hep release) no longer fails the workflow.",
-            "diff": {
-                "additions": 4,
-                "deletions": 4,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/key4hep-build.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "ALLEGRO",
-            "num": 78,
-            "title": "Fix notebook CI: use the gcc16 nightly view",
-            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/78",
-            "author": "giovannimarchiori",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "giovannimarchiori",
-            "labels": [],
-            "body": "The devkey-head LCG nightly views for el9 are now only built with gcc16: the gcc14 view used by run-notebooks.yaml no longer exists, so the job fails at the setup (e.g. in #77).",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/run-notebooks.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1752,
-            "title": "DDG4: propagate EOF for edm4hep input also in multi-threading mode",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1752",
-            "author": "andresailer",
-            "mergedAt": "2026-12-11",
-            "mergedBy": "andresailer",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\r\n- DDG4: gracefully handle `-N -1` for edm4hep and LCIO input and in multithreading. fixes #1738\r\n\r\nENDRELEASENOTES\r\n\r\nThis goes in after the tag",
-            "diff": {
-                "additions": 40,
-                "deletions": 4,
-                "files": 6
-            },
-            "files": [
-                "DDG4/edm4hep/EDM4hepFileReader.cpp",
-                "DDG4/lcio/LCIOFileReader.cpp",
-                "DDG4/python/DDSim/DD4hepSimulation.py",
-                "DDG4/src/Geant4Exec.cpp",
-                "DDG4/src/Geant4InputAction.cpp",
-                "DDTest/src/test_EventReaders.cc"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200717 files\u2004\u2003\u2007\u2008\u200717 suites\u2004\u2003\u20021d 1h 1m 20s \u23f1\ufe0f\n\u2007\u2008388 tests\u2003\u2007\u2008384 \u2705\u20030 \ud83d\udca4\u20034 \u274c\n3\u2008086 runs\u200a\u20033\u2008079 \u2705\u20033 \ud83d\udca4\u20034 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/149297828004).\n\nResults for commit a33fe783.\n\n[test-results]:data:application/gzip;base64,\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 2
         }
     ]
 }
