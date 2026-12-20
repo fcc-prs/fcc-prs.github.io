@@ -1,6 +1,1036 @@
 {
-    "updated_at": "2026-12-19T11:21:36Z",
+    "updated_at": "2026-12-20T11:30:31Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 265,
+            "title": "Studio draws the trials as lines through every parameter and objective",
+            "url": "https://github.com/key4hep/k4Opt/pull/265",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-20",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Studio can now draw the trials of a study as lines, each through an axis for every parameter and objective. Two tabs above the figure choose between this view and the scatter plot. A study has it if it has at least three such axes.\n\n- **Dragging along an axis keeps a range of it**, in the lines, the marks of the scatter plot, the table and the count alike. A range can be moved, at its ends as well, and a click beside it takes it away. The choices of a categorical parameter are clicked on and off. It is the same filter as that of **+ Cut**, so all of it can be done without a pointer, too.\n- **The lines are colored by the first objective**, the end the study asks for the strongest, as in `parallel_figure`. Another quantity or the outcome can be chosen. The Pareto front has wider lines.\n- **A\u2026",
+            "diff": {
+                "additions": 5091,
+                "deletions": 159,
+                "files": 23
+            },
+            "files": [
+                "docs/contributing/studio.md",
+                "docs/guides/inspect-results.md",
+                "studio/README.md",
+                "studio/e2e/studio.spec.ts",
+                "studio/src/components/Axes.tsx",
+                "studio/src/components/Cuts.tsx",
+                "studio/src/components/Explorer.tsx",
+                "studio/src/components/FigurePanel.tsx",
+                "studio/src/components/Icon.tsx",
+                "studio/src/components/Page.tsx",
+                "studio/src/components/StudyView.tsx",
+                "studio/src/figure/ParallelPlot.tsx",
+                "studio/src/figure/Plot.tsx",
+                "studio/src/figure/draw.ts",
+                "studio/src/figure/figure.ts",
+                "studio/src/figure/parallel.ts",
+                "studio/src/figure/parallelImage.ts",
+                "studio/src/styles/app.css",
+                "studio/src/useMenu.ts",
+                "studio/tests/fixtures/grid.json",
+                "studio/tests/parallel.json",
+                "studio/tests/parallel.test.ts",
+                "tests/unit/visualization/test_studio.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "iLCSoft",
+            "repo": "DDMarlinPandora",
+            "num": 42,
+            "title": "[CI] Update to latest version of key4hep workflows",
+            "url": "https://github.com/iLCSoft/DDMarlinPandora/pull/42",
+            "author": "tmadlener",
+            "mergedAt": "2026-12-20",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Update key4hep workflows to latest versions\nENDRELEASENOTES",
+            "diff": {
+                "additions": 12,
+                "deletions": 12,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/key4hep.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4geo",
+            "num": 712,
+            "title": "fix: overlap in nozzle cutout (MAIA, MuColl, MUSIC)",
+            "url": "https://github.com/key4hep/k4geo/pull/712",
+            "author": "madbaron",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jmcarcell",
+            "labels": [
+                "MAIA"
+            ],
+            "body": "To ease the review process, please consider the following before opening a pull request:\n- [x] the code is sufficiently well documented (e.g. inline comments)\n- [ ] the relevant README(s) were updated. See e.g. https://github.com/key4hep/k4geo/blob/main/detector/calorimeter/README.md or https://github.com/key4hep/k4geo/blob/main/FCCee/IDEA/compact/README.md\n- [ ] the code is covered by tests. See https://github.com/key4hep/k4geo/blob/main/test/CMakeLists.txt\n- [x] the PR source branch has been rebased (`--ff-only`) to `k4geo/main`\n- [x] the PR does not contain any additions or modifications that do not belong to it\n- [x] The release notes below contain a succinct and comprehensive description of the changes that are sufficiently self-explanatory\n\nIf you are modifying detector dimensions or\u2026",
+            "diff": {
+                "additions": 38,
+                "deletions": 9,
+                "files": 2
+            },
+            "files": [
+                "MuColl/MAIA/compact/MAIA_v0/HCalEndcap_o1_v01_01.xml",
+                "detector/calorimeter/GenericCalEndcap_o1_v01_geo.cpp"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "I'll trigger it again just in case but if you're happy then we can merge, this also flags issues that are better for other PRs"
+                },
+                {
+                    "author": "madbaron",
+                    "body": "> I'll trigger it again just in case but if you're happy then we can merge, this also flags issues that are better for other PRs\n\nYes, I think I'd be happy to merge this one and then do a dedicated one to fix the new and pre-existing overlaps in MUSIC"
+                }
+            ],
+            "comments_total": 2,
+            "reviews": [
+                {
+                    "author": "key4hep-detective",
+                    "state": "COMMENTED",
+                    "body": "### AI review\n\n**Significant issues found**\n\nThe shared cutout change needs matching compact geometry updates before merge. It enlarges an existing overlap in the active MuSIC v3 yoke and introduces a smaller overlap at the front of several yoke envelopes.\n\nThe nightly build and all 62 tests passed.\u2026"
+                },
+                {
+                    "author": "key4hep-detective",
+                    "state": "COMMENTED",
+                    "body": "### AI review\n\n**Minor issues found**\n\nThe nightly build completed without compiler warnings, and all 62 tests passed. Focused Geant4 checks against the base and PR geometries confirmed the MAIA nozzle fix and found residual Yoke containment problems in MuColl_v1 and MuSIC_v2/v3.\n\nBuilt and tested c\u2026"
+                }
+            ],
+            "reviews_total": 5
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 999,
+            "title": "Bump peter-evans/create-pull-request from 8.1.3 to 8.1.4",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/999",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jmcarcell",
+            "labels": [
+                "dependencies",
+                "github_actions"
+            ],
+            "body": "Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.3 to 8.1.4.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/peter-evans/create-pull-request/releases\">peter-evans/create-pull-request's releases</a>.</em></p>\n<blockquote>\n<h2>Create Pull Request v8.1.4</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>ci: harden update-major-version workflow inputs by <a href=\"https://github.com/peter-evans\"><code>@\u200bpeter-evans</code></a> in <a href=\"https://redirect.github.com/peter-evans/create-pull-request/pull/4535\">peter-evans/create-pull-request#4535</a></li>\n<li>build(deps-dev): bump prettier from 3.9.10 to 3.10.1 in the npm group by <a href=\"https://github.com/dependabot\"><code>@\u200bdependabot</code></a>[bot] in <a href=\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/new-versions.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4ActsTracking",
+            "num": 170,
+            "title": "Split telescope tracking out of CKFTrackingAlg into TelescopeCKFTrackingAlg",
+            "url": "https://github.com/key4hep/k4ActsTracking/pull/170",
+            "author": "madbaron",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "(Putting this and its soon-to-be-stacked sibling in before I fully forget what I was doing in June. We can merge after the other CLD/MAIA PRs have been handled)\n\nThe straight-line telescope seeding for field-free planar geometries (LUXE) lived in CKFTrackingAlg behind SeedingMode=\"Telescope\", next to ~55 cylindrical seed-finder properties that do not apply to it. Move it to a dedicated TelescopeCKFTrackingAlg with the same inputs and outputs, sharing the CKF through CKFRunner like CKFTrackingFromSeedsAlg does.\n\n- The new algorithm only carries the options that make sense for a telescope; the Telescope_ prefix is dropped (Telescope_ReferenceZ -> ReferenceZ, ...).\n- Its seed space points keep just the position and source link, so the cylindrical (rho, z) variance computation is no longer don\u2026",
+            "diff": {
+                "additions": 959,
+                "deletions": 597,
+                "files": 8
+            },
+            "files": [
+                "README.md",
+                "k4ActsTracking/CMakeLists.txt",
+                "k4ActsTracking/include/k4ActsTracking/CKFRunner.hxx",
+                "k4ActsTracking/src/CKFRunner.cpp",
+                "k4ActsTracking/src/components/CKFTrackingAlg.cpp",
+                "k4ActsTracking/src/components/TelescopeCKFTrackingAlg.cpp",
+                "test/options/LUXE_CKFTracking.py",
+                "test/options/_ckf_helpers.py"
+            ],
+            "comments": [
+                {
+                    "author": "madbaron",
+                    "body": "> Haven't looked at the code yet, but I like the approach. While we are at it, I think we could also use this as another step towards compile-time and memory usage reduction. The `CKFRunner` code lives entirely in a header at the moment, so with this PR it will have to get built twice, before the li\u2026"
+                },
+                {
+                    "author": "madbaron",
+                    "body": "> We can obviously do this the \"proper\" way, but I think we could also just drop it directly here. I don't think we have that many users that a proper deprecation is necessary(?)\n\nI blew it up"
+                },
+                {
+                    "author": "tmadlener",
+                    "body": "Unless people complain, I will merge this still in 2026."
+                }
+            ],
+            "comments_total": 3,
+            "reviews": [
+                {
+                    "author": "tmadlener",
+                    "state": "COMMENTED",
+                    "body": "Haven't looked at the code yet, but I like the approach. While we are at it, I think we could also use this as another step towards compile-time and memory usage reduction. The `CKFRunner` code lives entirely in a header at the moment, so with this PR it will have to get built twice, before the link\u2026"
+                },
+                {
+                    "author": "tmadlener",
+                    "state": "COMMENTED",
+                    "body": "For my understanding: This does not yet change any of the seeding, right? It's literally just splitting things apart.\n\n> - Deprecate `CKFTrackingAlg.SeedingMode` and the `Telescope_*` options: `SeedingMode=\"Telescope\"` now fails at initialisation with a pointer to `TelescopeCKFTrackingAlg`. They wil\u2026"
+                }
+            ],
+            "reviews_total": 7
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Bench",
+            "num": 342,
+            "title": "chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4",
+            "url": "https://github.com/key4hep/k4Bench/pull/342",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "github_actions"
+            ],
+            "body": "Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.3 to 8.1.4.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/peter-evans/create-pull-request/releases\">peter-evans/create-pull-request's releases</a>.</em></p>\n<blockquote>\n<h2>Create Pull Request v8.1.4</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>ci: harden update-major-version workflow inputs by <a href=\"https://github.com/peter-evans\"><code>@\u200bpeter-evans</code></a> in <a href=\"https://redirect.github.com/peter-evans/create-pull-request/pull/4535\">peter-evans/create-pull-request#4535</a></li>\n<li>build(deps-dev): bump prettier from 3.9.10 to 3.10.1 in the npm group by <a href=\"https://github.com/dependabot\"><code>@\u200bdependabot</code></a>[bot] in <a href=\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/detector-bump.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Bench",
+            "num": 343,
+            "title": "chore(deps): update pymdown-extensions requirement from >=13.1.2 to >=14.0",
+            "url": "https://github.com/key4hep/k4Bench/pull/343",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Updates the requirements on [pymdown-extensions](https://github.com/facelessuser/pymdown-extensions) to permit the latest version.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/facelessuser/pymdown-extensions/releases\">pymdown-extensions's releases</a>.</em></p>\n<blockquote>\n<h2>14.0</h2>\n<ul>\n<li><strong>BREAK</strong>: BetterEm, Caret, Tilde, Mark: When CommonMark punctuation rules are enabled, escaped punctuation is now\ntreated as punctuation, as it is in CommonMark (e.g. <code>**a\\-**b</code> is no longer bold). Escaping punctuation is no\nlonger a way around the rules; disable <code>punctuation</code> instead.</li>\n<li><strong>NEW</strong>: Caret, Tilde: <code>punctuation</code> now defaults to <code>None</code>, which enables CommonMark pun\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "docs/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 264,
+            "title": "Studio keeps the trials that match cuts and outcomes, alike in figure, table and count",
+            "url": "https://github.com/key4hep/k4Opt/pull/264",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A reader of a study can now ask which of its trials match: a range of any objective or parameter, or some of the choices of a categorical one. The figure, the table and the count always agree on the answer.\n\nOn the published `cld-ecal-pi0-reco`, \"\u03c0\u2070 photons resolved \u2265 0.5\" and \"Readout channels \u2264 150 M\" leave 2 of 30 trials, 25 and 29.\n\n- **+ Cut** opens a small form, so a cut is made with the keyboard and by touch as well. It takes `150000000`, `1.5e8` or, for a quantity without a unit, `150 M`. A cut reads exactly as it applies, never rounded.\n- **The outcomes above the figure are part of the same filter.** Until now they hid points in the figure alone, while the table kept listing them.\n- **Trials left out** stay faint in the figure and below the others in the table, or go away with \"Sh\u2026",
+            "diff": {
+                "additions": 2328,
+                "deletions": 172,
+                "files": 20
+            },
+            "files": [
+                "docs/guides/inspect-results.md",
+                "studio/README.md",
+                "studio/e2e/studio.spec.ts",
+                "studio/src/components/Cuts.tsx",
+                "studio/src/components/Explorer.tsx",
+                "studio/src/components/FigurePanel.tsx",
+                "studio/src/components/Icon.tsx",
+                "studio/src/components/Inspector.tsx",
+                "studio/src/components/StudyView.tsx",
+                "studio/src/components/TrialTable.tsx",
+                "studio/src/figure/Plot.tsx",
+                "studio/src/figure/draw.ts",
+                "studio/src/figure/figure.ts",
+                "studio/src/filter.ts",
+                "studio/src/styles/app.css",
+                "studio/tests/draw.test.ts",
+                "studio/tests/figure.test.ts",
+                "studio/tests/figures.json",
+                "studio/tests/filter.test.ts",
+                "tests/unit/visualization/test_studio.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 263,
+            "title": "Studio has the footer of the documentation",
+            "url": "https://github.com/key4hep/k4Opt/pull/263",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "k4Opt Studio gets the footer of the documentation: \"\u00a9 CERN for the benefit of the FCC project\", the author, and a link to this repository, on both of its pages.\n\n- It is a pane of blurred glass at the lower edge of the window. The trial table and the selected trial's details scroll behind it, and both still scroll to their very end. The selected row always stops above it.\n- A table wider than its panel ends above the footer instead, which would otherwise cover its horizontal scrollbar.\n- In windows of up to 1000 px, and so on phones, it is not pinned and stands at the end of the page.\n\nMerging deploys it to https://k4opt-dashboard.app.cern.ch/.\n\n## Checked\n\nLint, types, 155 unit tests, and 30 tests of the built pages in Chromium. One is new, for the footer: the panels scroll behind it to t\u2026",
+            "diff": {
+                "additions": 159,
+                "deletions": 17,
+                "files": 6
+            },
+            "files": [
+                "studio/e2e/studio.spec.ts",
+                "studio/src/components/Footer.tsx",
+                "studio/src/components/Page.tsx",
+                "studio/src/components/StudyView.tsx",
+                "studio/src/components/TrialTable.tsx",
+                "studio/src/styles/app.css"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 260,
+            "title": "build(deps): bump virtualenv from 21.17.0 to 21.18.1",
+            "url": "https://github.com/key4hep/k4Opt/pull/260",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [virtualenv](https://github.com/pypa/virtualenv) from 21.17.0 to 21.18.1.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/pypa/virtualenv/releases\">virtualenv's releases</a>.</em></p>\n<blockquote>\n<h2>21.18.1</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Bug fixes</h3>\n<ul>\n<li>Recreating an environment with <code>--symlink-app-data</code> now replaces broken links and leftover package directories instead of raising <code>FileExistsError</code> (<a href=\"https://redirect.github.com/pypa/virtualenv/pull/3835\">#3835</a>) by <a href=\"https://github.com/arod19\"><code>@\u200barod19</code></a> and <a href=\"https://github.com/gaborbernat\"><code>@\u200bgaborbernat</code></a>.</li>\n</ul>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 261,
+            "title": "build(deps-dev): bump @types/node from 24.0.0 to 26.6.12 in /studio",
+            "url": "https://github.com/key4hep/k4Opt/pull/261",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "javascript"
+            ],
+            "body": "Bumps [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node) from 24.0.0 to 26.6.12.\n<details>\n<summary>Commits</summary>\n<ul>\n<li>See full diff in <a href=\"https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=@types/node&package-manager=npm_and_yarn&previous-version=24.0.0&new-version=26.6.12)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@depen\u2026",
+            "diff": {
+                "additions": 9,
+                "deletions": 9,
+                "files": 2
+            },
+            "files": [
+                "studio/package-lock.json",
+                "studio/package.json"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 257,
+            "title": "build(deps): bump nginxinc/nginx-unprivileged from 1.30-alpine to 1.31-alpine in /studio",
+            "url": "https://github.com/key4hep/k4Opt/pull/257",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "docker"
+            ],
+            "body": "Bumps nginxinc/nginx-unprivileged from 1.30-alpine to 1.31-alpine.\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=nginxinc/nginx-unprivileged&package-manager=docker&previous-version=1.30-alpine&new-version=1.31-alpine)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n-\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "studio/Dockerfile"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 259,
+            "title": "build(deps): bump https://github.com/pre-commit/mirrors-mypy from v2.4.1 to 2.5.0",
+            "url": "https://github.com/key4hep/k4Opt/pull/259",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "pre_commit"
+            ],
+            "body": "Bumps [https://github.com/pre-commit/mirrors-mypy](https://github.com/pre-commit/mirrors-mypy) from v2.4.1 to 2.5.0.\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/pre-commit/mirrors-mypy/commit/43728187883193f21b390f1d150b9e4c032f167a\"><code>4372818</code></a> Mirror: 2.5.0</li>\n<li>See full diff in <a href=\"https://github.com/pre-commit/mirrors-mypy/compare/v2.4.1...v2.5.0\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=https://github.com/pre-commit/mirrors-mypy&package-manager=pre_commit&previous-version=v2.4.1&new-version=2.5.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compat\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".pre-commit-config.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 258,
+            "title": "build(deps): bump library/node from 24-alpine to 25-alpine in /studio",
+            "url": "https://github.com/key4hep/k4Opt/pull/258",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "docker"
+            ],
+            "body": "Bumps library/node from 24-alpine to 25-alpine.\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=library/node&package-manager=docker&previous-version=24-alpine&new-version=25-alpine)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "studio/Dockerfile"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 262,
+            "title": "build(deps): bump platformdirs from 4.14.10 to 4.15.1",
+            "url": "https://github.com/key4hep/k4Opt/pull/262",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [platformdirs](https://github.com/tox-dev/platformdirs) from 4.14.10 to 4.15.1.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/platformdirs/releases\">platformdirs's releases</a>.</em></p>\n<blockquote>\n<h2>4.15.1</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Documentation</h3>\n<ul>\n<li>Preserve Mermaid diagrams, card titles and keyword-only separators in the Markdown documentation (<a href=\"https://redirect.github.com/tox-dev/platformdirs/pull/779\">#779</a>) by <a href=\"https://github.com/gaborbernat\"><code>@\u200bgaborbernat</code></a>.</li>\n</ul>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Packaging</h3>\n<ul>\n<li>Distribution packagers can set <code>PYTHON_SBOM_DISABLE=1</code> to build wheels with\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 255,
+            "title": "k4Opt Studio replaces the Streamlit dashboard",
+            "url": "https://github.com/key4hep/k4Opt/pull/255",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "k4Opt Studio (`studio/`) is a new web interface for k4Opt: static files that show a study in the browser, without an installation or an account. It takes the place of the Streamlit dashboard at https://k4opt-dashboard.app.cern.ch/.\n\n- **The published studies** are read from where `k4opt publish` put them, https://k4opt-data.web.cern.ch, and chosen by name. A study published there is in Studio at once; this repository holds none of them. The address names the study, its snapshot and the selected trial, so a link keeps showing what it showed.\n- **Any two objectives or parameters** are drawn against each other, chosen by the titles of the axes, with uncertainties as error bars, colored by outcome or by any value; the trials of an outcome can be hidden. The figure, a sortable table and the sel\u2026",
+            "diff": {
+                "additions": 13014,
+                "deletions": 4537,
+                "files": 129
+            },
+            "files": [
+                ".codespellrc",
+                ".dockerignore",
+                ".github/actionlint.yaml",
+                ".github/dependabot.yml",
+                ".github/workflows/ci.yml",
+                ".github/workflows/dependabot-auto-merge.yml",
+                ".github/workflows/deploy-dashboard.yml",
+                ".github/workflows/studio.yml",
+                ".pre-commit-config.yaml",
+                "README.md",
+                "dashboard/Dockerfile",
+                "dashboard/app.py",
+                "dashboard/data.py",
+                "dashboard/labels.py",
+                "dashboard/requirements.txt",
+                "dashboard/studies.py",
+                "dashboard/study.py",
+                "dashboard/tables.py",
+                "dashboard/trial.py",
+                "dashboard/views/__init__.py",
+                "dashboard/views/analysis.py",
+                "dashboard/views/overview.py",
+                "dashboard/views/results.py",
+                "dashboard/views/software.py",
+                "dashboard/views/trade_offs.py",
+                "dashboard/views/trials.py",
+                "dashboard/widgets.py",
+                "docs/contributing/architecture.md",
+                "docs/contributing/dashboard.md",
+                "docs/contributing/development.md"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 254,
+            "title": "Nightly CI: the integration tests in one job, without shards",
+            "url": "https://github.com/key4hep/k4Opt/pull/254",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The integration tests ran in six shards from when a pull request waited for them. They now run at night, where no one waits, and by hand: once in the 15 days since the shards came. So they run in one job.\n\n- **The setup runs once instead of six times.** It took about 5 minutes per shard, some 40% of the runners' time, and each one is a chance to stall on CVMFS.\n- **`pytest-split` and `durations.json` go.** The recorded times were out of date: 167 minutes for tests that now take about 91, and 14 of 58 tests were missing.\n- **A run by hand can take one folder or file:** `gh workflow run ci.yml --ref <branch> -f tests=tests/integration/execution`.\n\nThe tests should take about 50 minutes, from the times of the last three nights. Nights with a slow stack took about twice as long, so the limit i\u2026",
+            "diff": {
+                "additions": 17,
+                "deletions": 80,
+                "files": 5
+            },
+            "files": [
+                ".github/workflows/ci.yml",
+                "docs/contributing/development.md",
+                "pyproject.toml",
+                "requirements.txt",
+                "tests/integration/durations.json"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 253,
+            "title": "CI: end a setup of Key4hep that stalls after 20 minutes, and show where it was",
+            "url": "https://github.com/key4hep/k4Opt/pull/253",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "In last night's run on main, one integration job said nothing for 59 minutes while it set up Key4hep, until its time limit ended it. No test had run, and the log does not say what it waited for. The unit job of #240 lost 13 minutes at the same point; the 13 other jobs of the last two nights took 1 to 6.\n\nWhile CI sets up Key4hep and k4opt, the log now lists after 5, 10 and 15 minutes what runs and what each process waits for in the kernel. After 20 minutes the setup is ended and the job fails, however long those listings take. 20 minutes is above the slowest setup that finished (16), and leaves the tests their time within the limits of the jobs (45 min for unit, 60 for integration).\n\nThis does not prevent a stall: it shows the cause of the next one.\n\n## Checked\n\n- The two scripts with shor\u2026",
+            "diff": {
+                "additions": 38,
+                "deletions": 0,
+                "files": 2
+            },
+            "files": [
+                ".github/scripts/pytest-in-key4hep.sh",
+                ".github/scripts/watch-setup.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 252,
+            "title": "Read what newer straces write of a removed file, so that a stage stays observed",
+            "url": "https://github.com/key4hep/k4Opt/pull/252",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A simulation can lose its reuse, and its candidate show \"Not rerun \u00b7 record incomplete\", only because one file it read was said to be removed.\n\nk4opt reads from strace which files a stage opened. For a descriptor whose file was removed, strace 6.12 writes `19</path>(deleted)`; k4opt knew only `19</path (deleted)>`. One such line made the whole record incomplete. Both are read now, for the file that is opened and for the directory a path starts from.\n\nIt need not be a removed file. In last night's CI run on main, a Geant4 data file on CVMFS was written so (`G4PARTICLEXS4.2/neutron/inel20_48`), probably because CVMFS refreshed its files during the job. Such a file is now an input like any other, identified by what is at its path after the run. One that is really gone, or changed since the ru\u2026",
+            "diff": {
+                "additions": 92,
+                "deletions": 14,
+                "files": 2
+            },
+            "files": [
+                "k4opt/software/observe.py",
+                "tests/unit/software/test_observe.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 251,
+            "title": "Figures of trials draw recorded uncertainties as error bars",
+            "url": "https://github.com/key4hep/k4Opt/pull/251",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "`trials_figure` and `history_figure` showed uncertainties only on hover. In a study with few events that hides what matters most: in the quickstart, the two cell sizes have angular residuals of 0.95 \u00b1 0.17 and 1.39 \u00b1 0.18 mrad.\n\nBoth figures now draw the recorded uncertainty of each objective as an error bar, in the dashboard and in notebooks alike.\n\n- **No uncertainty recorded, no bar.** Parameters have none either. An uncertainty of zero has no visible length; the hover text tells it from a missing one (`9 \u00b1 0 mm` and `5 mm`).\n- **With highlighted trials**, as in the Trade-offs tab, only those and the reference keep their bars.\n- **The step line of the Pareto front is paler.** It runs along the horizontal bars in the same color, and hid half of each.\n- **The notes below the plot** keep a\u2026",
+            "diff": {
+                "additions": 199,
+                "deletions": 22,
+                "files": 4
+            },
+            "files": [
+                "docs/reference/python-api.md",
+                "k4opt/visualization/trials.py",
+                "tests/unit/visualization/test_history.py",
+                "tests/unit/visualization/test_trials.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 240,
+            "title": "build(deps): bump urllib3 from 2.8.0 to 2.8.1 in /dashboard",
+            "url": "https://github.com/key4hep/k4Opt/pull/240",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [urllib3](https://github.com/urllib3/urllib3) from 2.8.0 to 2.8.1.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/urllib3/urllib3/releases\">urllib3's releases</a>.</em></p>\n<blockquote>\n<h2>2.8.1</h2>\n<h2>\ud83d\udc96 Support urllib3 development and maintenance</h2>\n<p>Thanks to our sponsors, we are now actively working on HTTP/2 support. Most of the funds raised so far have been spent or committed, and we need continued financial support to deliver reliable HTTP/2 support and maintain urllib3 in the long term.</p>\n<p>If you or your company rely on urllib3, please consider supporting us through <a href=\"https://github.com/sponsors/urllib3\">GitHub Sponsors</a> or <a href=\"https://opencollective.com/urllib3\">Open Collective</a>.</p>\n<p>Thank you for you\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 237,
+            "title": "build(deps): bump https://github.com/shellcheck-py/shellcheck-py from v0.11.0.1 to 0.12.0.1",
+            "url": "https://github.com/key4hep/k4Opt/pull/237",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [
+                "dependencies",
+                "pre_commit"
+            ],
+            "body": "Bumps [https://github.com/shellcheck-py/shellcheck-py](https://github.com/shellcheck-py/shellcheck-py) from v0.11.0.1 to 0.12.0.1.\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/shellcheck-py/shellcheck-py/commit/8dc88d495a00d8777322d609d3bbeb32fe16bfda\"><code>8dc88d4</code></a> v0.12.0.1</li>\n<li><a href=\"https://github.com/shellcheck-py/shellcheck-py/commit/ee136b5ae93f08eeadeb1593e228d982d8b1b52b\"><code>ee136b5</code></a> Merge pull request <a href=\"https://redirect.github.com/shellcheck-py/shellcheck-py/issues/170\">#170</a> from jetm/upgrade-0.12.0</li>\n<li><a href=\"https://github.com/shellcheck-py/shellcheck-py/commit/f2380390c398a042d566b79520a86aaf589fb68a\"><code>f238039</code></a> Upgrade to v0.12.0</li>\n<li><a href=\"https://github.com/shellcheck-py/shell\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".pre-commit-config.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 250,
+            "title": "Fix a pipe the new shellcheck refuses, and give the unit tests 45 minutes in CI",
+            "url": "https://github.com/key4hep/k4Opt/pull/250",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Two open dependency updates fail CI for reasons outside the updates themselves.\n\n- **#237 (shellcheck 0.12)** fails lint on `scripts/setup-host.sh`, with the new warning SC2337. Under `pipefail`, `grep -q` can end the `grep` before it by leaving at its first match, and the check that refuses a package that is not pure Python would then let it pass. The check no longer reads from a pipe.\n- **#240 (urllib3)** was stopped at the 30-minute limit of the unit job, with 56% of the tests run and none failed. Setting up the stack and `py-venv` took 16 minutes there, against 2 to 6 in three other runs of the day, and several jobs that passed took 23 to 25 minutes in all. The limit is now 45 minutes.\n\nAfter this is merged, #237 needs a rebase (`@dependabot rebase`).\n\n## Checked\n\n- shellcheck 0.12.0 r\u2026",
+            "diff": {
+                "additions": 4,
+                "deletions": 3,
+                "files": 2
+            },
+            "files": [
+                ".github/workflows/ci.yml",
+                "scripts/setup-host.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 249,
+            "title": "A point of a figure names its trial and its study",
+            "url": "https://github.com/key4hep/k4Opt/pull/249",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A point in a figure of trials carried only its trial number. That is not enough for nested studies, where every study of a level below has a trial 0: once a figure is saved, or combined with another, its points can no longer be told apart.\n\nEach point's `customdata` is now `[study_id, number]`, in `trials_figure` (its reference ring too), `history_figure`, `slice_figure` and `rank_figure`. After a click in a notebook, that pair says which trial of which study it was:\n\n```python\nstudy_id, number = point[\"customdata\"]\nstudies[study_id].trial(number)  # studies: your results by their id, inner ones included\n```\n\n- **The ids are those studies already have.** The recorded files and the JSON export do not change.\n- **The dashboard opens the trial the clicked point names**, and only if it belongs\u2026",
+            "diff": {
+                "additions": 216,
+                "deletions": 20,
+                "files": 11
+            },
+            "files": [
+                "dashboard/views/analysis.py",
+                "dashboard/views/results.py",
+                "dashboard/views/trade_offs.py",
+                "dashboard/widgets.py",
+                "docs/reference/python-api.md",
+                "k4opt/visualization/analysis.py",
+                "k4opt/visualization/trials.py",
+                "tests/unit/dashboard/test_app.py",
+                "tests/unit/optimization/test_resume.py",
+                "tests/unit/visualization/test_analysis.py",
+                "tests/unit/visualization/test_trials.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 247,
+            "title": "build(deps): bump distlib from 0.4.4 to 0.4.5",
+            "url": "https://github.com/key4hep/k4Opt/pull/247",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "[//]: # (dependabot-start)\n\u26a0\ufe0f  **Dependabot is rebasing this PR** \u26a0\ufe0f \n\nRebasing might not happen immediately, so don't worry if this takes some time.\n\nNote: if you make any changes to this PR yourself, they will take precedence over the rebase.\n\n---\n\n[//]: # (dependabot-end)\n\nBumps [distlib](https://github.com/pypa/distlib) from 0.4.4 to 0.4.5.\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/pypa/distlib/blob/master/CHANGES.rst\">distlib's changelog</a>.</em></p>\n<blockquote>\n<p>0.4.5</p>\n<pre><code>\nReleased: 2026-12-10\n<ul>\n<li>\n<p>compat</p>\n<ul>\n<li>Add <code>text_open()</code>, used instead of <code>codecs.open()</code>, which is deprecated<br />\nin Python 3.14. Thanks to mao (maoxor) for the patch.</li>\n</ul>\n</li>\n<li>\n<p>database</p>\n<ul>\n<li>\n\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 245,
+            "title": "build(deps): bump pyyaml from 6.0.4 to 6.0.5",
+            "url": "https://github.com/key4hep/k4Opt/pull/245",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [pyyaml](https://github.com/yaml/pyyaml) from 6.0.4 to 6.0.5.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/yaml/pyyaml/releases\">pyyaml's releases</a>.</em></p>\n<blockquote>\n<h2>6.0.5</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>Address merge keys regressions from 6.0.4, expanded test suite with community assists (thanks to <a href=\"https://github.com/franklesniak\"><code>@\u200bfranklesniak</code></a> and <a href=\"https://github.com/Voxterrae\"><code>@\u200bVoxterrae</code></a>).</li>\n<li>Limit base60 int parsing via <code>SafeConstructor._max_base60_places</code>, default 1000. (CVE-2026-142207)</li>\n</ul>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/yaml/pyyaml/compare/6.0.4...6.0.5\">https://github.com/yaml/pyyaml/compare/6.0.4...6.0.5\u2026",
+            "diff": {
+                "additions": 2,
+                "deletions": 2,
+                "files": 2
+            },
+            "files": [
+                "docs/requirements.txt",
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 246,
+            "title": "build(deps): bump markdown-it-py from 2.2.0 to 4.4.0 in /dashboard",
+            "url": "https://github.com/key4hep/k4Opt/pull/246",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [markdown-it-py](https://github.com/executablebooks/markdown-it-py) from 2.2.0 to 4.4.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/executablebooks/markdown-it-py/releases\">markdown-it-py's releases</a>.</em></p>\n<blockquote>\n<h2>v4.4.0</h2>\n<p>This release fixes several parsing paths where crafted input took exponential or quadratic time (security),\nfixes an <code>IndexError</code> on short quoted input,\nmoves more parsing rules to markdown-it 15.1.0 and CommonMark 0.31.2,\nand adds <code>Token.require_map()</code> and the <code>highlight_verbatim</code> option.\nSome output changes: please read the upgrade notes at the end.\nThis is the last minor release to support Python 3.10, which reached its end of life in October 2026;\nthe next min\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 238,
+            "title": "build(deps): bump filelock from 4.4.1 to 4.6.1",
+            "url": "https://github.com/key4hep/k4Opt/pull/238",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "[//]: # (dependabot-start)\n\u26a0\ufe0f  **Dependabot is rebasing this PR** \u26a0\ufe0f \n\nRebasing might not happen immediately, so don't worry if this takes some time.\n\nNote: if you make any changes to this PR yourself, they will take precedence over the rebase.\n\n---\n\n[//]: # (dependabot-end)\n\nBumps [filelock](https://github.com/tox-dev/filelock) from 4.4.1 to 4.6.1.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/filelock/releases\">filelock's releases</a>.</em></p>\n<blockquote>\n<h2>4.6.1</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Documentation</h3>\n<ul>\n<li>Restore Mermaid diagrams, card titles, type parameters and keyword-only separators in the Markdown documentation (<a href=\"https://redirect.github.com/tox-dev/filelock/pull/1217\"\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 248,
+            "title": "build(deps): bump protobuf from 7.36.2 to 7.37.0 in /dashboard",
+            "url": "https://github.com/key4hep/k4Opt/pull/248",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [protobuf](https://developers.google.com/protocol-buffers/) from 7.36.2 to 7.37.0.\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=protobuf&package-manager=pip&previous-version=7.36.2&new-version=7.37.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependa\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 241,
+            "title": "build(deps): bump python-discovery from 1.9.12 to 1.9.14",
+            "url": "https://github.com/key4hep/k4Opt/pull/241",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [python-discovery](https://github.com/tox-dev/python-discovery) from 1.9.12 to 1.9.14.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/python-discovery/releases\">python-discovery's releases</a>.</em></p>\n<blockquote>\n<h2>v1.9.14</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Documentation</h3>\n<ul>\n<li>Restore Mermaid diagrams in the Markdown documentation (<a href=\"https://redirect.github.com/tox-dev/python-discovery/pull/311\">#311</a>) by <a href=\"https://github.com/gaborbernat\"><code>@\u200bgaborbernat</code></a>.</li>\n</ul>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Packaging</h3>\n<ul>\n<li>Distribution packagers can set <code>PYTHON_SBOM_DISABLE=1</code> to build without <code>python-sbom</code>.\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 243,
+            "title": "build(deps): bump pytest-xdist from 3.8.0 to 3.9.0",
+            "url": "https://github.com/key4hep/k4Opt/pull/243",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [pytest-xdist](https://github.com/pytest-dev/pytest-xdist) from 3.8.0 to 3.9.0.\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/pytest-dev/pytest-xdist/blob/master/CHANGELOG.rst\">pytest-xdist's changelog</a>.</em></p>\n<blockquote>\n<h1>pytest-xdist 3.9.0 (2026-12-08)</h1>\n<h2>Features</h2>\n<ul>\n<li>\n<p><code>[#1219](https://github.com/pytest-dev/pytest-xdist/issues/1219) &lt;https://github.com/pytest-dev/pytest-xdist/issues/1219&gt;</code>_: Added <code>--ramp</code> to stagger when workers begin executing tests, while still\nallowing workers to start and collect tests normally.</p>\n</li>\n<li>\n<p><code>[#1252](https://github.com/pytest-dev/pytest-xdist/issues/1252) &lt;https://github.com/pytest-dev/pytest-xdist/issues/1252&gt;</code>_: Python 3.14\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 242,
+            "title": "build(deps): bump idna from 3.21 to 3.22 in /dashboard",
+            "url": "https://github.com/key4hep/k4Opt/pull/242",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [idna](https://github.com/kjd/idna) from 3.21 to 3.22.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/kjd/idna/releases\">idna's releases</a>.</em></p>\n<blockquote>\n<h2>v3.22</h2>\n<ul>\n<li>Apply the Bidi Rule to every label of a domain name with a\nright-to-left label.</li>\n<li>Classify A-labels with a leading Punycode delimiter consistently\non Python 3.16.</li>\n<li>Improved error handling for certain malformed inputs.</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/kjd/idna/blob/master/HISTORY.md\">idna's changelog</a>.</em></p>\n<blockquote>\n<h2>3.22 (2026-12-10)</h2>\n<ul>\n<li>Apply the Bidi Rule to every label of a domain name with a\nright-to-left label.</li>\n<li>Clas\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 244,
+            "title": "build(deps): bump uvicorn from 0.56.0 to 0.58.0 in /dashboard",
+            "url": "https://github.com/key4hep/k4Opt/pull/244",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [uvicorn](https://github.com/Kludex/uvicorn) from 0.56.0 to 0.58.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/Kludex/uvicorn/releases\">uvicorn's releases</a>.</em></p>\n<blockquote>\n<h2>Version 0.58.0</h2>\n<blockquote>\n<p>This project needs your help! <a href=\"https://marcelotryle.com/blog/sponsorship-fund-2027/\">Let's make this project sustainable together</a>.</p>\n</blockquote>\n<h2>\u26a1 Auto-select <code>zttp</code> and <code>zuvloop</code> when installed</h2>\n<p><code>uvicorn</code> 0.58.0 updates <code>--http auto</code> and <code>--loop auto</code> to prefer <code>zttp</code> and <code>zuvloop</code> whenever they are installed in your environment, instead of requiring explicit <code>--http zttp</code> or <code>--loop zuvloop</code> f\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "dashboard/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 239,
+            "title": "build(deps): bump https://github.com/astral-sh/ruff-pre-commit from v0.17.6 to 0.17.7",
+            "url": "https://github.com/key4hep/k4Opt/pull/239",
+            "author": "dependabot",
+            "mergedAt": "2026-12-19",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "pre_commit"
+            ],
+            "body": "Bumps [https://github.com/astral-sh/ruff-pre-commit](https://github.com/astral-sh/ruff-pre-commit) from v0.17.6 to 0.17.7.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/astral-sh/ruff-pre-commit/releases\">https://github.com/astral-sh/ruff-pre-commit's releases</a>.</em></p>\n<blockquote>\n<h2>v0.17.7</h2>\n<p>See: <a href=\"https://github.com/astral-sh/ruff/releases/tag/0.17.7\">https://github.com/astral-sh/ruff/releases/tag/0.17.7</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/astral-sh/ruff-pre-commit/commit/38633d9dcfcefeec97cfd6ca7d3466f08dd696d4\"><code>38633d9</code></a> Mirror: 0.17.7</li>\n<li><a href=\"https://github.com/astral-sh/ruff-pre-commit/commit/8c0d7c88a4f0174c433568f3ab114db1\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".pre-commit-config.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4Opt",
@@ -161,8 +1191,13 @@
                 "detectorSegmentations/include/detectorSegmentations/DRparamBase_k4geo.h",
                 "detectorSegmentations/src/DRparamBase_k4geo.cpp"
             ],
-            "comments": [],
-            "comments_total": 0,
+            "comments": [
+                {
+                    "author": "k4bench-bot",
+                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-17..2026-12-18 -->\n<!-- k4bench-blame-facts:f2ed1a00211551c0 -->\n<!-- k4bench-blame-cumulative:v2 eNrFlEEKwjAQRe-SdSNN0NIs1Yq6UVBRUGRI6yCBNC1prR7fLFVUFDTdZf7mvfCH2e3INBn1oWDQhF0SkEscQdSlqAU9ZhmLaFHWLi5jQIRtmgJmuWAuSWWFWhl0zxylgVrlCJWbSCBEJwyIxUbhGa2LeMgjy\u2026"
+                }
+            ],
+            "comments_total": 1,
             "reviews": [
                 {
                     "author": "key4hep-detective",
@@ -1044,9 +2079,13 @@
                 {
                     "author": "davidlange6",
                     "body": "I tried measuring this. In IDEA_o2 most calls are for volumes without an SD or for the same SD as the previous track (optical photons), so I added a shortcut for those two cases (new commit): a null SD returns immediately, and the last SD looked up is remembered, so the map is only used when the SD \u2026"
+                },
+                {
+                    "author": "k4bench-bot",
+                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-15..2026-12-17 -->\n<!-- k4bench-blame-facts:a0c076033d358a70 -->\n<!-- k4bench-blame-cumulative:v2 eNrFzzELwjAUBOD_kjmRJNTYjmKKuugg2KGUR6mPEkhSSUvrz_ctgqsOut3d8nF1zY623MKgYJYZ4-yRGzCZQF-IvuuUEcN9onl0sfcIKEDJPV5piQNcXJUsxaX1HiYXEEZqjG_WK8lZwtnhgokmLbURSgtVU\u2026"
                 }
             ],
-            "comments_total": 6,
+            "comments_total": 7,
             "reviews": [],
             "reviews_total": 0
         },
@@ -3176,466 +4215,6 @@
                 "tests/integration/docs/test_getting_started.py",
                 "tests/integration/optimization/test_optimize_cld.py",
                 "tests/integration/optimization/test_optimize_cld_nested.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 218,
-            "title": "setup.sh: make py-venv again when it no longer fits, install with uv",
-            "url": "https://github.com/key4hep/k4Opt/pull/218",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-13",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "`source setup.sh` no longer stops with \"py-venv was made elsewhere \u2026 rm -rf py-venv\" after the checkout was used in a container. It now makes the venv again by itself whenever the venv no longer fits this checkout or this Key4hep stack.\n\n## What changes for a user\n\n- **A venv that no longer fits is made again by itself.** The venv carries a stamp, `py-venv/made-for`, with its path and the stack's Python. `setup.sh` makes it again when the stamp differs, which covers:\n  - a container that mounts the checkout elsewhere (at `/srv`),\n  - a moved checkout,\n  - another stack or weekday's build, or a new Python in the nightly,\n  - a venv whose creation was cut short.\n\n  Instead of an error and an `rm -rf` to type, `setup.sh` prints one line:\n  ```\n  \ud83d\udd04 'py-venv' was made for another path or Key4he\u2026",
-            "diff": {
-                "additions": 71,
-                "deletions": 50,
-                "files": 2
-            },
-            "files": [
-                "requirements.txt",
-                "setup.sh"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 316,
-            "title": "perf(report): read a retired series only as its successor's history",
-            "url": "https://github.com/key4hep/k4Bench/pull/316",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Every night the sim report reads 42 triples, and 24 of them are retired series: `ALLEGRO_o1_v03`, `CLD_o2_v08`, `IDEA_o1_v03`, and everything still on `x86_64-almalinux9-gcc14.2.0-opt`. For each, `build_nightly_report` downloads its 28-run window, builds a full group report, and `_finalize_report` then drops it:\n\n```\nINFO k4bench.regression.report_builder: _finalize_report: dropping CLD_o2_v08/x86_64-el9-gcc16-opt/p8_ee_Zbb_ecm91 \u2014 replaced by a platform or detector config that has run (last run 2026-10-06)\n```\n\nBuilding a retired triple takes about 8.5 s (CLD_o2_v08 Zbb, measured), so roughly 3.5 min a night in total. 6 of the 24 are nobody's predecessor and are downloaded only for that build. The sim report's read deadline is 60 min and the step runs 45\u201361 min, so this time comes out of \u2026",
-            "diff": {
-                "additions": 177,
-                "deletions": 12,
-                "files": 2
-            },
-            "files": [
-                "k4bench/regression/report_builder.py",
-                "tests/unit/test_regression_report.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/316?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 315,
-            "title": "perf(report): fetch each run's records without its logs",
-            "url": "https://github.com/key4hep/k4Bench/pull/315",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The sim `regression-report` job's \"Build the report\" step took 45\u201361 min on each night from 2026-12-08 to 2026-12-12, with no EOS retries. The report's reads stop at 60 min (`READ_DEADLINE_S`), so SiD, the last triple in alphabetical order, was not judged on 2026-12-04 or 2026-12-08:\n\n```\nWARNING k4bench.regression.report_builder: build_nightly_report: not reading SiD/x86_64-el9-gcc16-opt/p8_ee_Zbb_ecm91 \u2014 EOS reads stopped: the report's 60-minute read deadline passed\n```\n\nMost of the step is downloading. The report fetches each triple's 28-run window, and the window of the series it continues, as whole runs. A sim run is about 250 files and 23 MB, and 72% of the bytes are the per-label `.log` files. Nothing in the report or in blame reads them. Over WebEOS, one CLD_o2_v09 Zbb run takes 12\u2026",
-            "diff": {
-                "additions": 130,
-                "deletions": 7,
-                "files": 7
-            },
-            "files": [
-                ".github/scripts/blame_report.py",
-                "docs/architecture/data-flow.md",
-                "k4bench/artifacts.py",
-                "k4bench/regression/report_builder.py",
-                "tests/integration/test_regression_report.py",
-                "tests/unit/test_artifacts.py",
-                "tests/unit/test_regression_report.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/315?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 317,
-            "title": "fix(report): link a missing run to tonight's CI run, not its last good one",
-            "url": "https://github.com/key4hep/k4Bench/pull/317",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "From 2026-12-09 to 2026-12-12, the four ALLEGRO reco jobs failed before k4run started (fixed by #314), and the report listed them as missing runs:\n\n```\nno run uploaded for 2026-12-12 (latest is 2026-12-08)\n```\n\nThe groups kept the `github_run_url` of their last upload, the 2026-12-08 nightly (`actions/runs/47976325037`). The email's \"Open CI run\" button uses `group.github_run_url` before the report's own CI run (`email.py`, `_attention_card`), so for four nights it opened a run where those jobs had succeeded. The failing job was in that night's nightly run.\n\n`RunGroupReport.github_run_url` is documented as *tonight's* benchmarking job's CI run. A missing-run group has no run tonight, so the old link does not fit that contract.\n\n## This PR\n\nWhen `_finalize_report` turns a stale triple into \u2026",
-            "diff": {
-                "additions": 24,
-                "deletions": 1,
-                "files": 2
-            },
-            "files": [
-                "k4bench/regression/report_builder.py",
-                "tests/unit/test_regression_report.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/317?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 314,
-            "title": "fix(reco): fetch ALLEGRO's renamed ECAL barrel noise files",
-            "url": "https://github.com/key4hep/k4Bench/pull/314",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Since the 2026-12-09 nightly, all four ALLEGRO reconstruction jobs (ALLEGRO_o1_v04 and ALLEGRO_o2_v01, Zbb and single e-) have failed before k4run starts. No runs were uploaded for those nights.\n\n```\ncurl: (22) The requested URL returned error: 404\n\u2026/filesForSimDigiReco/ALLEGRO/ALLEGRO_o1_v03/capacitances_ecalBarrelFCCee_theta.root\nERROR: the benchmark job did not start; nothing to upload\n```\n\nThe files were renamed by [HEP-FCC/FCC-config#426](https://github.com/HEP-FCC/FCC-config/pull/426), \"[ALLEGRO] update ECAL barrel noise files\" (merged 2026-12-08 15:32 UTC). The old files were removed from fccsw.web.cern.ch. `run_digi_reco_common.py` in the LCG devkey-head view reads the new names from the Wed (12-09) view onward.\n\n## This PR\n\nUpdates `data_files` in both ALLEGRO reco configs to matc\u2026",
-            "diff": {
-                "additions": 4,
-                "deletions": 8,
-                "files": 2
-            },
-            "files": [
-                ".github/benchmarks/reco/ALLEGRO/ALLEGRO_o1_v04.yml",
-                ".github/benchmarks/reco/ALLEGRO/ALLEGRO_o2_v01.yml"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/314?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 217,
-            "title": "k4opt explain draws the problem: parameters, search and what each candidate runs",
-            "url": "https://github.com/key4hep/k4Opt/pull/217",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What this changes\n\n`k4opt explain` (and `k4opt optimize`, when a new study starts) printed four lines of prose:\n\n```text\ngrid: 3 points: ecal_cell_size 5.0, 10.0, 20.0\nSearch ECAL cell size (grid of 3 points) by ecal_barrel.angular_residual (minimize) and ...\neach candidate evaluated on 50 events of 10 GeV \u03b3, evaluation seed 42\nat most, if every stage succeeds: simulation 3 \u00b7 calo.photon 3\n```\n\nIt did not say what a parameter changes, which stages run for each sample, what is shared\nbetween candidates, or which evaluation measures which objective. It now prints what the\ndashboard's graph shows, top to bottom:\n\n```text\ncld-pi0-nested \u00b7 problem cld-pi0 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nParameters\nECAL cell size               2.5 \u2013 10 mm             \u2192 geometry ECal_cell_size,\u2026",
-            "diff": {
-                "additions": 1948,
-                "deletions": 1086,
-                "files": 18
-            },
-            "files": [
-                ".pre-commit-config.yaml",
-                "dashboard/requirements.txt",
-                "docs/getting-started/quickstart.md",
-                "docs/reference/cli.md",
-                "k4opt/optimization/_outline.py",
-                "k4opt/optimization/cli.py",
-                "k4opt/optimization/graph.py",
-                "k4opt/program.py",
-                "k4opt/visualization/graph.py",
-                "pyproject.toml",
-                "tests/support/studies.py",
-                "tests/unit/execution/test_parallel.py",
-                "tests/unit/optimization/test_cli.py",
-                "tests/unit/optimization/test_outline.py",
-                "tests/unit/optimization/test_render.py",
-                "tests/unit/optimization/test_study_statistics.py",
-                "tests/unit/test_deployment.py",
-                "tests/unit/visualization/test_pipeline.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 207,
-            "title": "Execution profiles and --on: run a study on HTCondor from the command line",
-            "url": "https://github.com/key4hep/k4Opt/pull/207",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What this adds\n\n#205 brought the HTCondor job manager and the batch backend, but nothing a user could reach. This\nmakes a study run on HTCondor from the command line, from a local checkout, with nothing set up\nby hand:\n\n```bash\nk4opt optimize STUDY --on condor --output /eos/user/j/jdoe/runs/my-study\nk4opt evaluate STUDY --on condor --output /eos/user/j/jdoe/runs/one-candidate\n```\n\n### Nothing to set up\n\n- **A built-in profile `condor`.** Its environment is the stack the shell has set up\n  (`source $KEY4HEP_STACK`) and the shell's Python packages; a `HOME` the batch machines have\n  and the directory HTCondor writes in are found. A profiles file\n  (`~/.config/k4opt/profiles.yaml`) is only for what the automatic settings do not fit.\n- **The run time is asked for, never assumed**: a prompt \u2026",
-            "diff": {
-                "additions": 7738,
-                "deletions": 432,
-                "files": 60
-            },
-            "files": [
-                "docs/guides/index.md",
-                "docs/guides/large-studies.md",
-                "docs/guides/run-on-htcondor.md",
-                "docs/reference/cli.md",
-                "docs/reference/environment.md",
-                "docs/reference/index.md",
-                "docs/reference/profiles.md",
-                "docs/reference/python-api.md",
-                "docs/reference/statuses.md",
-                "docs/roadmap.md",
-                "examples/workspace/studies/htcondor-check.yaml",
-                "k4opt/cli.py",
-                "k4opt/execution/__init__.py",
-                "k4opt/execution/_baseline.py",
-                "k4opt/execution/_drive.py",
-                "k4opt/execution/_placement.py",
-                "k4opt/execution/_publish.py",
-                "k4opt/execution/_restart.py",
-                "k4opt/execution/_reuse.py",
-                "k4opt/execution/_session.py",
-                "k4opt/execution/_snapshot.py",
-                "k4opt/execution/_where.py",
-                "k4opt/execution/_work.py",
-                "k4opt/execution/batch/__init__.py",
-                "k4opt/execution/batch/_backend.py",
-                "k4opt/execution/batch/_job.py",
-                "k4opt/execution/batch/_schedulers.py",
-                "k4opt/execution/batch/htcondor.py",
-                "k4opt/execution/cli.py",
-                "k4opt/execution/profiles.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 215,
-            "title": "build(deps): bump platformdirs from 4.14.9 to 4.14.10",
-            "url": "https://github.com/key4hep/k4Opt/pull/215",
-            "author": "dependabot",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [platformdirs](https://github.com/tox-dev/platformdirs) from 4.14.9 to 4.14.10.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/platformdirs/releases\">platformdirs's releases</a>.</em></p>\n<blockquote>\n<h2>4.14.10</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Bug fixes</h3>\n<ul>\n<li>Keep <code>python -m platformdirs</code> reporting when Unix finds no usable temporary directory for the runtime fallback, such as on a read-only file system, instead of stopping with a <code>FileNotFoundError</code> traceback (<a href=\"https://redirect.github.com/tox-dev/platformdirs/pull/763\">#763</a>) by <a href=\"https://github.com/YouKnowChatta\"><code>@\u200bYouKnowChatta</code></a>.</li>\n<li>Keep macOS runtime file searches on the nat\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 212,
-            "title": "build(deps): bump narwhals from 2.30.0 to 2.31.0 in /dashboard",
-            "url": "https://github.com/key4hep/k4Opt/pull/212",
-            "author": "dependabot",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [narwhals](https://github.com/narwhals-dev/narwhals) from 2.30.0 to 2.31.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/narwhals-dev/narwhals/releases\">narwhals's releases</a>.</em></p>\n<blockquote>\n<h2>Narwhals v2.31.0</h2>\n<h2>Highlights</h2>\n<ul>\n<li><strong>Python 3.10 is no longer supported</strong> (it reached end of life in October 2026), and <strong>Python 3.15 is now supported</strong> (<a href=\"https://redirect.github.com/narwhals-dev/narwhals/issues/4285\">#4285</a>, <a href=\"https://redirect.github.com/narwhals-dev/narwhals/issues/4286\">#4286</a>).</li>\n<li><strong>Narwhals now works on Pyodide</strong>: <code>repr</code> no longer raises, and an expression that raises no longer crashes later calls (<a href=\"https://redirect.g\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 210,
-            "title": "build(deps): bump uvicorn from 0.55.0 to 0.56.0 in /dashboard",
-            "url": "https://github.com/key4hep/k4Opt/pull/210",
-            "author": "dependabot",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [uvicorn](https://github.com/Kludex/uvicorn) from 0.55.0 to 0.56.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/Kludex/uvicorn/releases\">uvicorn's releases</a>.</em></p>\n<blockquote>\n<h2>Version 0.56.0</h2>\n<blockquote>\n<p>This project needs your help! <a href=\"https://marcelotryle.com/blog/sponsorship-fund-2027/\">Let's make this project sustainable together</a></p>\n</blockquote>\n<h2>\u267b\ufe0f Connections that rotate, so new replicas get traffic</h2>\n<p><code>uvicorn</code> 0.56.0 adds <code>--limit-connection-max-age</code>, which closes keep-alive connections once they reach a maximum age. You will notice it behind a load balancer that balances per connection, such as a Kubernetes <code>Service</code>. It also fixes truncated HTTP/2 responses\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 209,
-            "title": "build(deps): bump idna from 3.20 to 3.21 in /dashboard",
-            "url": "https://github.com/key4hep/k4Opt/pull/209",
-            "author": "dependabot",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [idna](https://github.com/kjd/idna) from 3.20 to 3.21.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/kjd/idna/releases\">idna's releases</a>.</em></p>\n<blockquote>\n<h2>v3.21</h2>\n<ul>\n<li>Raise the minimum supported Python version to 3.10</li>\n<li>Improve codec handling of overlong input</li>\n<li>Faster validation of plain ASCII letter-digit-hyphen labels.</li>\n<li>Clearer error messages when encode() or decode() is given an\ninput that is not a string or bytes.</li>\n<li>Various documentation and tooling fixes.</li>\n</ul>\n<p>Thanks to Jon Bailey, zydo, and tony1233200 for contributions to this\nrelease.</p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/kjd/idna/blob/master/HIST\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 211,
-            "title": "build(deps): bump zensical from 0.1.5 to 0.1.6",
-            "url": "https://github.com/key4hep/k4Opt/pull/211",
-            "author": "dependabot",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [zensical](https://github.com/zensical/zensical) from 0.1.5 to 0.1.6.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/zensical/zensical/releases\">zensical's releases</a>.</em></p>\n<blockquote>\n<h2>0.1.6</h2>\n<h2>Summary</h2>\n<p>This version brings relative navigation paths more closely in line with MkDocs and improves reporting of missing images, file discovery errors, and watcher failures. File watching now handles files disappearing during scans, and the git-authors plugin uses less memory. It also adds <code>git</code> and <code>pngquant</code> to the Docker image and updates the UI to 0.0.45.</p>\n<h2>Changelog</h2>\n<h3>Bug fixes</h3>\n<ul>\n<li>3dcf2f8 \u2013 update ui to v0.0.45</li>\n<li>4d8329d <strong>zensical</strong>, <strong>compat</stron\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "docs/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 214,
-            "title": "build(deps): bump altair from 6.3.0 to 6.4.0 in /dashboard",
-            "url": "https://github.com/key4hep/k4Opt/pull/214",
-            "author": "dependabot",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [altair](https://github.com/vega/altair) from 6.3.0 to 6.4.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/vega/altair/releases\">altair's releases</a>.</em></p>\n<blockquote>\n<h2>Version 6.4.0</h2>\n<!-- raw HTML omitted -->\n<h2>What's Changed</h2>\n<p>The documentation received a significant update as you are now able to try code from the gallery examples directly in the browser via marimo! Open any example from <a href=\"https://altair-viz.github.io/gallery/index.html\">the gallery page</a> and click the button &quot;Try this example&quot; to check it out. Another notable change in this release is the addition of the <code>bird_migration</code> and <code>gallery_examples</code> datasets, and fixes to the coordinates for three Pacific airport\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 216,
-            "title": "build(deps): bump virtualenv from 21.15.14 to 21.17.0",
-            "url": "https://github.com/key4hep/k4Opt/pull/216",
-            "author": "dependabot",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "[//]: # (dependabot-start)\n\u26a0\ufe0f  **Dependabot is rebasing this PR** \u26a0\ufe0f \n\nRebasing might not happen immediately, so don't worry if this takes some time.\n\nNote: if you make any changes to this PR yourself, they will take precedence over the rebase.\n\n---\n\n[//]: # (dependabot-end)\n\nBumps [virtualenv](https://github.com/pypa/virtualenv) from 21.15.14 to 21.17.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/pypa/virtualenv/releases\">virtualenv's releases</a>.</em></p>\n<blockquote>\n<h2>21.17.0</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Features</h3>\n<ul>\n<li>Accept any <code>Mapping[str, str]</code> as <code>env</code> in <code>cli_run</code>, <code>session_via_cli</code> and the other entry points (<a href=\"https://redirect.gith\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 213,
-            "title": "build(deps): bump filelock from 4.3.2 to 4.4.1",
-            "url": "https://github.com/key4hep/k4Opt/pull/213",
-            "author": "dependabot",
-            "mergedAt": "2026-12-12",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Bumps [filelock](https://github.com/tox-dev/filelock) from 4.3.2 to 4.4.1.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/filelock/releases\">filelock's releases</a>.</em></p>\n<blockquote>\n<h2>4.4.1</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Bug fixes</h3>\n<ul>\n<li><code>ReadWriteLock</code> logs the warning about a timeout too large for SQLite once per acquire instead of four times (<a href=\"https://redirect.github.com/tox-dev/filelock/pull/1175\">#1175</a>) by <a href=\"https://github.com/gaborbernat\"><code>@\u200bgaborbernat</code></a>.</li>\n</ul>\n<p><a href=\"https://pypi.org/project/filelock/4.4.1/\">\ud83d\udc0d PyPI release</a></p>\n<p><a href=\"https://github.com/tox-dev/filelock/compare/4.4.0...4.4.1\">\ud83d\udcdc Full Changelog</a></p>\n<h\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "requirements.txt"
             ],
             "comments": [],
             "comments_total": 0,
