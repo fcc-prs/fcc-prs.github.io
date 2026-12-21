@@ -1,6 +1,345 @@
 {
-    "updated_at": "2026-12-20T11:30:31Z",
+    "updated_at": "2026-12-21T13:59:37Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "EDM4hep",
+            "num": 570,
+            "title": "Do not regenerate the dictionary every time CMake runs",
+            "url": "https://github.com/key4hep/EDM4hep/pull/570",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-21",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Only write `merged_selection.xml` when its content changes, so that the dictionary is not regenerated, compiled and linked again every time CMake runs.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 9,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "edm4hep/schema_evolution/merge_selection_xml.py"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "I'm merging this non-controversial change"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [
+                {
+                    "author": "key4hep-detective",
+                    "state": "COMMENTED",
+                    "body": "### AI review\n\n**No significant issues found**\n\nNo issues found. I verified that reconfiguring preserves the XML timestamp and leaves Ninja with no dictionary rebuild, and that changing an input updates the output. All 40 tests passed in the supplied logs, with no compiler warnings.\n\nBuilt and teste\u2026"
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-spack",
+            "num": 995,
+            "title": "Remove support for Ubuntu 24 in the nightlies setup script",
+            "url": "https://github.com/key4hep/key4hep-spack/pull/995",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-21",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "Ubuntu 24.04 nightlies are no longer built, see #948.",
+            "diff": {
+                "additions": 7,
+                "deletions": 31,
+                "files": 1
+            },
+            "files": [
+                "scripts/cvmfs/setup-nightlies.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4RecCalorimeter",
+            "num": 311,
+            "title": "Link RecCaloCommon to k4geo::detectorCommon",
+            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/311",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-21",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Link `RecCaloCommon` to `k4geo::detectorCommon`, since it includes `detectorCommon/DetUtils_k4geo.h`. Fixes the build when k4geo is not installed in the same prefix (e.g. when building it in the same CMake project):\n```\nRecCaloCommon/src/ReadNoiseFromFileBaseTool.cpp:12:10: fatal error: 'detectorCommon/DetUtils_k4geo.h' file not found\n```\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 1,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "RecCaloCommon/CMakeLists.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4EDM4hep2LcioConv",
+            "num": 140,
+            "title": "Fix the RecDqdx test data and the comparison of its type",
+            "url": "https://github.com/key4hep/k4EDM4hep2LcioConv/pull/140",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-21",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Fix the RecDqdx test data, where the index was never incremented so all values were 0, and compare the `type` of the dQ/dx quantity with `type` instead of with `value` in the roundtrip test.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 2,
+                "deletions": 1,
+                "files": 2
+            },
+            "files": [
+                "tests/src/CompareEDM4hepEDM4hep.cc",
+                "tests/src/EDM4hep2LCIOUtilities.cc"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 270,
+            "title": "Studio says what a study is for, and draws a nested study as a loop",
+            "url": "https://github.com/key4hep/k4Opt/pull/270",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-21",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Opening a nested study in Studio did not tell a physicist what it does: its goal had to be worked out from the cards on the right, and its steps, drawn one below the other, read as two optimizations in a row. They are one loop inside another.\n\n## What changes\n\n**A line above the map says what the study is for.** It is made of the study's own parameters, objectives and constraints. For the published `cld-pi0-nested`:\n\n> **Find the ECAL cell size with the best trade-off between \u03c0\u2070 photons resolved (high) and readout channels (low)**\n> Try 8 values, and for each, search for the best Pandora ECAL hit threshold.\n\nIt says what the study sets out to do, so it also holds where a trial failed or found no feasible setting. Studies that are not nested get it too (\"Try 30 values.\"). However long the n\u2026",
+            "diff": {
+                "additions": 978,
+                "deletions": 138,
+                "files": 11
+            },
+            "files": [
+                "docs/contributing/studio.md",
+                "docs/guides/inspect-results.md",
+                "studio/e2e/map.spec.ts",
+                "studio/src/map/Cards.tsx",
+                "studio/src/map/Details.tsx",
+                "studio/src/map/StudyMap.tsx",
+                "studio/src/map/layout.ts",
+                "studio/src/map/measure.ts",
+                "studio/src/map/model.ts",
+                "studio/src/styles/map.css",
+                "studio/tests/map.test.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 269,
+            "title": "Collapse all folds every pass of a nested study",
+            "url": "https://github.com/key4hep/k4Opt/pull/269",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-21",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "**Collapse all** in the study map left the outermost pass of a nested study open, although that pass has its own arrow to fold it and the guide says that the button folds everything. If the outermost pass had been folded by hand while something else was open, **Collapse all** even opened it again.\n\nIt now folds every pass, and one folded by hand stays folded.\n\nA large study still opens with only its outermost pass unfolded. The button there now reads **Collapse all** instead of **Open all**, so opening everything from that view takes two clicks.\n\n## Rollout\n\nMerging deploys Studio with the change. The published studies need no new export.\n\n## Tests\n\nAll 368 unit tests and 95 browser tests (Chromium) of Studio pass. The browser tests now expect all three passes of the nested study to fold, \u2026",
+            "diff": {
+                "additions": 14,
+                "deletions": 11,
+                "files": 2
+            },
+            "files": [
+                "studio/e2e/map.spec.ts",
+                "studio/src/map/StudyMap.tsx"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 268,
+            "title": "The study map says what each pass of a nested study optimizes",
+            "url": "https://github.com/key4hep/k4Opt/pull/268",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-21",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The study map called the last pass of a nested study \"Measure again, on other events\". That hid what the pass is: the optimization of the study's own parameters, each candidate with the best settings of the levels below. \"Other events\" could also be read as another sample or process.\n\nEvery pass is now titled by what it optimizes. Where it matters that the best setting is run again on new events, the text calls them independent events: the same samples, generated with a new random seed.\n\nOnly the wording changes, not what is run or recorded.\n\n## New wording\n\nFor a study that optimizes a cluster size for each barrel radius:\n\n| Where | Before | Now |\n| --- | --- | --- |\n| Study map, inner pass | Choose the cluster size | Optimize the cluster size |\n| Study map, last pass | Measure again, on \u2026",
+            "diff": {
+                "additions": 67,
+                "deletions": 52,
+                "files": 19
+            },
+            "files": [
+                "docs/guides/inspect-results.md",
+                "docs/guides/nested-optimization.md",
+                "docs/guides/share-and-reproduce.md",
+                "docs/reference/cli.md",
+                "docs/reference/study.md",
+                "examples/workspace/studies/cld-pi0-nested.yaml",
+                "k4opt/optimization/_outline.py",
+                "k4opt/optimization/cli.py",
+                "studio/e2e/map.spec.ts",
+                "studio/e2e/nested.spec.ts",
+                "studio/src/components/Inspector.tsx",
+                "studio/src/map/Details.tsx",
+                "studio/src/map/model.ts",
+                "studio/src/results/levels.ts",
+                "studio/tests/levels.test.ts",
+                "studio/tests/map.test.ts",
+                "studio/tests/results.test.ts",
+                "tests/integration/optimization/test_optimize_cld_nested.py",
+                "tests/unit/optimization/test_outline.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4RecCalorimeter",
+            "num": 310,
+            "title": "Use type trait that has not been deprecated and removed",
+            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/310",
+            "author": "tmadlener",
+            "mergedAt": "2026-12-20",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "result_of_t has been removed with c++20 and apples libc++ removed it already, use the non-deprecated invoke_result_t\n\n\n\nBEGINRELEASENOTES\n- Use the non-deprecated `invoke_result_t` type trait instead of `result_of_t`.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 3,
+                "deletions": 3,
+                "files": 1
+            },
+            "files": [
+                "RecCaloCommon/include/RecCaloCommon/IDMap.h"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 267,
+            "title": "Studio shows what a study does, as a map beside its results",
+            "url": "https://github.com/key4hep/k4Opt/pull/267",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-20",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Studio gets a **Study** view: a map of what a study does, beside its results. A study now opens on its map; **Results** is one click away, and a link to a trial still opens the results.\n\n## What changes\n\n**Python**\n- `study_map(study)` (`k4opt/optimization/studymap.py`) replaces the task graph. It has one node per task per level, and for each task:\n  - the level whose trials make it run anew;\n  - every dependency, with those another path implies marked;\n  - what each parameter sets;\n  - how each pass chooses for the one above.\n\n  `planned_runs` counts the runs it plans.\n- `k4opt explain` is built on the map. Its output is unchanged for every example and k4OptHub study (56 cases compared).\n- The JSON export holds the map at its top; the studies within it carry none. The format name stays `k\u2026",
+            "diff": {
+                "additions": 8994,
+                "deletions": 2824,
+                "files": 50
+            },
+            "files": [
+                ".github/workflows/ci.yml",
+                "docs/contributing/studio.md",
+                "docs/guides/inspect-results.md",
+                "docs/reference/outputs.md",
+                "docs/reference/python-api.md",
+                "k4opt/optimization/__init__.py",
+                "k4opt/optimization/_outline.py",
+                "k4opt/optimization/_results.py",
+                "k4opt/optimization/graph.py",
+                "k4opt/optimization/studymap.py",
+                "k4opt/publication/exposure.py",
+                "k4opt/visualization/__init__.py",
+                "k4opt/visualization/_draw.py",
+                "k4opt/visualization/graph.py",
+                "k4opt/visualization/pipeline.py",
+                "k4opt/visualization/trials.py",
+                "studio/e2e/map.spec.ts",
+                "studio/e2e/nested.spec.ts",
+                "studio/e2e/studio.spec.ts",
+                "studio/package-lock.json",
+                "studio/package.json",
+                "studio/src/components/Overview.tsx",
+                "studio/src/components/StudyView.tsx",
+                "studio/src/main.tsx",
+                "studio/src/map/Cards.tsx",
+                "studio/src/map/Details.tsx",
+                "studio/src/map/StudyMap.tsx",
+                "studio/src/map/layout.ts",
+                "studio/src/map/measure.ts",
+                "studio/src/map/model.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 266,
+            "title": "Studio shows the settings tried for each trial of a nested study, and returns to the trials as they were left",
+            "url": "https://github.com/key4hep/k4Opt/pull/266",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-20",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Some studies try several settings anew for each trial and use the best, such as several reconstruction thresholds for each geometry (nested studies). Studio now shows them: see every setting tried for a geometry, pass on a link to one of them, and return to the comparison of the geometries as it was left. It works the same for published studies and for private files.\n\n- **The page says so in plain words**, for a reader who knows nothing of nested studies: *For each trial, several settings of Pandora ECAL hit threshold were tried, and the best is used.* The sentences are the same for every study; the names and values in them are those of its record.\n- **The table has a column Settings tried**, whose number leads to them. So does **See the 5 settings tried** in the details of a trial, also w\u2026",
+            "diff": {
+                "additions": 4073,
+                "deletions": 252,
+                "files": 30
+            },
+            "files": [
+                "docs/contributing/studio.md",
+                "docs/guides/inspect-results.md",
+                "studio/README.md",
+                "studio/e2e/nested.spec.ts",
+                "studio/e2e/studio.spec.ts",
+                "studio/src/components/Breadcrumbs.tsx",
+                "studio/src/components/Explorer.tsx",
+                "studio/src/components/FigurePanel.tsx",
+                "studio/src/components/Icon.tsx",
+                "studio/src/components/Inspector.tsx",
+                "studio/src/components/Overview.tsx",
+                "studio/src/components/StudyView.tsx",
+                "studio/src/components/TrialTable.tsx",
+                "studio/src/figure/Plot.tsx",
+                "studio/src/pages/Local.tsx",
+                "studio/src/pages/Published.tsx",
+                "studio/src/publication.ts",
+                "studio/src/results/columns.ts",
+                "studio/src/results/levels.ts",
+                "studio/src/results/read.ts",
+                "studio/src/styles/app.css",
+                "studio/src/useOpening.ts",
+                "studio/tests/draw.test.ts",
+                "studio/tests/expected.json",
+                "studio/tests/figures.json",
+                "studio/tests/fixtures/nested.json",
+                "studio/tests/levels.test.ts",
+                "studio/tests/publication.test.ts",
+                "studio/tests/results.test.ts",
+                "tests/unit/visualization/test_studio.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4Opt",
@@ -46,6 +385,35 @@
             "comments_total": 0,
             "reviews": [],
             "reviews_total": 0
+        },
+        {
+            "org": "AIDASoft",
+            "repo": "podio",
+            "num": 1122,
+            "title": "Fix core library target name in CMake documentation examples",
+            "url": "https://github.com/AIDASoft/podio/pull/1122",
+            "author": "AnmOlGupta9",
+            "mergedAt": "2026-12-20",
+            "mergedBy": "tmadlener",
+            "labels": [],
+            "body": "Both CMake examples in `doc/cmake.md` create the core library target `newdm` but pass `newmdm` to `PODIO_ADD_ROOT_IO_DICT`.\n\nThis causes CMake to report a missing dependency target when generating the build files. Correct both examples to reference the existing `newdm` target.\n\nVerified that both corrected examples pass CMake generation in an isolated setup with simulated external dependencies.\n\nBEGINRELEASENOTES\n\n- Correct the core library target name in the CMake documentation examples.\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 2,
+                "deletions": 2,
+                "files": 1
+            },
+            "files": [
+                "doc/cmake.md"
+            ],
+            "comments": [
+                {
+                    "author": "AnmOlGupta9",
+                    "body": "I looked into the failing LCG check on `dev3/x86_64-ubuntu2404-gcc13-opt`.\nAll four `write_python_frame_*` tests hit the 600-second timeout, causing their dependent read tests to be skipped.\nI observed the same four timeouts on this configuration during an [earlier investigation](https://github.com/\u2026"
+                }
+            ],
+            "comments_total": 1,
+            "reviews": [],
+            "reviews_total": 1
         },
         {
             "org": "iLCSoft",
@@ -1194,7 +1562,7 @@
             "comments": [
                 {
                     "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-17..2026-12-18 -->\n<!-- k4bench-blame-facts:f2ed1a00211551c0 -->\n<!-- k4bench-blame-cumulative:v2 eNrFlEEKwjAQRe-SdSNN0NIs1Yq6UVBRUGRI6yCBNC1prR7fLFVUFDTdZf7mvfCH2e3INBn1oWDQhF0SkEscQdSlqAU9ZhmLaFHWLi5jQIRtmgJmuWAuSWWFWhl0zxylgVrlCJWbSCBEJwyIxUbhGa2LeMgjy\u2026"
+                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-17..2026-12-19 -->\n<!-- k4bench-blame-facts:7b2f8ac9e762a955 -->\n<!-- k4bench-blame-cumulative:v2 eNrFlk1PwzAMhv9Lzw1qoqlqj0An4ABIDDGJabLazpoipWnVr8G_J9zaQhmbFueUxJfnjV87zmbjPSTLayg59MHC872PKIRwwVDFbJ_nPGRl1ZpwFQEivGcZYF7E3ESytEElNZptgamGVhYIjTl5fhxdBb5XY\u2026"
                 }
             ],
             "comments_total": 1,
@@ -2358,7 +2726,7 @@
                 },
                 {
                     "author": "k4bench-bot",
-                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-15..2026-12-17 -->\n<!-- k4bench-blame-facts:ecb6817699c61ad0 -->\n<!-- k4bench-blame-cumulative:v2 eNrNnV1v2lgURf8Lz2EEO1WUPjYkM0Rqp5mQadWpKsuQqwQFbGRD2v77cUtD-DBgSjjrvEQKD9mbs699gy9b6_PnWuvteZQqemy8rh3Vvp2eRCev6mHwun7X6zVP6uloXLw8Oo1CiP7rdqPQG75uFq8kaXSZJ\u2026"
+                    "body": "<!-- k4bench-blame-comment:v1 window=2026-12-15..2026-12-17 -->\n<!-- k4bench-blame-facts:fb45e2565a823e75 -->\n<!-- k4bench-blame-cumulative:v2 eNrNnV1v2lgURf9LnsMIdqoofWxIZojUTjMh02qmqixDrhIUsJENaeffj1sawocBE-Cs8xIpPGRvzr72Db5srS9fjprvL6JU0VP97dHx0fez0-j0TS3039buu93GaS0djoqXh2dRCNG_nU4UuoO3jeKVJI2uk\u2026"
                 }
             ],
             "comments_total": 7,
@@ -3557,57 +3925,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4geo",
-            "num": 695,
-            "title": "Remove the unused ARC_SiPM_QuantumEfficiency matrix",
-            "url": "https://github.com/key4hep/k4geo/pull/695",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Remove the unused `ARC_SiPM_QuantumEfficiency` matrix from `materials_arc_o1_v01.xml`. It was outside of `<properties>` so it was never loaded, and after https://github.com/AIDASoft/DD4hep/pull/1731 it fails with:\n```\nCompact          ERROR ++ FAILED    Unknown top-level tag <matrix> in file:///__w/DD4hep/DD4hep/k4geo/FCCee/CLD/compact/CLD_o3_v01/materials_arc_o1_v01.xml. It is not a valid compact tag and would be ignored. Did you forget to wrap it in its parent tag (e.g. <fields>, <detectors>)?\n```\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 0,
-                "deletions": 28,
-                "files": 1
-            },
-            "files": [
-                "FCCee/CLD/compact/CLD_o3_v01/materials_arc_o1_v01.xml"
-            ],
-            "comments": [
-                {
-                    "author": "Zehvogel",
-                    "body": "Maybe @atolosadelgado can comment on what the purpose of this was? :) I cannot really say anything about the ARC-related parts..."
-                },
-                {
-                    "author": "atolosadelgado",
-                    "body": "Hi @Zehvogel, thanks for pinging me!\r\n\r\nI think it would be worth checking with the people working on ARC (Serena Pezzulo and Roberta Cardinale). If you decide to remove it, I think it would be polite to let them know beforehand.\r\n\r\nThe idea of including the SiPM efficiency as part of the detector d\u2026"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "I think the general agreement for digitisation at the moment would be to push as much of that as possible towards reconstruction, as that will potentially also depend on background overlay."
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "@serenapezzulo\n\n@atolosadelgado the point is this was never loaded because of the issue described, so at the moment deleting it and keeping it there is the same, we can put under the right tag."
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "Green light from \u00c1lvaro, merging"
-                }
-            ],
-            "comments_total": 5,
-            "reviews": [
-                {
-                    "author": "key4hep-detective",
-                    "state": "COMMENTED",
-                    "body": "### AI review\n\n**No significant issues found**\n\nNightly `geoPluginRun` loaded the standalone ARC geometry and read identical property tables from the base and PR material files. The supplied run stopped before build and CTest because the beam-pipe CAD download host could not be resolved, and CMake c\u2026"
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "key4hep",
             "repo": "EDM4hep",
             "num": 568,
             "title": "Mention in the README that links have a weight",
@@ -3640,30 +3957,6 @@
                 }
             ],
             "reviews_total": 4
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 994,
-            "title": "Exclude cepcsw from the new versions CI",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/994",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "- Exclude cepcsw from the new versions CI, that fails with:\n```\n==> Error: Could not find any remote versions for cepcsw\n```",
-            "diff": {
-                "additions": 1,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                ".github/scripts/new_versions.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
         },
         {
             "org": "key4hep",
@@ -3728,140 +4021,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "key4hep-actions",
-            "num": 68,
-            "title": "Bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 in /workflows",
-            "url": "https://github.com/key4hep/key4hep-actions/pull/68",
-            "author": "dependabot",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "jmcarcell",
-            "labels": [
-                "dependencies",
-                "github_actions"
-            ],
-            "body": "Bumps [stefanzweifel/git-auto-commit-action](https://github.com/stefanzweifel/git-auto-commit-action) from 7.2.1 to 7.3.1.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/stefanzweifel/git-auto-commit-action/releases\">stefanzweifel/git-auto-commit-action's releases</a>.</em></p>\n<blockquote>\n<h2>v7.3.1</h2>\n<h2>Fixed</h2>\n<ul>\n<li>Keep uncommitted merge when already on the target branch (<a href=\"https://redirect.github.com/stefanzweifel/git-auto-commit-action/pull/419\">#419</a>) <a href=\"https://github.com/@TejasLamba2006\"><code>@\u200bTejasLamba2006</code></a></li>\n</ul>\n<h2>v7.3.0</h2>\n<h3>Security</h3>\n<ul>\n<li>\n<p>Refuse to commit new gitlinks staged by <code>git add</code> (<a href=\"https://github.com/stefanzweifel/git-auto-commit-action/security\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "workflows/auto-commit.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 321,
-            "title": "feat(chat): raise the question limits to guard only against floods",
-            "url": "https://github.com/key4hep/k4Bench/pull/321",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The chat's question limits were tight enough to block people asking questions by hand. A viewer got \"You have asked 30 questions this hour\" after about 20 minutes of use. The limits are only meant to stop floods, such as a script hammering the chat or a denial-of-service attempt, not to ration people. This PR raises them tenfold.\n\n## This PR\n\n- `K4BENCH_CHAT_PER_CLIENT_HOURLY` default: 30 \u2192 **300** questions per client address per hour.\n- `K4BENCH_CHAT_GLOBAL_HOURLY` default: 300 \u2192 **3000** questions per hour across all clients.\n- The defaults are now named constants in `dashboard/config.py` (`DEFAULT_PER_CLIENT_HOURLY`, `DEFAULT_GLOBAL_HOURLY`), with the reasoning beside them.\n- The `dashboard/chat/limits.py` docstring and the \"Ask k4Bench (AI chat)\" docs say what the limits are for. The \u2026",
-            "diff": {
-                "additions": 20,
-                "deletions": 10,
-                "files": 4
-            },
-            "files": [
-                "dashboard/chat/limits.py",
-                "dashboard/config.py",
-                "docs/user-guide/features/dashboard.md",
-                "tests/unit/test_dashboard_chat.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/321?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 320,
-            "title": "feat(chat): answer data questions with SQL over store tables",
-            "url": "https://github.com/key4hep/k4Bench/pull/320",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The chat could not answer questions that need many values at once. Asked \"which reco algorithm is the slowest overall?\", it spent 10 lookups browsing store files and replied \"I could not find an answer in the data\". The numbers are all in the night's `report.json`: 802 per-component values in 3 MB of JSON. That is far more than a model can read, and an exact sort over them is not something it does reliably.\n\nThis PR lets the model load store data as SQL tables and query them, so only the answer rows reach it. It also makes a question that runs out of lookups end with an answer, and splits `dashboard/chat/tools.py` into a package.\n\n## This PR\n\n- **`load_table` and `sql` tools.** The model loads a table, gets its columns and two example rows, then runs `SELECT`s over it.\n  - `verdicts`: ever\u2026",
-            "diff": {
-                "additions": 2772,
-                "deletions": 804,
-                "files": 16
-            },
-            "files": [
-                "dashboard/chat/agent.py",
-                "dashboard/chat/prompt.py",
-                "dashboard/chat/query.py",
-                "dashboard/chat/store.py",
-                "dashboard/chat/tables.py",
-                "dashboard/chat/tools.py",
-                "dashboard/chat/tools/__init__.py",
-                "dashboard/chat/tools/base.py",
-                "dashboard/chat/tools/blame.py",
-                "dashboard/chat/tools/files.py",
-                "dashboard/chat/tools/nightly.py",
-                "dashboard/chat/tools/sql.py",
-                "dashboard/chat/tools/stacks.py",
-                "dashboard/chat/ui.py",
-                "docs/user-guide/features/dashboard.md",
-                "tests/unit/test_dashboard_chat.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/320?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 319,
-            "title": "feat(dashboard): resizable chat window with a typing indicator",
-            "url": "https://github.com/key4hep/k4Bench/pull/319",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Makes the dashboard's chat window resizable, gives it its own typing indicator, and stops it from setting off the page's loading animations.\n\n## Changes\n\n- **Resizable window.** Drag the left edge, top edge or top-left corner. The window is pinned bottom right, so it grows up and to the left. The size is kept in `localStorage`, and a double-click on a handle restores the default. The message area stretches to fill whatever height the window has. CSS `resize` can't do this: its only handle is the bottom-right corner, which sits in the screen corner. So a small script, run through `st.html(unsafe_allow_javascript=True)`, adds the handles and stores the size in two CSS variables on the document root, outside anything Streamlit redraws.\n- **Wide tables** scroll sideways inside the window inste\u2026",
-            "diff": {
-                "additions": 264,
-                "deletions": 50,
-                "files": 3
-            },
-            "files": [
-                "dashboard/chat/ui.py",
-                "docs/user-guide/features/dashboard.md",
-                "tests/unit/test_dashboard_chat.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/319?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
             "repo": "k4Opt",
             "num": 221,
             "title": "Slurm: run studies on Slurm through the existing batch backend",
@@ -3921,67 +4080,6 @@
             "comments_total": 2,
             "reviews": [],
             "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 601,
-            "title": "Fix FastJet symbol clashes with Delphes",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/601",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "bndikt",
-            "labels": [],
-            "body": "Restores the preload from #540 and binds libFCCAnalyses functions locally; Delphes bundles its own copy of FastJet.",
-            "diff": {
-                "additions": 6,
-                "deletions": 2,
-                "files": 2
-            },
-            "files": [
-                "analyzers/CMakeLists.txt",
-                "python/run_analysis.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "bndikt",
-                    "state": "APPROVED",
-                    "body": "Rebased. Merging now. Thanks!"
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "FCCAnalyses",
-            "num": 609,
-            "title": "Use the built libFCCAnalyses in the benchmark tests",
-            "url": "https://github.com/HEP-FCC/FCCAnalyses/pull/609",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "bndikt",
-            "labels": [],
-            "body": "With mold the benchmark gets a RUNPATH, so the stack's older libFCCAnalyses on LD_LIBRARY_PATH was loaded instead. Same `TEST_DL_PATHS` as the unit tests.",
-            "diff": {
-                "additions": 2,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "tests/benchmark/CMakeLists.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "bndikt",
-                    "state": "APPROVED",
-                    "body": "Thanks! Will rebase #601 now and merge that one as well."
-                }
-            ],
-            "reviews_total": 1
         },
         {
             "org": "AIDASoft",
@@ -4086,135 +4184,6 @@
                 ".github/workflows/coverity.yml",
                 ".github/workflows/pre-commit.yml",
                 ".github/workflows/publish-docs.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "podio",
-            "num": 1103,
-            "title": "document downsides of notebook pattern",
-            "url": "https://github.com/AIDASoft/podio/pull/1103",
-            "author": "m-fila",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\r\n- Document that notebook pattern isn't a cheap operation since the collections don't have AoS memory layout\r\n\r\nENDRELEASENOTES\r\n\r\nAs discussed during the workshop, the memory layout in podio is an implementation detail, but since it influences which accesses are cheap and which are expensive I still believe it's worth documenting the tradeoffs so users can make informed decision how to use it.\r\n\r\nIn particular, since collections provide \"notebook\" pattern aka SoA-style, columnar extraction, one could expect that this operation is implemented in a more efficient way than  a `for` loop that any user could write. In particular, I'd naively expect that such interface would have O(1) complexity. What podio currently offers is O(n) and is just a `for` loop wrapper. In fact, us\u2026",
-            "diff": {
-                "additions": 7,
-                "deletions": 1,
-                "files": 3
-            },
-            "files": [
-                "doc/design.md",
-                "doc/examples.md",
-                "python/templates/Collection.h.jinja2"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 7
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 318,
-            "title": "feat(dashboard): add an AI chat that answers questions about k4Bench data",
-            "url": "https://github.com/key4hep/k4Bench/pull/318",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-13",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Answering \"why did this regress?\" means reading the nightly report, the blame sidecar and the stack diff by hand, across several tabs. This PR adds a chat to every dashboard page that does that reading and answers in a few sentences, with links to the views and pull requests it used.\n\nIt uses CERN's AI Gateway (`aigw.cern.ch`), so it costs nothing. The dashboard stays public with no login.\n\n## This PR\n\n- **Chat window.** A round button at the bottom right of the Simulation and Reconstruction pages opens a small chat window. The window is non-modal, so the page stays usable. It is a fragment, so a question reruns only the window. The conversation lasts for the session. Answers stream in under a collapsible \"N data lookups\" line and name the model that wrote them.\n- **Read-only tools, `dashb\u2026",
-            "diff": {
-                "additions": 3757,
-                "deletions": 25,
-                "files": 24
-            },
-            "files": [
-                "dashboard/chat/__init__.py",
-                "dashboard/chat/agent.py",
-                "dashboard/chat/limits.py",
-                "dashboard/chat/llm.py",
-                "dashboard/chat/prompt.py",
-                "dashboard/chat/store.py",
-                "dashboard/chat/tools.py",
-                "dashboard/chat/ui.py",
-                "dashboard/chat/view.py",
-                "dashboard/config.py",
-                "dashboard/remote_cache.py",
-                "dashboard/suite_page.py",
-                "dashboard/tabs/reports/stack_changes.py",
-                "docs/user-guide/features/dashboard.md",
-                "k4bench/blame/models.py",
-                "k4bench/provenance/diff.py",
-                "k4bench/regression/render.py",
-                "k4bench/remote.py",
-                "openshift/deployment.yaml",
-                "tests/integration/test_links.py",
-                "tests/unit/test_dashboard_chat.py",
-                "tests/unit/test_dashboard_stack_changes.py",
-                "tests/unit/test_provenance_diff.py",
-                "tests/unit/test_remote.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": "### :x: 1 Tests Failed:\n| Tests completed | Failed | Passed | Skipped |\n|---|---|---|---|\n| 3146 | 1 | 3145 | 37 |\n<details><summary>View the top 1 failed test(s) by shortest run time</summary>\n\n> <pre><code class=\"language-python\">tests/integration/test_links.py::test_link_resolves[https://doi.org/\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 220,
-            "title": "Grid integration test: one trial of the grid reads as 1 of a grid of 2 points",
-            "url": "https://github.com/key4hep/k4Opt/pull/220",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-13",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Follow-up to #219, which was merged before this commit reached its branch.\n\n`test_a_grid_scans_the_cell_size_in_order_without_optuna` runs `k4opt optimize` with `--trials 1` on a grid of two cell sizes. The outline then reads `search ECAL cell size (1 of a grid of 2 points)`, not `(grid of 2 points)` as #219 expects, so the nightly would still fail on it.\n\nChecked with the Key4hep nightly on lxplus: this test passes, and so do the two other tests #219 changed (`test_the_quickstart_runs_and_reads_back`, `test_each_cell_size_is_judged_at_its_best_threshold_on_new_events`).",
-            "diff": {
-                "additions": 2,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "tests/integration/optimization/test_optimize_cld.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 219,
-            "title": "Nightly CI: integration tests read the new explain header, unit job gets 30 min",
-            "url": "https://github.com/key4hep/k4Opt/pull/219",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-13",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Last night's Pipeline run failed on main in two places.\n\n## Integration tests (shards 1, 4 and 5)\n\n#217 replaced the one-line header of `k4opt explain` and `k4opt optimize` (`grid: 2 points: ecal_cell_size 5.1, 20.0`) with a drawn outline. The integration tests run only nightly, so three of them still looked for the old line:\n\n- `docs/test_getting_started.py::test_the_quickstart_runs_and_reads_back`\n- `optimization/test_optimize_cld.py::test_a_grid_scans_the_cell_size_in_order_without_optuna`\n- `optimization/test_optimize_cld_nested.py::test_each_cell_size_is_judged_at_its_best_threshold_on_new_events`\n\nThey now check the outline: the parameter's values (`ECAL cell size 5.1 \u00b7 20 mm \u2192 \u2026`), the search (`search ECAL cell size (grid of 2 points)`, and for the nested study `for each ECAL cell s\u2026",
-            "diff": {
-                "additions": 15,
-                "deletions": 8,
-                "files": 4
-            },
-            "files": [
-                ".github/workflows/ci.yml",
-                "tests/integration/docs/test_getting_started.py",
-                "tests/integration/optimization/test_optimize_cld.py",
-                "tests/integration/optimization/test_optimize_cld_nested.py"
             ],
             "comments": [],
             "comments_total": 0,
