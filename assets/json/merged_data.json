@@ -1,6 +1,93 @@
 {
-    "updated_at": "2026-12-21T13:59:37Z",
+    "updated_at": "2026-12-22T13:20:30Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "EDM4hep",
+            "num": 571,
+            "title": "Run the tests in parallel in the LCG workflow",
+            "url": "https://github.com/key4hep/EDM4hep/pull/571",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-22",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n - Run the tests in parallel in the LCG workflow\n\nENDRELEASENOTES",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/lcg_linux_with_podio.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "key4hep-detective",
+                    "state": "COMMENTED",
+                    "body": "### AI review\n\n**No significant issues found**\n\nNo issues found. I checked the test dependencies and output filenames for potential races. All 40 tests passed with both four and six parallel jobs against the Key4hep nightlies.\n\nBuilt and tested commit 4a0703016a with `/cvmfs/sw-nightlies.hsf.org/key\u2026"
+                }
+            ],
+            "reviews_total": 1
+        },
+        {
+            "org": "key4hep",
+            "repo": "key4hep-doc",
+            "num": 183,
+            "title": "Bump docutils from 0.22.4 to 0.23.1",
+            "url": "https://github.com/key4hep/key4hep-doc/pull/183",
+            "author": "dependabot",
+            "mergedAt": "2026-12-22",
+            "mergedBy": "jmcarcell",
+            "labels": [
+                "dependencies",
+                "python:uv"
+            ],
+            "body": "Bumps [docutils](https://github.com/rtfd/recommonmark) from 0.22.4 to 0.23.1.\n<details>\n<summary>Commits</summary>\n<ul>\n<li>See full diff in <a href=\"https://github.com/rtfd/recommonmark/commits\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=docutils&package-manager=uv&previous-version=0.22.4&new-version=0.23.1)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-\u2026",
+            "diff": {
+                "additions": 7,
+                "deletions": 7,
+                "files": 1
+            },
+            "files": [
+                "uv.lock"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4geo",
+            "num": 715,
+            "title": "VertexEndcap: share the logical volume component volumes between staves",
+            "url": "https://github.com/key4hep/k4geo/pull/715",
+            "author": "davidlange6",
+            "mergedAt": "2026-12-21",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "The geometry is unchanged and results checked to be identical on z to qq and single electron events. RSS savings is about 0.15 GB.\n\nCo-Authored-By: Claude Opus 5.5\n\nBEGINRELEASENOTES\n- Share the logical volume component volumes between staves in vertex endcap\nENDRELEASENOTES",
+            "diff": {
+                "additions": 16,
+                "deletions": 6,
+                "files": 1
+            },
+            "files": [
+                "detector/tracker/VertexEndcap_detailed_o1_v04_geo.cpp"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [
+                {
+                    "author": "key4hep-detective",
+                    "state": "COMMENTED",
+                    "body": "### AI review\n\n**No significant issues found**\n\nThe nightly build reported no compiler warnings, and all 62 tests passed. I reran `t_world_check_IDEA_o1_v04` and verified against `origin/main` that all 169,608 non-assembly placements in the vertex and silicon-wrapper endcaps retained their transform\u2026"
+                }
+            ],
+            "reviews_total": 2
+        },
         {
             "org": "key4hep",
             "repo": "EDM4hep",
@@ -207,6 +294,35 @@
             ],
             "comments": [],
             "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "iLCSoft",
+            "repo": "DDMarlinPandora",
+            "num": 43,
+            "title": "Fix out of bounds access in getTrackingRegionExtent",
+            "url": "https://github.com/iLCSoft/DDMarlinPandora/pull/43",
+            "author": "jmcarcell",
+            "mergedAt": "2026-12-21",
+            "mergedBy": "jmcarcell",
+            "labels": [],
+            "body": "BEGINRELEASENOTES\n- Fix an out of bounds access in `getTrackingRegionExtent`: the vector was reserved but never resized before writing to it, same as in k4GaudiPandora.\n\nENDRELEASENOTES\n\nWith assertions enabled (e.g. the debug nightlies):\n```\nstl_vector.h:1253: constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = double; ...]: Assertion '__n < this->size()' failed.\n```\nSee https://github.com/key4hep/key4hep-spack/issues/998",
+            "diff": {
+                "additions": 1,
+                "deletions": 3,
+                "files": 1
+            },
+            "files": [
+                "src/DDPandoraPFANewProcessor.cc"
+            ],
+            "comments": [
+                {
+                    "author": "jmcarcell",
+                    "body": "I think returning directly the vector would be better but since this is how it is in k4GaudiPandora I'll leave it like this"
+                }
+            ],
+            "comments_total": 1,
             "reviews": [],
             "reviews_total": 0
         },
@@ -2787,52 +2903,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4FWCore",
-            "num": 454,
-            "title": "Create IOSvc output directories when opening the writer",
-            "url": "https://github.com/key4hep/k4FWCore/pull/454",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "This came up reviewing code and realizing that we do quite unexpected work in our `IOSvc` python wrapper, like creating output folders. I think at the time of writing that `std::filesystem` was not supported everywhere.\n\nMove output-directory creation from the Python property setter to C++ `IOSvc::getWriter()`, immediately before opening the writer. Specifying a full local output path remains convenient, but configuration and dry runs no longer create directories, and unused paths are left untouched. I think when this was written not all compilers supported `std::filesystem`.\n\nUse ROOT's `TUrl` to distinguish local paths (including `file://` URLs) from remote destinations, and report directory-creation failures with the output path and filesystem error.\n\nAdd a steering file and integration\u2026",
-            "diff": {
-                "additions": 165,
-                "deletions": 11,
-                "files": 7
-            },
-            "files": [
-                "k4FWCore/components/IOSvc.cpp",
-                "k4FWCore/components/IOSvc.h",
-                "python/k4FWCore/IOSvc.py",
-                "test/k4FWCoreTest/CMakeLists.txt",
-                "test/k4FWCoreTest/options/TestIOSvcOutputDirectory.py",
-                "test/k4FWCoreTest/scripts/TestIOSvcConstructor.py",
-                "test/k4FWCoreTest/scripts/TestIOSvcOutputDirectory.py"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "I'm merging this later and tagging"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [
-                {
-                    "author": "key4hep-detective",
-                    "state": "COMMENTED",
-                    "body": "### AI review\n\n**Significant issues found**\n\nIOSvc can create a different directory from the one the selected writer uses, causing writes to fail. The new integration test also fails when `TMPDIR` contains a space.\n\nThe nightly build reported no compiler warnings and all 118 tests passed. I reran th\u2026"
-                },
-                {
-                    "author": "key4hep-detective",
-                    "state": "COMMENTED",
-                    "body": "### AI review\n\n**Minor issues found**\n\nDirectory creation needs to follow the selected podio backend\u2019s filename rules. The nightly run passed all 118 tests. I reran the three directory-related tests and verified the suggested fix with `k4run`.\n\nBuilt and tested commit 5d457f220d with `/cvmfs/sw-nigh\u2026"
-                }
-            ],
-            "reviews_total": 7
-        },
-        {
-            "org": "key4hep",
             "repo": "key4hep-spack",
             "num": 963,
             "title": "Concretize the Muon Collider stack and with Spack develop in CI",
@@ -2895,30 +2965,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "key4hep-dev-utils",
-            "num": 49,
-            "title": "Exclude AIDASoft/run-lcg-view from check-commits-after-tag.sh",
-            "url": "https://github.com/key4hep/key4hep-dev-utils/pull/49",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Exclude AIDASoft/run-lcg-view from the list of repositories checked in `check-commits-after-tag.sh`\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "scripts/check-commits-after-tag.sh"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
             "repo": "key4hep-actions",
             "num": 70,
             "title": "Keep the ccache environment variables for all the steps",
@@ -2935,54 +2981,6 @@
             },
             "files": [
                 "key4hep-build/action.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-actions",
-            "num": 65,
-            "title": "Add -z defs to the linker flags for shared and module libraries",
-            "url": "https://github.com/key4hep/key4hep-actions/pull/65",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Pass `-Wl,-z,defs` via `CMAKE_SHARED_LINKER_FLAGS` and `CMAKE_MODULE_LINKER_FLAGS` so that shared and module libraries (e.g. Gaudi components) with undefined symbols fail to link.\n\nNeeds:\n- HEP-FCC/FCCAnalyses#594\n- key4hep/k4EDM4hep2LcioConv#139\n- key4hep/k4Reco#87",
-            "diff": {
-                "additions": 2,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "key4hep-build/action.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4GeneratorsConfig",
-            "num": 100,
-            "title": "Bump CMake project version to 1.1.0",
-            "url": "https://github.com/key4hep/k4GeneratorsConfig/pull/100",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Update the numeric CMake project version to 1.1.0 for the v1.1.0-alpha release.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 2,
-                "deletions": 2,
-                "files": 1
-            },
-            "files": [
-                "CMakeLists.txt"
             ],
             "comments": [],
             "comments_total": 0,
@@ -3244,214 +3242,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 327,
-            "title": "perf(dashboard): browse the store by indexes instead of listing its whole history",
-            "url": "https://github.com/key4hep/k4Bench/pull/327",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "WebEOS takes about 50 ms per entry to list a directory it has not listed lately. Opening the dashboard lists the directories that grow by the night, so a cold load spends most of its time there: 14 large listings took 35 of 51 s in one measured load. It also has a limit: `reports/sim/` holds 199 nights, and at about 600 a cold listing would reach the gateway's 30 s timeout.\n\nThose directories now each carry a small `index.json` of what is below them, which the dashboard reads instead:\n\n- `runs/{suite}/{concept}/{detector}/{platform}/index.json`: the run dates of every release and sample\n- `reports/{suite}/index.json`: the report nights\n\n**Reading.** An index holds names only; every number still comes from the run or report it names. If an index is missing, does not arrive or has another sc\u2026",
-            "diff": {
-                "additions": 770,
-                "deletions": 27,
-                "files": 12
-            },
-            "files": [
-                ".github/scripts/nightly_benchmark.sh",
-                ".github/scripts/regression_report.sh",
-                "dashboard/remote_cache.py",
-                "docs/developer-guide/repository-layout.md",
-                "docs/reference/file-formats.md",
-                "k4bench/layout.py",
-                "k4bench/remote.py",
-                "k4bench/store_index.py",
-                "tests/unit/test_dashboard_lazy_downloads.py",
-                "tests/unit/test_dashboard_remote_cache.py",
-                "tests/unit/test_nightly_upload.py",
-                "tests/unit/test_store_index.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/327?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 326,
-            "title": "fix(chat): send the open page with each question, so a moved viewer gets no stale view",
-            "url": "https://github.com/key4hep/k4Bench/pull/326",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "After moving to another section, the chat could still describe the page the viewer had left. On Region Timing, \"What am I looking at?\" was answered with the Overview page it had described earlier.\n\n**Why it happened.** The page recorded the right view and the chat received it. But the view sat at the end of the system prompt, which #320 made much longer, while the earlier questions and answers said nothing about which page they were about. The model then often repeated its earlier answer. In a replay with three earlier Overview answers, the current prompt went wrong in 20 of 25 tries and the prompt from #318 in none.\n\n**What changes**\n- Each question sent to the model starts with the page it was asked from, and earlier questions keep theirs (`with_view` in `chat/prompt.py`). The window sti\u2026",
-            "diff": {
-                "additions": 88,
-                "deletions": 73,
-                "files": 7
-            },
-            "files": [
-                "dashboard/chat/answering.py",
-                "dashboard/chat/prompt.py",
-                "dashboard/chat/tools/__init__.py",
-                "dashboard/chat/tools/base.py",
-                "dashboard/chat/ui.py",
-                "docs/user-guide/features/dashboard.md",
-                "tests/unit/test_dashboard_chat.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/326?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 324,
-            "title": "refactor(chat): answer on a background thread, so a stop no longer reruns the page",
-            "url": "https://github.com/key4hep/k4Bench/pull/324",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Stopping a chat answer reran the whole page, which greyed it out while it redrew. Now only the chat window updates.\n\n**Why it happened.** An answer was written inside the chat window's own run, and Streamlit holds a click in a fragment until that run ends. The Stop button from #322 got around this with JavaScript that clicked a hidden page-level button, whose full rerun interrupted the answer.\n\n**What changes**\n- An answer is written on a thread of its own (`chat/answering.py`, which makes no Streamlit calls of its own). The window's runs stay short, so a click in it is handled at once.\n- While an answer is written, a small fragment in the window redraws it every 0.3 s.\n- Stop is an ordinary `st.button` with Escape as its shortcut. The window draws it over the bottom of the messages, so it\u2026",
-            "diff": {
-                "additions": 665,
-                "deletions": 442,
-                "files": 6
-            },
-            "files": [
-                "dashboard/chat/agent.py",
-                "dashboard/chat/answering.py",
-                "dashboard/chat/llm.py",
-                "dashboard/chat/ui.py",
-                "docs/user-guide/features/dashboard.md",
-                "tests/unit/test_dashboard_chat.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/324?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 325,
-            "title": "perf(dashboard): list less of the store for the Overview and parse days without pandas",
-            "url": "https://github.com/key4hep/k4Bench/pull/325",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Makes the Overview list less of the store when it opens, and full reruns of the dashboard cheaper. What is shown, the cache lifetimes and the default window are unchanged.\n\n**The Overview no longer lists the selected detector's run dates.** The trend window listed the run dates of every release of that detector, one directory listing per release, one after another. The Overview draws the nightly reports and never used them. Its releases now come from the platform's listing and the releases the sidebar already found for the Stack selector, and the run dates are listed when something asks for the window's runs, or when the platform's listing did not answer. Sections scoped to one detector still list them up front. A reader who goes on from the Overview to such a section pays for that listing\u2026",
-            "diff": {
-                "additions": 179,
-                "deletions": 82,
-                "files": 8
-            },
-            "files": [
-                "dashboard/sidebar.py",
-                "dashboard/tabs/reports/overview/_data.py",
-                "dashboard/trend_window.py",
-                "k4bench/analysis/loader.py",
-                "tests/unit/test_analysis_loader.py",
-                "tests/unit/test_dashboard_detectors_overview.py",
-                "tests/unit/test_dashboard_section_dispatch.py",
-                "tests/unit/test_dashboard_sidebar.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/325?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 322,
-            "title": "feat(chat): stop button, and only the open section's URL parameters reach the model",
-            "url": "https://github.com/key4hep/k4Bench/pull/322",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Three changes to the dashboard chat.\n\n**Title.** The window is now headed \"Ask k4Bench AI\".\n\n**Stop button.** While an answer is being written, a round \"\u25a0 Stop\" button floats over the bottom of the conversation. It stops the answer at once, even while the model is still thinking, and so do Escape in the window and sending another question (which is then answered). Whatever was written by then stays in the conversation, marked \"Stopped\", and the model is told it was stopped, so a follow-up can build on it. An answer that a click on the page interrupts is kept the same way; before, it was silently lost.\n\nHow it works: Streamlit holds a click inside the chat's fragment until the fragment's run ends, so a button in the chat cannot interrupt the answer. The visible button therefore clicks a hid\u2026",
-            "diff": {
-                "additions": 742,
-                "deletions": 91,
-                "files": 6
-            },
-            "files": [
-                "dashboard/chat/agent.py",
-                "dashboard/chat/llm.py",
-                "dashboard/chat/ui.py",
-                "dashboard/chat/view.py",
-                "docs/user-guide/features/dashboard.md",
-                "tests/unit/test_dashboard_chat.py"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": "### :x: 1 Tests Failed:\n| Tests completed | Failed | Passed | Skipped |\n|---|---|---|---|\n| 3145 | 1 | 3144 | 38 |\n<details><summary>View the top 1 failed test(s) by shortest run time</summary>\n\n> <pre><code class=\"language-python\">tests/integration/test_links.py::test_link_resolves[https://doi.org/\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 323,
-            "title": "fix(dashboard): pull the base image through CERN's Docker Hub proxy",
-            "url": "https://github.com/key4hep/k4Bench/pull/323",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The dashboard deploy after #322 failed before building anything: [run 49519584325](https://github.com/key4hep/k4Bench/actions/runs/49519584325) stopped at the Dockerfile's first line. On `k4bench-01-service`, pulling `python:3.13-slim` from Docker Hub hit Docker Hub's rate limit for anonymous pulls (`toomanyrequests`) on all three retries. The deploy job was skipped, so the live dashboard still runs the code from before #322.\n\nThe image now comes through CERN's Docker Hub proxy cache, `registry.cern.ch/docker.io/library/python:3.13-slim`. It is the same official image, needs no login, and is not subject to Docker Hub's limit.\n\n**Testing**\n- An anonymous `podman pull` of the new reference from lxplus works and gives the official image (Python 3.13.18, linux/amd64).\n- Nothing else uses the i\u2026",
-            "diff": {
-                "additions": 3,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "dashboard/Dockerfile"
-            ],
-            "comments": [
-                {
-                    "author": "codecov-commenter",
-                    "body": ":warning: Please install the !['codecov app svg image'](https://github.com/codecov/engineering-team/assets/152432831/e90313f4-9d3a-4b63-8b54-cfe14e7ec20d) to ensure uploads and comments are reliably processed by Codecov.\n\n## [Codecov](https://app.codecov.io/gh/key4hep/k4Bench/pull/323?dropdown=cover\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
             "repo": "k4Opt",
             "num": 224,
             "title": "Slurm jobs in a container, with Slurm's commands run on the login node",
@@ -3628,105 +3418,6 @@
             "reviews_total": 0
         },
         {
-            "org": "hep-fcc",
-            "repo": "fcc-cvmfs",
-            "num": 28,
-            "title": "Add Delphes cards config bundle main-b4fea62",
-            "url": "https://github.com/HEP-FCC/fcc-cvmfs/pull/28",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "davidlange6",
-            "labels": [],
-            "body": "Hi, this PR adds FCCConfig_Delphes release `main-b4fea62`, version `01` ---\nthe Delphes detector and EDM4hep output cards (IDEA, CLD) from FCC-config\n`FCCee/Delphes` at main commit b4fea62, no additions.",
-            "diff": {
-                "additions": 8,
-                "deletions": 0,
-                "files": 2
-            },
-            "files": [
-                "production_bundles/fccconfigdelphes-main-b4fea62-submission.yml",
-                "production_bundles/fccconfigdelphes-main-b4fea62.tgz"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "fcc-cvmfs",
-            "num": 26,
-            "title": "Add CLD reconstruction config bundle r2026-12-10",
-            "url": "https://github.com/HEP-FCC/fcc-cvmfs/pull/26",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "davidlange6",
-            "labels": [],
-            "body": "Hi, this PR adds FCCConfig_CLD release `r2026-12-10`, version `01` --- a\nplain packaging of CLDConfig at that tag, no additions.\n\nFollows the naming scheme proposed in #24. This tag includes the MLPF\nintegration and the updated property names (key4hep/CLDConfig#100, #101).",
-            "diff": {
-                "additions": 7,
-                "deletions": 0,
-                "files": 2
-            },
-            "files": [
-                "production_bundles/fccconfigcld-r2026-12-10-submission.yml",
-                "production_bundles/fccconfigcld-r2026-12-10.tgz"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "fcc-cvmfs",
-            "num": 24,
-            "title": "Add CLD reconstruction config bundle r2026-09-09",
-            "url": "https://github.com/HEP-FCC/fcc-cvmfs/pull/24",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "davidlange6",
-            "labels": [],
-            "body": "Hi, this PR adds FCCConfig_CLD release `r2026-09-09`, version `01`--- a\nplain packaging of CLDConfig at that tag, no additions.\n\nI realized that using CLDConfig tag for release and a two-digit zero-padded\nversion scheme (\"01\", \"02\", ...) instead of tags as versions and releases as\nkey4hep releases is probably a more sensible option.\n\nZero padded numbers also sort correctly as plain strings.",
-            "diff": {
-                "additions": 7,
-                "deletions": 0,
-                "files": 2
-            },
-            "files": [
-                "production_bundles/fccconfigcld-r2026-09-09-submission.yml",
-                "production_bundles/fccconfigcld-r2026-09-09.tgz"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "hep-fcc",
-            "repo": "fcc-cvmfs",
-            "num": 27,
-            "title": "Fix the bundle validation check for pull requests from forks",
-            "url": "https://github.com/HEP-FCC/fcc-cvmfs/pull/27",
-            "author": "kjvbrt",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "davidlange6",
-            "labels": [],
-            "body": "Hi, this PR addresses #25. The validation result is now written to the job\nlog and the job summary, the PR comment is only posted for branches in this\nrepository (GITHUB_TOKEN is read-only for pull requests from forks), and the\njob fails when the validation fails (previously masked by `|| true`).\n\nPosting the comment on fork PRs as well would need a follow-up with a\nseparate `workflow_run` workflow.",
-            "diff": {
-                "additions": 33,
-                "deletions": 6,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/validate_bundles_pr.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
             "org": "AIDASoft",
             "repo": "DD4hep",
             "num": 1762,
@@ -3816,59 +3507,6 @@
         },
         {
             "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1765,
-            "title": "Remove override warnings",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1765",
-            "author": "MarkusFrankATcernch",
-            "mergedAt": "2026-12-15",
-            "mergedBy": "MarkusFrankATcernch",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Second round of fixing warnings. Hopefully I added now all override statements necessary.\n  The extended warning checks are disabled by default. If you want them, invoke the cmake step\n  with the options -DDD4HEP_EXTENDED_WARNINGS=ON .\nENDRELEASENOTES",
-            "diff": {
-                "additions": 301,
-                "deletions": 213,
-                "files": 70
-            },
-            "files": [
-                "CMakeLists.txt",
-                "DDCond/include/DDCond/ConditionsPool.h",
-                "DDCond/include/DDCond/ConditionsSelectors.h",
-                "DDCond/include/DDCond/Type1/Manager_Type1.h",
-                "DDCond/src/ConditionsSlice.cpp",
-                "DDCond/src/plugins/ConditionsMultiLoader.cpp",
-                "DDCond/src/plugins/ConditionsPlugins.cpp",
-                "DDCond/src/plugins/ConditionsSnapshotRootLoader.cpp",
-                "DDCond/src/plugins/ConditionsUserPool.cpp",
-                "DDCond/src/plugins/ConditionsXmlLoader.cpp",
-                "DDCore/include/DD4hep/FieldTypes.h",
-                "DDCore/include/DD4hep/SurfaceInstaller.h",
-                "DDCore/include/DDSegmentation/CartesianGridUV.h",
-                "DDCore/include/DDSegmentation/CartesianGridXY.h",
-                "DDCore/include/DDSegmentation/CartesianGridXYStaggered.h",
-                "DDCore/include/DDSegmentation/CartesianGridXYZ.h",
-                "DDCore/include/DDSegmentation/CartesianGridXZ.h",
-                "DDCore/include/DDSegmentation/CartesianGridYZ.h",
-                "DDCore/include/DDSegmentation/CartesianStripX.h",
-                "DDCore/include/DDSegmentation/CartesianStripY.h",
-                "DDCore/include/DDSegmentation/CartesianStripZ.h",
-                "DDCore/include/DDSegmentation/CylindricalGridPhiZ.h",
-                "DDCore/include/DDSegmentation/GridPhiEta.h",
-                "DDCore/include/DDSegmentation/GridRPhiEta.h",
-                "DDCore/include/DDSegmentation/HexGrid.h",
-                "DDCore/include/DDSegmentation/MegatileLayerGridXY.h",
-                "DDCore/include/DDSegmentation/MultiSegmentation.h",
-                "DDCore/include/DDSegmentation/NoSegmentation.h",
-                "DDCore/include/DDSegmentation/PolarGridRPhi.h",
-                "DDCore/include/DDSegmentation/PolarGridRPhi2.h"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
             "repo": "podio",
             "num": 1118,
             "title": "Limit the LD_LIBRARY_PATH for the tests in CI to what they need",
@@ -3887,303 +3525,6 @@
                 ".github/actions/podio-build/action.yml",
                 ".github/actions/podio-build/test-ld-library-path.sh",
                 ".github/workflows/downstream.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4geo",
-            "num": 704,
-            "title": "GrainitaCaloSDAction: remove the responseFuncNorm property",
-            "url": "https://github.com/key4hep/k4geo/pull/704",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- GrainitaCaloSDAction: remove the `responseFuncNorm` property. Its value is always overwritten by the normalisation computed from `responseFuncX0` and `responseFuncAttLength`, so setting it has no effect; removing it prevents anyone from thinking that it does anything.\n\nENDRELEASENOTES\n\n@qwert2333",
-            "diff": {
-                "additions": 0,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "plugins/GrainitaCaloSDAction.cpp"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [
-                {
-                    "author": "qwert2333",
-                    "state": "APPROVED",
-                    "body": "Looks good to me"
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "key4hep",
-            "repo": "EDM4hep",
-            "num": 568,
-            "title": "Mention in the README that links have a weight",
-            "url": "https://github.com/key4hep/EDM4hep/pull/568",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Mention in the README that links have a weight and point to the podio documentation on links\n\nENDRELEASENOTES\n\nThis was mentioned today at the FCC High-level reco meeting: there was no place in EDM4hep saying that links have a weight. @dudarboh",
-            "diff": {
-                "additions": 5,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "README.md"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "Since this is a trivial PR, let me test something before merging"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [
-                {
-                    "author": "key4hep-detective",
-                    "state": "COMMENTED",
-                    "body": "### AI review\n\n**No significant issues found**\n\nThe README now documents the `float` weight on EDM4hep links, its default of `1.0`, and the podio API for creating and navigating links. The change is documentation-only.\n\n`git diff --check origin/main...HEAD` passed. A C++ smoke test against the insta\u2026"
-                }
-            ],
-            "reviews_total": 4
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-doc",
-            "num": 181,
-            "title": "Fix the EP R&D link to point to the new webpage",
-            "url": "https://github.com/key4hep/key4hep-doc/pull/181",
-            "author": "tmadlener",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Fix the link to the EP R&D web-page\n\nENDRELEASENOTES\n\n@andresailer @jmcarcell I suppose this is still the right one?",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "docs/index.md"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": ":rocket: Documentation preview: https://key4hep.github.io/key4hep-doc/pr-preview/pr-181/\n\nIt becomes available once the github pages deployment has completed,\nis updated on every push and is removed once this PR is closed.\n<!-- Sticky Pull Request Commentpr-preview -->"
-                },
-                {
-                    "author": "jmcarcell",
-                    "body": "I didn't have any idea it had changed"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "Last hit on archive.org for the old version was about a week ago as far as I could tell"
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-actions",
-            "num": 69,
-            "title": "Cache the ccache directory inside the container",
-            "url": "https://github.com/key4hep/key4hep-actions/pull/69",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Since the build runs in a job container, `actions/cache` also runs inside the container, where `/home/runner/.cache/ccache` does not exist, so the ccache cache was never saved:\n\n```\n[warning]Path Validation Error: Path(s) specified in the action for caching do(es) not exist, hence no cache is being saved.\n```",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "key4hep-build/action.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 221,
-            "title": "Slurm: run studies on Slurm through the existing batch backend",
-            "url": "https://github.com/key4hep/k4Opt/pull/221",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Run studies on Slurm with the existing batch backend:\n\n```bash\nk4opt optimize STUDY --on slurm --runtime 1h --memory 4GB --jobs 4 --output $SCRATCH/runs/my-study\nk4opt evaluate STUDY --on slurm --runtime 1h --memory 4GB --output $SCRATCH/runs/one-candidate\n```\n\nThe same study runs unchanged locally, on HTCondor and on Slurm. Site settings (account, partition, QOS, constraint) go in an execution profile, never in the study. The first users are the US collaborators, with NERSC first. Slurm support is generic and **experimental until it has been run at a real site** (see below).\n\n## Design\n\nThere is one execution engine, `BatchBackend`, with two thin adapters behind the unchanged `JobManager` protocol.\n\n- **Reused as is:** submission and uncertain submissions, polling, patience, retries, fenc\u2026",
-            "diff": {
-                "additions": 4943,
-                "deletions": 316,
-                "files": 36
-            },
-            "files": [
-                "docs/guides/index.md",
-                "docs/guides/large-studies.md",
-                "docs/guides/run-on-slurm.md",
-                "docs/reference/cli.md",
-                "docs/reference/index.md",
-                "docs/reference/profiles.md",
-                "docs/roadmap.md",
-                "k4opt/execution/_attempts.py",
-                "k4opt/execution/_backends.py",
-                "k4opt/execution/_drive.py",
-                "k4opt/execution/_placement.py",
-                "k4opt/execution/_restart.py",
-                "k4opt/execution/batch/__init__.py",
-                "k4opt/execution/batch/_backend.py",
-                "k4opt/execution/batch/_mounts.py",
-                "k4opt/execution/batch/_schedulers.py",
-                "k4opt/execution/batch/htcondor.py",
-                "k4opt/execution/batch/slurm.py",
-                "k4opt/execution/cli.py",
-                "k4opt/execution/profiles.py",
-                "k4opt/software/identity.py",
-                "mkdocs.yml",
-                "pyproject.toml",
-                "tests/fixtures/execution/slurm/22.05-sacct.txt",
-                "tests/fixtures/execution/slurm/22.05-squeue.txt",
-                "tests/integration/execution/test_batch_cld.py",
-                "tests/support/fake_scheduler.py",
-                "tests/support/fake_slurm.py",
-                "tests/unit/execution/test_batch.py",
-                "tests/unit/execution/test_htcondor.py"
-            ],
-            "comments": [
-                {
-                    "author": "jbeirer",
-                    "body": "Thanks, all six findings were real. Fixed in c064495, 03e5835, 8c56d4f and 33cd0ec. Seven of the nine new regression tests fail on 2442c29 and pass now; the other two (findings 5a and 6) check the reworked accounting reading directly and cannot run against the old code.\n\n| # | Fix | Test |\n|---|---|\u2026"
-                },
-                {
-                    "author": "jbeirer",
-                    "body": "Thanks, all five findings were real. Fixed in c4ce935 (backend) and 328e514 (Slurm). Each fix has a regression test, and all 9 new tests fail on 33cd0ec and pass now.\n\n| # | Fix | Test |\n|---|---|---|\n| 1 | `SPECIAL_EXIT` is a requeued job held until released, as `REQUEUE_HOLD` is, never an end. It \u2026"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "DD4hep",
-            "num": 1757,
-            "title": "Remove override warnings",
-            "url": "https://github.com/AIDASoft/DD4hep/pull/1757",
-            "author": "MarkusFrankATcernch",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "MarkusFrankATcernch",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Remove override warnings: add the override statement to function declarations\nENDRELEASENOTES",
-            "diff": {
-                "additions": 95,
-                "deletions": 101,
-                "files": 34
-            },
-            "files": [
-                "DDG4/edm4hep/EDM4hepFileReader.cpp",
-                "DDG4/edm4hep/Geant4Output2EDM4hep.cpp",
-                "DDG4/g4gdmlDisplay.cpp",
-                "DDG4/include/DDG4/Geant4GeneratorActionInit.h",
-                "DDG4/include/DDG4/Geant4InteractionVertexSmear.h",
-                "DDG4/include/DDG4/Geant4ParticleGun.h",
-                "DDG4/include/DDG4/Geant4SensDetAction.h",
-                "DDG4/include/DDG4/Geant4UIManager.h",
-                "DDG4/include/DDG4/Python/Geant4PythonInitialization.h",
-                "DDG4/lcio/Geant4Output2LCIO.cpp",
-                "DDG4/lcio/LCIOEventReader.h",
-                "DDG4/lcio/LCIOFileReader.cpp",
-                "DDG4/plugins/Geant4.10.PhysicsConstructors.h",
-                "DDG4/plugins/Geant4CerenkovPhysics.cpp",
-                "DDG4/plugins/Geant4DefaultRangeCut.cpp",
-                "DDG4/plugins/Geant4DetectorSensitivesConstruction.cpp",
-                "DDG4/plugins/Geant4EventReaderHepEvt.cpp",
-                "DDG4/plugins/Geant4EventSeed.h",
-                "DDG4/plugins/Geant4ExtraParticles.h",
-                "DDG4/plugins/Geant4FieldTrackingSetup.cpp",
-                "DDG4/plugins/Geant4GFlashShowerModel.cpp",
-                "DDG4/plugins/Geant4GeometryScanner.cpp",
-                "DDG4/plugins/Geant4MaterialScanner.cpp",
-                "DDG4/plugins/Geant4RegexSensitivesConstruction.cpp",
-                "DDG4/plugins/Geant4RunManagers.cpp",
-                "DDG4/plugins/Geant4ScintillationPhysics.cpp",
-                "DDG4/plugins/Geant4SetKETolerance.cpp",
-                "DDG4/plugins/Geant4TCUserParticleHandler.cpp",
-                "DDG4/plugins/Geant4TVUserParticleHandler.cpp",
-                "DDG4/src/Geant4Converter.cpp"
-            ],
-            "comments": [
-                {
-                    "author": "github-actions",
-                    "body": "## Test Results\n\u2007\u2008\u200717 files\u2004\u2003\u2007\u2008\u200717 suites\u2004\u2003\u200213h 55m 42s \u23f1\ufe0f\n\u2007\u2008388 tests\u2003\u2007\u2008382 \u2705\u20030 \ud83d\udca4\u20036 \u274c\n3\u2008093 runs\u200a\u20033\u2008086 \u2705\u20030 \ud83d\udca4\u20037 \u274c\n\nFor more details on these failures, see [this check](https://github.com/AIDASoft/DD4hep/runs/151657662797).\n\nResults for commit 161aa15a.\n\n[test-results]:data:application/gzip;base64,H\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "podio",
-            "num": 1111,
-            "title": "Remove explicit loading of Arrow libraries with outdated names in write_frame.py",
-            "url": "https://github.com/AIDASoft/podio/pull/1111",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "`tests/write_frame.py` loads `libTestDataModelArrow`, `libExtensionDataModelArrow` and `libInterfaceExtensionDataModelArrow`, but these libraries are now called `lib*DataModelPodioArrow`. Loading them fails and ROOT prints errors like the following:\n\n```\nError in <TUnixSystem::FindDynamicLibrary>: libTestDataModelArrow[.so | .dll | .dylib | .sl | .dl | .a] does not exist in ...\n```\n\nThese errors do not make the test fail, since the Arrow libraries are loaded automatically anyway (`Loaded Arrow library 'libTestDataModelPodioArrow.so'`) and `libpodioArrow` is loaded by `podio.arrow_io`, so the explicit loading is not needed and is removed.\n\nThe errors can be seen when a test fails for other reasons, for example in https://github.com/AIDASoft/podio/actions/runs/49253934311/job/151580117641, w\u2026",
-            "diff": {
-                "additions": 0,
-                "deletions": 7,
-                "files": 1
-            },
-            "files": [
-                "tests/write_frame.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "podio",
-            "num": 1112,
-            "title": "Update run-lcg-view action to only save ccache for non-PR events",
-            "url": "https://github.com/AIDASoft/podio/pull/1112",
-            "author": "tmadlener",
-            "mergedAt": "2026-12-14",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "Pin to the latest main commit of aidasoft/run-lcg-view, which includes AIDASoft/run-lcg-view#24. Caches are no longer saved from pull requests by default, so they no longer evict the default branch caches.\n\n\n\nBEGINRELEASENOTES\n- Only store `ccache` cache for workflow runs on the main branch\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 4,
-                "deletions": 4,
-                "files": 4
-            },
-            "files": [
-                ".github/actions/podio-build/action.yml",
-                ".github/workflows/coverity.yml",
-                ".github/workflows/pre-commit.yml",
-                ".github/workflows/publish-docs.yml"
             ],
             "comments": [],
             "comments_total": 0,
