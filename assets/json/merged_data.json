@@ -1,6 +1,677 @@
 {
-    "updated_at": "2026-12-26T12:16:40Z",
+    "updated_at": "2026-12-27T12:30:37Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 399,
+            "title": "Docs: the reference's ALLEGRO example is an excerpt",
+            "url": "https://github.com/key4hep/k4Opt/pull/399",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The example of `geometry.changes` in the problem file reference shows 2 of ALLEGRO's 11 readout layers. Copied as it is, the other layers would keep their nominal length and the plates would not fit at other inclinations. It is now marked as an excerpt, like the one in the geometry guide (#397).",
+            "diff": {
+                "additions": 2,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "docs/reference/problem.md"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 397,
+            "title": "geometry.changes: explain what a problem changes in its geometry",
+            "url": "https://github.com/key4hep/k4Opt/pull/397",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A problem can now say what it changes in the detector besides its parameters, and why. Until now this was only in YAML comments, which readers of Studio do not see.\n\n```yaml\ngeometry:\n  file: FCCee/ALLEGRO/compact/ALLEGRO_o1_v03/ALLEGRO_o1_v03.xml\n  description: For each inclination, the readout layers are adapted to the plate length.\n  changes:\n    - title: Readout layers\n      description: Each layer keeps its nominal share of the plate length.\n      set:\n        EM_barrel.layers.layer[1].thickness: planeLength*2.33596/57.39372\n```\n\nThe one-line `set: {ECalBarrel_outer_radius: 2399*mm}` stays for values that need no explanation. A problem uses one or the other.\n\n**What the reader sees**\n- Hub problem page and the details of the map: the description, then a row for each change with its ti\u2026",
+            "diff": {
+                "additions": 964,
+                "deletions": 204,
+                "files": 39
+            },
+            "files": [
+                "docs/concepts/parameters.md",
+                "docs/contributing/documentation.md",
+                "docs/getting-started/features.md",
+                "docs/guides/optimize-geometry.md",
+                "docs/hub/contribute/add-a-study.md",
+                "docs/hub/contribute/validation.md",
+                "docs/reference/problem.md",
+                "k4opt/execution/_baseline.py",
+                "k4opt/execution/_binding.py",
+                "k4opt/execution/_session.py",
+                "k4opt/hub/catalog.py",
+                "k4opt/optimization/_outline.py",
+                "k4opt/optimization/_report.py",
+                "k4opt/optimization/_study.py",
+                "k4opt/problem/__init__.py",
+                "k4opt/problem/candidate.py",
+                "k4opt/problem/config.py",
+                "k4opt/problem/models.py",
+                "k4opt/record/read.py",
+                "studio/e2e/hub.spec.ts",
+                "studio/src/hub/Item.tsx",
+                "studio/src/hub/search.ts",
+                "studio/src/map/Cards.tsx",
+                "studio/src/map/Details.tsx",
+                "studio/src/map/GeometrySettings.tsx",
+                "studio/src/map/geometry.ts",
+                "studio/src/map/layout.ts",
+                "studio/src/map/model.ts",
+                "studio/src/styles/app.css",
+                "studio/tests/hub.json"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 396,
+            "title": "Studio: geometry settings no longer 'follow from' the parameters",
+            "url": "https://github.com/key4hep/k4Opt/pull/396",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Studio said \"18 rules follow from it\" of ALLEGRO's plate inclination, and \"1 rule follow from it\" of a CLD study that only writes a fixed outer radius. k4Opt writes `geometry.set` for every candidate and leaves the expressions to DD4hep, so it does not know what depends on what.\n\n**What changes**\n- Map card: \"1 varied parameter\" and \"With geometry modifications\". No XML names, and no count of attributes.\n- Details of the geometry, and the Hub's problem page: one sentence saying that the settings are applied to every candidate, with the DD4hep targets and expressions to open. Layer 2 now comes before layer 10.\n- Hub: \"What varies\" is now \"Parameters a study can vary\", since a problem scans nothing itself.\n- The Hub takes the settings from the problem's definition, which `hub.json` already h\u2026",
+            "diff": {
+                "additions": 210,
+                "deletions": 121,
+                "files": 13
+            },
+            "files": [
+                "studio/e2e/hub.spec.ts",
+                "studio/src/hub/Item.tsx",
+                "studio/src/hub/place.ts",
+                "studio/src/hub/read.ts",
+                "studio/src/map/Cards.tsx",
+                "studio/src/map/Details.tsx",
+                "studio/src/map/GeometrySettings.tsx",
+                "studio/src/map/layout.ts",
+                "studio/src/map/model.ts",
+                "studio/src/styles/app.css",
+                "studio/src/styles/hub.css",
+                "studio/src/styles/map.css",
+                "studio/tests/map.test.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 398,
+            "title": "Studio: no React Flow label on the study maps",
+            "url": "https://github.com/key4hep/k4Opt/pull/398",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The study maps showed a small \"React Flow\" link in their corner. It is now hidden with the option the library has for this (`hideAttribution`), and the styles for it are gone. React Flow is under the MIT license, which allows this.\n\n**Tests:** Lint passes, and the type check shows no errors in the changed files. The unit tests, the build and the browser tests were left to CI.",
+            "diff": {
+                "additions": 1,
+                "deletions": 7,
+                "files": 2
+            },
+            "files": [
+                "studio/src/map/StudyMap.tsx",
+                "studio/src/styles/map.css"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 23,
+            "title": "ALLEGRO plate inclination: explain what changes with the inclination",
+            "url": "https://github.com/key4hep/k4OptHub/pull/23",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The problem writes 18 values into the ALLEGRO geometry for every inclination. Why was only in YAML comments. They are now four changes with a title and an explanation, which Studio shows on the problem's page: number of plates, liquid-argon gap, readout layers, and energy recorded in absorbers and PCB.\n\n**More precise than before**\n- The liquid-argon gap at the inner radius was called fixed. It is approximate, because the number of plates is rounded to an even number: within 3 \u00b5m per side from 35\u00b0 to 60\u00b0 (at most 2.4 \u00b5m, calculated from the k4geo constants for angles in between too; above about 67\u00b0 it would be more).\n- Making the absorbers and the PCB sensitive changes no material or dimension, but splits them by layer, which slightly changes the Geant4 steps. The YAML said it does not cha\u2026",
+            "diff": {
+                "additions": 63,
+                "deletions": 41,
+                "files": 3
+            },
+            "files": [
+                "problems/allegro/o1_v03/ecal_plate_inclination.yaml",
+                "requirements.txt",
+                "studies/allegro/o1_v03/ecal_plate_inclination/README.md"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 395,
+            "title": "Leave no error behind when Studio removes a plot as it is drawn",
+            "url": "https://github.com/key4hep/k4Opt/pull/395",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The Studio workflow failed on main after #394 with `Cannot read properties of undefined (reading '_redrawFromAutoMarginCount')`, in the browser test \"the way in and out needs no mouse\". It is a race in the plot, not something #394 broke.\n\n**Cause:** Plotly finishes a drawing in a promise. If the reader opens the settings of a trial right as the plot is first drawn, Studio removes the plot before Plotly is done. The promise is then rejected, and nothing handled that.\n\n**Fix:** The error is ignored if the plot is no longer in the page. Errors of a plot that is still there are reported as before.\n\n**Tests:** A new browser test leaves the plot at exactly that moment. It fails every time without the fix, with the same error as on main, and passes with it. Lint, types, unit tests, build, and the\u2026",
+            "diff": {
+                "additions": 29,
+                "deletions": 7,
+                "files": 2
+            },
+            "files": [
+                "studio/e2e/nested.spec.ts",
+                "studio/src/figure/Plot.tsx"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 394,
+            "title": "Studio links the Hub and Results; the docs no longer repeat the Hub",
+            "url": "https://github.com/key4hep/k4Opt/pull/394",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A study in the Hub is a recipe, and a study in Results is a run of one. The two were hardly connected, and the documentation showed the Hub a second time.\n\n**Studio**\n- A study of the Hub has the links \\\"Published studies\\\" (those of the same problem) and \\\"Method and checks\\\" (its README on GitHub).\n- A published study has the link \\\"Recipe in k4OptHub\\\", if k4OptHub has a problem of the same name. It leads to the only study of that problem, or else to the problem. Names alone are compared, which the tooltip says.\n- For this a published study asks for `hub.json` once it is shown. If the Hub is out of reach, there is no link and nothing else changes. The list of studies still asks for nothing of the Hub.\n\n**Documentation**\n- The generated pages under `hub/explore/` are removed, with `scrip\u2026",
+            "diff": {
+                "additions": 230,
+                "deletions": 682,
+                "files": 37
+            },
+            "files": [
+                ".github/workflows/docs.yml",
+                ".gitignore",
+                "docs/contributing/documentation.md",
+                "docs/contributing/studio.md",
+                "docs/hub/adapt-a-study.md",
+                "docs/hub/contribute/add-a-study.md",
+                "docs/hub/contribute/add-an-evaluator.md",
+                "docs/hub/contribute/validation.md",
+                "docs/hub/index.md",
+                "docs/hub/reuse-components.md",
+                "docs/hub/run-a-study.md",
+                "docs/reference/cli.md",
+                "docs/requirements.txt",
+                "k4opt/hub/__init__.py",
+                "k4opt/hub/catalog.py",
+                "k4opt/hub/checkout.py",
+                "k4opt/hub/cli.py",
+                "mkdocs.yml",
+                "scripts/hub_catalog.py",
+                "studio/e2e/catalog.spec.ts",
+                "studio/e2e/effects.spec.ts",
+                "studio/e2e/hub.spec.ts",
+                "studio/e2e/map.spec.ts",
+                "studio/e2e/nested.spec.ts",
+                "studio/e2e/studio.spec.ts",
+                "studio/src/components/StudyHeading.tsx",
+                "studio/src/hub/Item.tsx",
+                "studio/src/hub/read.ts",
+                "studio/src/hub/recipe.ts",
+                "studio/src/pages/Published.tsx"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 393,
+            "title": "Evaluators can declare that a problem should require them",
+            "url": "https://github.com/key4hep/k4Opt/pull/393",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A check such as `geometry.check` should decide whether a candidate is valid, so its docs ask for `required: true` in the problem file. The block copied from the Hub left that out: whoever pasted it got a diagnostic that lets broken geometries through.\n\nAn evaluator can now say so on its class:\n\n```python\nclass GeometryCheck(Evaluator):\n    name, version = \"geometry.check\", \"1\"\n    required = True\n```\n\n- `k4opt hub export` writes `required` for each evaluator, and Studio adds `required: true` to the block to copy.\n- Running a study does not change: the problem file still decides, and k4opt reads the declaration only for the Hub.\n- Anything but `True` or `False` is refused.\n\nkey4hep/k4OptHub#20 has the one line for `geometry.check`.\n\nTested: the unit tests of the Hub, the evaluation componen\u2026",
+            "diff": {
+                "additions": 36,
+                "deletions": 2,
+                "files": 11
+            },
+            "files": [
+                "docs/contributing/documentation.md",
+                "docs/reference/evaluator-api.md",
+                "k4opt/evaluation/base.py",
+                "k4opt/evaluation/declaration.py",
+                "k4opt/hub/evaluators.py",
+                "studio/src/hub/read.ts",
+                "studio/src/hub/usage.ts",
+                "studio/tests/hub.json",
+                "studio/tests/hub.test.ts",
+                "tests/unit/evaluation/test_declaration.py",
+                "tests/unit/hub/test_export.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 392,
+            "title": "Studio: the Hub, to browse and reuse what k4OptHub holds",
+            "url": "https://github.com/key4hep/k4Opt/pull/392",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Studio gets a second part beside Results: the **Hub**, which shows what k4OptHub offers to reuse.\n\n- **List** (`?hub`): a tab each for studies, problems, samples and evaluators, and one search for all, by words, particle symbols or names.\n- **Pages** (`?hub=KEY`): what an entry is for, its study map, what it is made of and where it is used, and its source code. An evaluator shows what to copy into a problem and what to fill in. A study shows the commands that run it.\n- **To Results and back**: evaluators and problems lead to the published studies with that name. Each part opens where you left it.\n\nEverything shown comes from the [`hub.json`](https://key4hep.github.io/k4OptHub/hub.json) that k4OptHub publishes with each merge, so a new entry appears without a change here. Results and the Hu\u2026",
+            "diff": {
+                "additions": 8702,
+                "deletions": 197,
+                "files": 53
+            },
+            "files": [
+                ".github/workflows/studio.yml",
+                "docs/contributing/studio.md",
+                "docs/hub/index.md",
+                "k4opt/hub/catalog.py",
+                "k4opt/hub/evaluators.py",
+                "k4opt/hub/maps.py",
+                "k4opt/problem/__init__.py",
+                "k4opt/problem/_evaluators.py",
+                "openshift/deployment.yaml",
+                "studio/README.md",
+                "studio/e2e/hub.spec.ts",
+                "studio/nginx.conf",
+                "studio/publication.conf",
+                "studio/src/catalog/Catalog.tsx",
+                "studio/src/catalog/SearchField.tsx",
+                "studio/src/catalog/particles.ts",
+                "studio/src/components/CopyText.tsx",
+                "studio/src/components/Page.tsx",
+                "studio/src/components/Sections.tsx",
+                "studio/src/hub/Hub.tsx",
+                "studio/src/hub/Item.tsx",
+                "studio/src/hub/code.ts",
+                "studio/src/hub/link.ts",
+                "studio/src/hub/parts.tsx",
+                "studio/src/hub/place.ts",
+                "studio/src/hub/read.ts",
+                "studio/src/hub/search.ts",
+                "studio/src/hub/usage.ts",
+                "studio/src/hub/words.ts",
+                "studio/src/map/Cards.tsx"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 384,
+            "title": "Bump python-discovery from 1.9.14 to 1.9.15",
+            "url": "https://github.com/key4hep/k4Opt/pull/384",
+            "author": "dependabot",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [python-discovery](https://github.com/tox-dev/python-discovery) from 1.9.14 to 1.9.15.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/python-discovery/releases\">python-discovery's releases</a>.</em></p>\n<blockquote>\n<h2>v1.9.15</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Bug fixes</h3>\n<ul>\n<li>List files the current user can execute in the POSIX <code>PATH</code> debug log, including owner-only executables (<a href=\"https://redirect.github.com/tox-dev/python-discovery/pull/319\">#319</a>) by <a href=\"https://github.com/gaborbernat\"><code>@\u200bgaborbernat</code></a>.</li>\n<li>Match <code>-arm64</code> and <code>-x86_64</code> to the architecture the target macOS <code>universal2</code> interpreter runs under (<a h\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 386,
+            "title": "Bump platformdirs from 4.15.1 to 4.16.0",
+            "url": "https://github.com/key4hep/k4Opt/pull/386",
+            "author": "dependabot",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [platformdirs](https://github.com/tox-dev/platformdirs) from 4.15.1 to 4.16.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/platformdirs/releases\">platformdirs's releases</a>.</em></p>\n<blockquote>\n<h2>4.16.0</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Changes</h3>\n<ul>\n<li><code>appname</code>, <code>appauthor</code>, <code>version</code> and names passed to <code>find_*_file</code> or <code>find_*_files</code> now raise <code>ValueError</code> if they contain a null byte (<a href=\"https://redirect.github.com/tox-dev/platformdirs/pull/782\">#782</a>) by <a href=\"https://github.com/Anshuman-Singhal\"><code>@\u200bAnshuman-Singhal</code></a> and <a href=\"https://github.com/gaborbernat\"><code>@\u200bgaborbernat</code></a>\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 383,
+            "title": "Docs: the k4OptHub catalog from the file k4OptHub publishes",
+            "url": "https://github.com/key4hep/k4Opt/pull/383",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The k4OptHub catalog in these docs is now made from https://key4hep.github.io/k4OptHub/hub.json, which k4OptHub's CI publishes with `k4opt hub export`. The script no longer reads the source of evaluators, so it needs neither k4opt nor a k4OptHub checkout, and settings are listed with what they mean instead of as code.\n\nTo see the catalog of your own checkout:\n\n```bash\nk4opt hub export ../k4OptHub --output hub.json\npython scripts/hub_catalog.py hub.json\n```\n\n**Merge only when the file is online**, after #381 and key4hep/k4OptHub#18: until then the docs build fails here.\n\nLinks lead to the k4OptHub revision the file describes, and the k4OptHub guides are checked against that revision. Each evaluator now also has its title, labels and inputs. \"Reuse components\" no longer shows settings that k\u2026",
+            "diff": {
+                "additions": 369,
+                "deletions": 313,
+                "files": 7
+            },
+            "files": [
+                ".github/workflows/docs.yml",
+                "docs/contributing/documentation.md",
+                "docs/hub/contribute/validation.md",
+                "docs/hub/reuse-components.md",
+                "docs/requirements.txt",
+                "scripts/hub_catalog.py",
+                "tests/unit/docs/test_hub_catalog.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 387,
+            "title": "Bump virtualenv from 21.18.1 to 21.19.0",
+            "url": "https://github.com/key4hep/k4Opt/pull/387",
+            "author": "dependabot",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [virtualenv](https://github.com/pypa/virtualenv) from 21.18.1 to 21.19.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/pypa/virtualenv/releases\">virtualenv's releases</a>.</em></p>\n<blockquote>\n<h2>21.19.0</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Changes</h3>\n<ul>\n<li>A leading <code>~</code> in <code>VIRTUALENV_CONFIG_FILE</code> now expands to your home directory, matching <code>app_data</code> and <code>extra_search_dir</code>. Use <code>./~/conf.ini</code> for a literal <code>~</code> directory (<a href=\"https://redirect.github.com/pypa/virtualenv/pull/3842\">#3842</a>) by <a href=\"https://github.com/Anshuman-Singhal\"><code>@\u200bAnshuman-Singhal</code></a> and <a href=\"https://github.com/gaborbernat\"><code>@\u200bgabo\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 381,
+            "title": "k4opt hub export: k4OptHub as one file, for Studio",
+            "url": "https://github.com/key4hep/k4Opt/pull/381",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Adds a command that writes what a k4OptHub checkout holds to one file:\n\n```bash\nk4opt hub export ../k4OptHub --output hub.json\n```\n\n- The file holds the studies, problems, samples and evaluators, how they are connected, and the map Studio draws of each. Its fields are described in *Contributing > Documentation*.\n- Evaluators are loaded as for a study, which runs their files. So the file also has the metrics that a problem's settings define, such as `resolution_at_45p6gev`. Nothing is simulated.\n- Anything k4opt cannot read or load fails the export, with the name of the file.\n- What a problem gives its evaluators (settings, collections, roles) and the metrics a study names are checked by the same code as when a study starts.\n- A sample file is read on its own. It may leave out what the `sta\u2026",
+            "diff": {
+                "additions": 2191,
+                "deletions": 70,
+                "files": 23
+            },
+            "files": [
+                "docs/contributing/documentation.md",
+                "docs/hub/contribute/add-a-study.md",
+                "docs/hub/contribute/add-an-evaluator.md",
+                "docs/reference/cli.md",
+                "k4opt/cli.py",
+                "k4opt/ddsim/__init__.py",
+                "k4opt/ddsim/command.py",
+                "k4opt/evaluation/__init__.py",
+                "k4opt/evaluation/settings.py",
+                "k4opt/execution/__init__.py",
+                "k4opt/execution/_binding.py",
+                "k4opt/execution/_conditions.py",
+                "k4opt/hub/__init__.py",
+                "k4opt/hub/catalog.py",
+                "k4opt/hub/checkout.py",
+                "k4opt/hub/cli.py",
+                "k4opt/hub/evaluators.py",
+                "k4opt/hub/maps.py",
+                "k4opt/problem/__init__.py",
+                "k4opt/problem/_samples.py",
+                "tests/unit/hub/test_export.py",
+                "tests/unit/problem/test_config_samples.py",
+                "tests/unit/test_components.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 382,
+            "title": "Evaluators say what they are, and a combined one can read its samples itself",
+            "url": "https://github.com/key4hep/k4Opt/pull/382",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "An evaluator can now say what it is in its own class, and a combined evaluator can read the events of its samples itself.\n\n**An evaluator describes itself**\n- `title` and `labels` on the class; `about` on a setting, a collection or a role: `Quantity(\"mm\", about=\"Size of a cell\")`, `Setting(200, about=\"Number of resamplings\")`.\n- All of it is optional. A missing or wrong setting is reported with its description: `missing ['layers'] (layers: Number of layers)`.\n- k4OptHub's catalog, and later Studio, show these texts, so nobody has to write them a second time.\n\n**A combined evaluator reads the events itself**\n- Until now it could only work on the files of another evaluator, so a problem had to bind two evaluators for one figure of merit.\n- A role that reads a stage (`Role(many=True, stage=\"s\u2026",
+            "diff": {
+                "additions": 622,
+                "deletions": 107,
+                "files": 27
+            },
+            "files": [
+                "docs/concepts/evaluators.md",
+                "docs/guides/combine-samples.md",
+                "docs/guides/write-an-evaluator.md",
+                "docs/reference/evaluator-api.md",
+                "docs/reference/problem.md",
+                "examples/workspace/evaluators/calo_photon.py",
+                "examples/workspace/evaluators/ecal_channels.py",
+                "examples/workspace/evaluators/hottest_cell.py",
+                "examples/workspace/evaluators/pfo_pi0.py",
+                "examples/workspace/evaluators/separation.py",
+                "examples/workspace/evaluators/shower_shape.py",
+                "k4opt/evaluation/__init__.py",
+                "k4opt/evaluation/base.py",
+                "k4opt/evaluation/declaration.py",
+                "k4opt/evaluation/settings.py",
+                "k4opt/execution/_binding.py",
+                "k4opt/execution/_work.py",
+                "k4opt/problem/_evaluators.py",
+                "k4opt/problem/_samples.py",
+                "k4opt/problem/contract.py",
+                "tests/unit/evaluation/test_base.py",
+                "tests/unit/evaluation/test_declaration.py",
+                "tests/unit/examples/test_calo_photon.py",
+                "tests/unit/execution/session/test_samples.py",
+                "tests/unit/execution/test_evaluators.py",
+                "tests/unit/execution/test_stages.py",
+                "tests/unit/problem/test_config_evaluators.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 388,
+            "title": "Bump library/node from 25-alpine to 26-alpine in /studio",
+            "url": "https://github.com/key4hep/k4Opt/pull/388",
+            "author": "dependabot",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "docker"
+            ],
+            "body": "Bumps library/node from 25-alpine to 26-alpine.\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=library/node&package-manager=docker&previous-version=25-alpine&new-version=26-alpine)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "studio/Dockerfile"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 391,
+            "title": "Bump pygments from 2.21.0 to 2.21.1 in /studio",
+            "url": "https://github.com/key4hep/k4Opt/pull/391",
+            "author": "dependabot",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [pygments](https://github.com/pygments/pygments) from 2.21.0 to 2.21.1.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/pygments/pygments/releases\">pygments's releases</a>.</em></p>\n<blockquote>\n<h2>2.21.1</h2>\n<p>We're happy to release a bugfix release with much needed fixes for ReDOS issues and others.</p>\n<ul>\n<li>\n<p>Fixed superlinear regex blowup bugs and infinite loops:</p>\n<ul>\n<li>Docker, Easytrieve, Org: Fix super-linear regex backtracking on a keyword followed by a long run of whitespace (reported by strnaier-cmyk and mootez-1337)</li>\n<li>Org: Fix quadratic running time on many unterminated blocks; an unterminated block now extends to the end of the text (reported by mootez-1337)</li>\n<li>APDL, Bash, Fish, Fortran, NCL, Pan, Tcsh:\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "studio/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 389,
+            "title": "Bump zensical from 0.1.6 to 0.1.7",
+            "url": "https://github.com/key4hep/k4Opt/pull/389",
+            "author": "dependabot",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [zensical](https://github.com/zensical/zensical) from 0.1.6 to 0.1.7.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/zensical/zensical/releases\">zensical's releases</a>.</em></p>\n<blockquote>\n<h2>0.1.7</h2>\n<h2>Summary</h2>\n<p>This version adds a native replacement for <a href=\"https://github.com/danielfrg/mkdocs-jupyter\"><code>mkdocs-jupyter</code></a>, bringing Jupyter notebooks to Zensical. Using your existing plugin configuration, you can publish notebooks alongside your Markdown documentation, including saved outputs, or execute them at build time. Code cells, execution prompts, tables, plots, equations and error messages integrate with both the <code>modern</code> and <code>classic</code> themes, including syntax highlighting, copy bu\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "docs/requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 385,
+            "title": "Bump https://github.com/astral-sh/ruff-pre-commit from v0.17.7 to 0.17.8",
+            "url": "https://github.com/key4hep/k4Opt/pull/385",
+            "author": "dependabot",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "pre_commit"
+            ],
+            "body": "Bumps [https://github.com/astral-sh/ruff-pre-commit](https://github.com/astral-sh/ruff-pre-commit) from v0.17.7 to 0.17.8.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/astral-sh/ruff-pre-commit/releases\">https://github.com/astral-sh/ruff-pre-commit's releases</a>.</em></p>\n<blockquote>\n<h2>v0.17.8</h2>\n<p>See: <a href=\"https://github.com/astral-sh/ruff/releases/tag/0.17.8\">https://github.com/astral-sh/ruff/releases/tag/0.17.8</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/astral-sh/ruff-pre-commit/commit/580f4ecf88124e8226fb96231fe92f115d14b339\"><code>580f4ec</code></a> Mirror: 0.17.8</li>\n<li><a href=\"https://github.com/astral-sh/ruff-pre-commit/commit/990c7dbf0f146ff5c0566bd9a51b927b\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".pre-commit-config.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 390,
+            "title": "Bump filelock from 4.6.1 to 4.7.0",
+            "url": "https://github.com/key4hep/k4Opt/pull/390",
+            "author": "dependabot",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "github-actions",
+            "labels": [
+                "dependencies",
+                "python"
+            ],
+            "body": "Bumps [filelock](https://github.com/tox-dev/filelock) from 4.6.1 to 4.7.0.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/tox-dev/filelock/releases\">filelock's releases</a>.</em></p>\n<blockquote>\n<h2>4.7.0</h2>\n<p><!-- raw HTML omitted --><!-- raw HTML omitted --></p>\n<h3>Features</h3>\n<ul>\n<li>On Windows, <code>mode=0o600</code> now limits access to new <code>SoftFileLock</code> markers and <code>StrictSoftFileLock</code> sentinels and claims to the owner, <code>SYSTEM</code> and <code>Administrators</code>. These files previously inherited the directory's permissions regardless of <code>mode</code> (<a href=\"https://redirect.github.com/tox-dev/filelock/pull/1229\">#1229</a>) by <a href=\"https://github.com/radhika1314\"><code>@\u200bradhika1314</code><\u2026",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4Opt",
@@ -842,22 +1513,74 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 349,
-            "title": "Queue deployments of the documentation, and retry the download in setup.sh",
-            "url": "https://github.com/key4hep/k4Opt/pull/349",
+            "repo": "k4OptHub",
+            "num": 22,
+            "title": "Link to the published results and to the Hub in Studio",
+            "url": "https://github.com/key4hep/k4OptHub/pull/22",
             "author": "jbeirer",
             "mergedAt": "2026-12-26",
             "mergedBy": "jbeirer",
             "labels": [],
-            "body": "Of the last 40 failed CI runs, 16 failed for one of two reasons that have nothing to do with the change they ran on:\n\n- **Documentation, 11 runs.** GitHub Pages refuses a deployment while another is under way, so of several merges within minutes all but one fail, and `main` shows red. Deployments now wait in line; of those that wait, only the newest is published.\n- **Pipeline, 5 runs.** `setup.sh` downloads `cvmfs-venv` in one attempt, which sometimes fails, probably because `raw.githubusercontent.com` limits requests (the reason was not shown). The unit tests then never start. The download is now repeated up to five times (curl waits 1, 2, 4, \u2026 s in between), and curl says why it failed, which a user on a new machine could not see either.\n\nTests: against a local server that answers 429 tw\u2026",
+            "body": "The results table in the README of the ALLEGRO study repeated by hand what is published in k4Opt Studio, and would be out of date after the next run.\n\n- **Study README**: links to the published scan and keeps what is needed to read it: how 50\u00b0 compares with 50.18\u00b0, the poor fit at 40\u00b0, the invalid candidate at 60\u00b0.\n- **README and CONTRIBUTING**: lead to the [Hub in k4Opt Studio](https://k4opt-dashboard.app.cern.ch/?hub) instead of the Explore pages of the k4Opt documentation, which are removed there.\n- **`publish.yml`**: no longer builds the k4Opt documentation with the exported catalog. The job that checks the k4OptHub guides against the pinned k4opt stays, now called `guides`.\n\nMerge this before the k4Opt pull request that removes `scripts/hub_catalog.py`: until then `publish.yml` on `ma\u2026",
             "diff": {
-                "additions": 6,
-                "deletions": 1,
+                "additions": 19,
+                "deletions": 36,
+                "files": 5
+            },
+            "files": [
+                ".github/workflows/publish.yml",
+                "CONTRIBUTING.md",
+                "README.md",
+                "studies/allegro/o1_v03/ecal_plate_inclination/README.md",
+                "tests/test_readmes.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 20,
+            "title": "geometry.check: say that a problem should require it",
+            "url": "https://github.com/key4hep/k4OptHub/pull/20",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A candidate whose geometry has overlaps should be invalid, not measured. `geometry.check` now declares `required = True`, so the block to copy from the Hub in k4Opt Studio includes `required: true`.\n\nThe present k4opt pin ignores the line; it takes effect once k4OptHub uses a k4opt with key4hep/k4Opt#393. Studies run as before: the problem file still decides, and `ecal_plate_inclination.yaml` sets it already.",
+            "diff": {
+                "additions": 1,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "evaluators/geometry/dd4hep_check.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 19,
+            "title": "CI: read hub.json alone, and retry the cvmfs-venv download",
+            "url": "https://github.com/key4hep/k4OptHub/pull/19",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "- `publish.yml`: k4Opt's documentation script now reads `hub.json`, so the fallback that read this checkout is gone. An error in the export now fails the check instead of being hidden by it.\n- `setup.sh`: the download of `cvmfs-venv` is tried again if it fails, and says why it failed. The first two publications on `main` stopped there.\n\nNot run locally: the workflow itself; the check of this pull request runs it.",
+            "diff": {
+                "additions": 2,
+                "deletions": 4,
                 "files": 2
             },
             "files": [
-                ".github/workflows/docs.yml",
+                ".github/workflows/publish.yml",
                 "setup.sh"
             ],
             "comments": [],
@@ -867,29 +1590,24 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 350,
-            "title": "Draw the Pareto front on top of the other trials",
-            "url": "https://github.com/key4hep/k4Opt/pull/350",
+            "repo": "k4OptHub",
+            "num": 18,
+            "title": "Publish hub.json for k4Opt Studio and the documentation",
+            "url": "https://github.com/key4hep/k4OptHub/pull/18",
             "author": "jbeirer",
             "mergedAt": "2026-12-26",
             "mergedBy": "jbeirer",
             "labels": [],
-            "body": "The scatter of trials, in Studio and in `trials_figure`, draws the Pareto front first and the dominated trials after it. The marks near the front then lie on top of it: in a study of 5,000 trials with a front of 74, almost none of the front could be seen, although it is what the plot is for. A handful of trials close to the front is enough to hide one. The parallel coordinates, the parameter effects and the catalog previews already draw the front on top.\n\nThe groups are drawn the other way around: trials without a result, infeasible, feasible, front. The key keeps its order through `legendrank`. `history_figure` shares the code, so its best trials are on top too; the entry of its step line comes after those of the marks.\n\nThe comparison file of Studio is regenerated: only the order of the \u2026",
+            "body": "Exports what k4OptHub holds to one file with `k4opt hub export` (key4hep/k4Opt#381) and publishes it from `main` at https://key4hep.github.io/k4OptHub/hub.json. k4Opt Studio and the k4Opt documentation will show that file.\n\n- The export runs with the k4opt this repository pins, on every pull request too: a study, problem or evaluator that cannot be read or loaded fails there.\n- What is merged is published as soon as the k4Opt documentation builds with it. An older run, also one started again by hand, never replaces what a newer one published, and a daily run publishes again what failed.\n- The k4Opt documentation is built with the export on every pull request. This replaces `docs.yml`.\n- The nightly k4opt update proposes a new k4opt only if the export works with it.\n\n**Before merging**\n1. M\u2026",
             "diff": {
-                "additions": 713,
-                "deletions": 606,
-                "files": 8
+                "additions": 102,
+                "deletions": 47,
+                "files": 3
             },
             "files": [
-                "k4opt/visualization/trials.py",
-                "studio/e2e/nested.spec.ts",
-                "studio/e2e/studio.spec.ts",
-                "studio/src/figure/draw.ts",
-                "studio/tests/draw.test.ts",
-                "studio/tests/figures.json",
-                "tests/unit/visualization/test_studio.py",
-                "tests/unit/visualization/test_trials.py"
+                ".github/workflows/docs.yml",
+                ".github/workflows/k4opt-update.yml",
+                ".github/workflows/publish.yml"
             ],
             "comments": [],
             "comments_total": 0,
@@ -898,25 +1616,140 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 346,
-            "title": "Let the unit tests pass in any order and with k4opt installed in place",
-            "url": "https://github.com/key4hep/k4Opt/pull/346",
+            "repo": "k4OptHub",
+            "num": 17,
+            "title": "Evaluators that work on their own and say what they are",
+            "url": "https://github.com/key4hep/k4OptHub/pull/17",
             "author": "jbeirer",
             "mergedAt": "2026-12-26",
             "mergedBy": "jbeirer",
             "labels": [],
-            "body": "Several unit tests fail on an unchanged `main`, depending on how k4opt is installed, which tests ran before, or the second they start in:\n\n- `test_the_command_runs_each_trial_in_a_worker_unless_told_inline` fails after `test_an_entered_k4opt_runs_on_the_profile_it_was_given` in the same worker: that test leaves the container it was told of in `_where._CONTAINER`. The shared fixture that resets what a process is told of itself now resets it too.\n- `test_a_study_of_a_local_workspace_is_started_from_a_copy_the_jobs_see` expects no git checkouts among the copies. With k4opt installed in place, as `setup.sh` does, k4opt itself is one. The test now checks that the workspace, which is no checkout, is not listed.\n- Two tests of `test_observe.py` do not say which directory the observed program star\u2026",
+            "body": "Every evaluator now works on its own and says what it is.\n\n**`calo.energy_resolution` needs no other evaluator**\n- It reads the simulations of its samples itself. Before, a problem also had to bind `calo.layer_energies` and pass on its files.\n- `calo.layer_energies` stays, for anyone who wants the energies of each layer. Both read the hits with the same code, `calo_layers.py`.\n- The ALLEGRO problem therefore binds `geometry.check` and `calo.energy_resolution` only.\n\n**The cell ID encoding and the number of layers come from the simulation**\n- ddsim writes the encoding into its file, and the layers go up to the outermost one that was hit in any sample. Nobody types either of them any more, and they cannot disagree with the geometry.\n- Layers may be counted from 0 or 1. The outermost layers t\u2026",
             "diff": {
-                "additions": 9,
-                "deletions": 7,
-                "files": 4
+                "additions": 627,
+                "deletions": 213,
+                "files": 18
             },
             "files": [
+                "evaluators/calorimetry/calo_layers.py",
+                "evaluators/calorimetry/energy_resolution.py",
+                "evaluators/calorimetry/layer_energies.py",
+                "evaluators/calorimetry/sampling_calibration.py",
+                "evaluators/geometry/dd4hep_check.py",
+                "labels.yaml",
+                "problems/allegro/o1_v03/ecal_plate_inclination.yaml",
+                "pyproject.toml",
+                "requirements.txt",
                 "tests/conftest.py",
-                "tests/unit/execution/test_environment.py",
-                "tests/unit/optimization/test_placement.py",
-                "tests/unit/software/test_observe.py"
+                "tests/integration/allegro_photons.yaml",
+                "tests/integration/test_allegro.py",
+                "tests/test_evaluators.py",
+                "tests/test_readmes.py",
+                "tests/unit/calorimetry/test_calo_layers.py",
+                "tests/unit/calorimetry/test_energy_resolution.py",
+                "tests/unit/calorimetry/test_helpers.py",
+                "titles.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 16,
+            "title": "ALLEGRO ECAL study: the published scan, what it needs, and titles for the catalog",
+            "url": "https://github.com/key4hep/k4OptHub/pull/16",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Prepares the ALLEGRO ECAL study and the catalog's titles for the k4OptHub page in Studio.\n\n**The study's README and comments**\n- The scan is published: status, a link to its results in Studio, and that the results are not validated as physics.\n- The results of the five valid inclinations, with what can and cannot be concluded from them.\n- Why 60\u00b0 is invalid: above about 55\u00b0 the liquid argon between the plates sticks out of its bath, by up to 0.4 mm at 60\u00b0.\n- What the scan needs: 8 to 10 hours with 8 workers, 330 GB of disk, and up to 8.5 GB of memory for each of its 48 simulations. The command suggests 8 workers and says what limits the number.\n\n**Titles**\n- `titles.yaml` gives each evaluator and problem a readable title. It is a file of its own so that the evaluators, the problem and the \u2026",
+            "diff": {
+                "additions": 104,
+                "deletions": 18,
+                "files": 5
+            },
+            "files": [
+                "studies/allegro/o1_v03/ecal_plate_inclination/README.md",
+                "studies/allegro/o1_v03/ecal_plate_inclination/scan.yaml",
+                "studies/allegro/o1_v03/ecal_plate_inclination/smoke.yaml",
+                "tests/test_readmes.py",
+                "titles.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 14,
+            "title": "Update k4opt to k4Opt's newest main",
+            "url": "https://github.com/key4hep/k4OptHub/pull/14",
+            "author": "github-actions",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Every test of k4OptHub passed with this k4opt, in the workflow `k4opt update`. Until this is merged, every newer version that passes replaces it here.",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 84,
+            "title": "getGeometryNumbers: solenoid field and its extent from the DD4hep field used by the simulation",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/84",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "`geometry/getGeometryNumbers.py` now reads the solenoid field from the DD4hep field object of the detector (the field of type solenoid, `GlobalSolenoid` in ALLEGRO), i.e. the field used by the simulation, instead of the constants `SolenoidField` and `SolenoidReturnField`. Besides the two fields, it writes their extent:\n- `solenoid_field_rmax_mm`: the radius up to which the field inside the solenoid is used (`inner_radius`);\n- `solenoid_return_field_rmax_mm`: the radius up to which the field outside the solenoid is used (`outer_radius`);\n- `solenoid_field_zmax_mm`: the half length of the field in z (`zmax`).\n\nThe values of `solenoid_field_T` and `solenoid_return_field_T` do not change. If the detector does not have exactly one field of type solenoid, the five keys are reported as missing.\n\n\u2026",
+            "diff": {
+                "additions": 21,
+                "deletions": 3,
+                "files": 1
+            },
+            "files": [
+                "geometry/getGeometryNumbers.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 83,
+            "title": "plot_paper.py: ALLEGRO plot style, any number of files, option to drop the low-energy points",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/83",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-26",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "`mva_cluster_calibrations/plot_paper.py`, which overlays the energy resolution vs energy of the calibrated clusters of the two barrel ECAL variants (LAr/Pb and LKr/W), gets new options:\n- `--json <file> --label <label>` (repeated): overlay any number of `*_with_fitparams.json` files (of `test_calibration.py`, or `calibration_with_fitparams.json` of the workflow). `--json1/--json2/--label1/--label2` still work.\n- `--style allegro`: ALLEGRO plot style of `plot_style` (found in the repository, no PYTHONPATH needed): style colours and markers, fit curves in the colour of their points, \"ALLEGRO Simulation\" label, info text (`--info`, default \"Single photons, ECAL barrel\").\n- `--emin <GeV>`: drop the points below that energy and fit again a/sqrt(E) (+) c on the other points, with `mva_tools.fit_\u2026",
+            "diff": {
+                "additions": 181,
+                "deletions": 93,
+                "files": 2
+            },
+            "files": [
+                "mva_cluster_calibrations/README.md",
+                "mva_cluster_calibrations/plot_paper.py"
             ],
             "comments": [],
             "comments_total": 0,
@@ -998,520 +1831,6 @@
             },
             "files": [
                 "dashboard/requirements.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 345,
-            "title": "Copy local builds, k4geo and CLDConfig, so that a rebuild stops no study",
-            "url": "https://github.com/key4hep/k4Opt/pull/345",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Closes #197. Fourth of four pull requests: merge #342, #343 and #344 first.\n\nA study now also runs from copies of your own builds of Key4hep packages (`k4_local_repo`), your own k4geo (`K4GEO`) and your own CLDConfig (`CLDCONFIG`). You can rebuild, edit or delete them while it runs. Until now, that stopped the study.\n\n**How**\n\n- Each installation that `CMAKE_PREFIX_PATH` names and another variable leads into is copied whole. Every variable that led to it leads to the copy.\n- Key4hep libraries carry their installation directory as `RPATH`, which wins over `LD_LIBRARY_PATH`. A plain copy would silently load the original. In the copy this entry becomes a `RUNPATH`, which `LD_LIBRARY_PATH` wins over (one number in the file; the build-id stays), and it leads into the copy.\n- Before the study st\u2026",
-            "diff": {
-                "additions": 1765,
-                "deletions": 245,
-                "files": 28
-            },
-            "files": [
-                "docs/contributing/development.md",
-                "docs/guides/large-studies.md",
-                "docs/guides/run-on-htcondor.md",
-                "docs/guides/run-on-slurm.md",
-                "docs/reference/profiles.md",
-                "docs/reference/statuses.md",
-                "k4opt/execution/_builds.py",
-                "k4opt/execution/_environment.py",
-                "k4opt/execution/_placement.py",
-                "k4opt/execution/_snapshot.py",
-                "k4opt/execution/cli.py",
-                "k4opt/geometry/source.py",
-                "k4opt/optimization/cli.py",
-                "k4opt/revision.py",
-                "k4opt/software/keep.py",
-                "k4opt/software/source.py",
-                "k4opt/workspace.py",
-                "tests/conftest.py",
-                "tests/integration/optimization/test_frozen_cld.py",
-                "tests/integration/optimization/test_local_builds.py",
-                "tests/support/local_repo.py",
-                "tests/support/shell.py",
-                "tests/unit/execution/test_builds.py",
-                "tests/unit/execution/test_environment.py",
-                "tests/unit/execution/test_snapshot.py",
-                "tests/unit/optimization/test_frozen_studies.py",
-                "tests/unit/optimization/test_placement.py",
-                "tests/unit/software/test_keep.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 344,
-            "title": "Run studies on this machine from copies too, as batch studies do",
-            "url": "https://github.com/key4hep/k4Opt/pull/344",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Third of four pull requests for #197: merge #342 and #343 first.\n\n**Before:** a study on your own machine ran on your files as they were. Editing an evaluator, installing a package or switching the Git branch stopped it, and it could not be resumed afterwards.\n\n**Now:** `k4opt optimize` and `k4opt evaluate` copy your workspace, k4opt and your Python packages first, then run from the copies, as batch studies do since #343. You can keep working while a study runs. Your change takes effect in the next study you start. A study started on your machine can be resumed on a batch system if the batch machines see everything it uses, your home directory included. The other way round always works.\n\n### What changes for you\n\n- **Submodules and other Git repositories in your workspace are copied too**,\u2026",
-            "diff": {
-                "additions": 1288,
-                "deletions": 257,
-                "files": 44
-            },
-            "files": [
-                "docs/guides/custom-strategy.md",
-                "docs/guides/large-studies.md",
-                "docs/guides/write-an-evaluator.md",
-                "docs/reference/profiles.md",
-                "docs/reference/statuses.md",
-                "k4opt/cli.py",
-                "k4opt/execution/__init__.py",
-                "k4opt/execution/_entry.py",
-                "k4opt/execution/_environment.py",
-                "k4opt/execution/_placement.py",
-                "k4opt/execution/_restart.py",
-                "k4opt/execution/_snapshot.py",
-                "k4opt/execution/_where.py",
-                "k4opt/execution/batch/__init__.py",
-                "k4opt/execution/cli.py",
-                "k4opt/execution/profiles.py",
-                "k4opt/optimization/_check.py",
-                "k4opt/optimization/_config.py",
-                "k4opt/optimization/_custom.py",
-                "k4opt/optimization/_identity.py",
-                "k4opt/optimization/_render.py",
-                "k4opt/optimization/_run.py",
-                "k4opt/revision.py",
-                "k4opt/terminal.py",
-                "k4opt/workspace.py",
-                "pyproject.toml",
-                "tests/conftest.py",
-                "tests/integration/optimization/test_frozen_cld.py",
-                "tests/support/in_place.py",
-                "tests/unit/execution/test_entry.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 343,
-            "title": "Give batch jobs the environment a study was started from",
-            "url": "https://github.com/key4hep/k4Opt/pull/343",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Second of three pull requests for #197. It builds on #342, so merge that one first.\n\n**Before:** a study on HTCondor or Slurm set up its software again in every job. Reinstalling a package, updating the virtual environment or editing code while the study ran changed what the later jobs did, or stopped the study.\n\n**Now:** a study runs in the environment of the shell it was started from, with your Python code copied. You can edit, update or delete the originals while it runs, and resume it afterwards from any shell.\n\n### What happens to what\n\n| | |\n| --- | --- |\n| Python packages, code installed with `pip install -e`, local directories on `PYTHONPATH`, programs of the virtual environment | copied; Python finds them in the same order as before |\n| Variables of the shell | passed on, from a f\u2026",
-            "diff": {
-                "additions": 1810,
-                "deletions": 549,
-                "files": 22
-            },
-            "files": [
-                "docs/guides/run-on-htcondor.md",
-                "docs/guides/run-on-slurm.md",
-                "docs/reference/profiles.md",
-                "k4opt/execution/_entry.py",
-                "k4opt/execution/_environment.py",
-                "k4opt/execution/_placement.py",
-                "k4opt/execution/_restart.py",
-                "k4opt/execution/_snapshot.py",
-                "k4opt/execution/batch/_mounts.py",
-                "k4opt/execution/cli.py",
-                "k4opt/software/identity.py",
-                "k4opt/software/overlays.py",
-                "tests/support/batch.py",
-                "tests/support/shell.py",
-                "tests/unit/execution/test_entry.py",
-                "tests/unit/execution/test_environment.py",
-                "tests/unit/execution/test_relay.py",
-                "tests/unit/execution/test_snapshot.py",
-                "tests/unit/optimization/test_frozen_studies.py",
-                "tests/unit/optimization/test_placement.py",
-                "tests/unit/software/test_identity.py",
-                "tests/unit/software/test_overlays.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 342,
-            "title": "Notice edits to packages that an import hook leads to",
-            "url": "https://github.com/key4hep/k4Opt/pull/342",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "First step for #197.\n\n## What went wrong\n\nA study is meant to run on one version of the software, and to stop if that changes. For some packages installed with `pip install -e` it did not.\n\n`pip install -e` works in two ways. Some packages put their folder on Python's path, which k4opt follows. Others install an import hook, which k4opt did not follow. If a program that an evaluator starts imports such a package, you could interrupt the study, edit the package and resume: k4opt accepted this without a warning. In a test, one study held results of `V='one'` and `V='two'`.\n\n(If the evaluator itself imports the package, #336 already stops the study.)\n\n## Now\n\nk4opt finds these packages by their metadata, and an edit stops the study or refuses the resume:\n\n```\ncannot resume: it ran on other so\u2026",
-            "diff": {
-                "additions": 635,
-                "deletions": 34,
-                "files": 5
-            },
-            "files": [
-                "k4opt/software/identity.py",
-                "k4opt/software/observe.py",
-                "k4opt/software/overlays.py",
-                "k4opt/software/source.py",
-                "tests/unit/software/test_editable.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 341,
-            "title": "Leave no hover of a plot behind when Studio removes it",
-            "url": "https://github.com/key4hep/k4Opt/pull/341",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\nIf you opened another study while the pointer was on the selected trial, the browser console could show\n\n```\nTypeError: Cannot read properties of undefined (reading 'hoversubplots')\n```\n\nThe page itself went on working. It was rare, but it made a browser test fail now and then, such as [this run on `main`](https://github.com/key4hep/k4Opt/actions/runs/51827371540).\n\nPlotly looks for the mark under the pointer up to 50 ms after a move, on a timer. On the selected trial, Studio asked it for another hover from within that timer. If this came exactly 50 ms after the last one, Plotly started a second timer and lost track of it, so removing the plot did not cancel it. This came with #305.\n\n## Now\n\nStudio asks for that hover once Plotly is done with its own, so removing the pl\u2026",
-            "diff": {
-                "additions": 25,
-                "deletions": 2,
-                "files": 2
-            },
-            "files": [
-                "studio/e2e/nested.spec.ts",
-                "studio/src/figure/Plot.tsx"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 326,
-            "title": "Do not take an empty PYTHONPATH entry as the working directory",
-            "url": "https://github.com/key4hep/k4Opt/pull/326",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\n`k4_local_repo` leaves a trailing `:` on `PYTHONPATH`. k4opt read that empty entry as \"the directory I was started in\" and counted every Python file there as part of the study's software. Saving an unrelated `plots.py` there had two effects:\n\n- a running study stopped with \"the software changed after the session opened\";\n- a finished or interrupted study refused to resume, because \"it ran on other software\".\n\n## Now\n\nAn empty entry of `PYTHONPATH` stays as it is written, as already for `ROOT_INCLUDE_PATH`. An entry `.` is still identified by its files, since it names the directory on purpose.\n\nThis holds for an empty entry anywhere, also at the start: `PYTHONPATH=$PYTHONPATH:/some/dir` leaves one there when the variable was not set. To a stage, an empty entry means the \u2026",
-            "diff": {
-                "additions": 23,
-                "deletions": 6,
-                "files": 2
-            },
-            "files": [
-                "k4opt/software/overlays.py",
-                "tests/unit/software/test_overlays.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 340,
-            "title": "Notice compiled modules, and those a strategy imports from elsewhere",
-            "url": "https://github.com/key4hep/k4Opt/pull/340",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\nA study is meant to go on only with the code it was started with. After #336 two cases were still missed:\n\n- an evaluator that imports a compiled module (`.so`);\n- a search strategy of your own that imports a module from another directory, such as `common/`.\n\nYou could change either between trials, or before a resume, and k4opt said nothing.\n\n## Now\n\n- **Evaluators:** a compiled module is treated like a Python one. The trial's record names it, the study keeps a copy, and it is not resumed after a change.\n- **Strategies:** `study.json` records the modules the strategy imports from other directories, by name and hash, without their paths. The study keeps a copy, stops if one changes while it runs, and is not resumed after a change:\n\n```\nthe modules the strategy's file imp\u2026",
-            "diff": {
-                "additions": 230,
-                "deletions": 44,
-                "files": 11
-            },
-            "files": [
-                "docs/guides/custom-strategy.md",
-                "docs/guides/write-an-evaluator.md",
-                "k4opt/_imports.py",
-                "k4opt/optimization/_custom.py",
-                "k4opt/optimization/_strategy.py",
-                "k4opt/optimization/_study.py",
-                "k4opt/software/keep.py",
-                "k4opt/software/reads.py",
-                "k4opt/usercode.py",
-                "tests/unit/optimization/test_custom_strategy.py",
-                "tests/unit/optimization/test_evaluator_reads.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 320,
-            "title": "Add k4opt study check, which checks a trial on new events",
-            "url": "https://github.com/key4hep/k4Opt/pull/320",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "**Merge #324 first.** This branch contains it, so its changes show here until then.\n\nCloses #110.\n\nThe best trial of a study was partly selected for its fluctuations, so its values are optimistic. Until now, checking it on new events meant copying its values into a study file by hand and working out a safe `--replicate`.\n\n```\n$ k4opt study check runs/nested 5 --output examples/workspace/studies/check-trial-5.yaml\nwritten   examples/workspace/studies/check-trial-5.yaml\nevents    as many as the study; more of them give smaller uncertainties\nrun it    k4opt evaluate examples/workspace/studies/check-trial-5.yaml --output runs/nested-check-trial-5\n```\n\n- The file holds the trial's values and the study's problem, seed and events.\n- The file also states the first replicate that no level of the st\u2026",
-            "diff": {
-                "additions": 712,
-                "deletions": 46,
-                "files": 16
-            },
-            "files": [
-                "docs/getting-started/features.md",
-                "docs/guides/inspect-results.md",
-                "docs/guides/nested-optimization.md",
-                "docs/reference/cli.md",
-                "docs/reference/study.md",
-                "k4opt/optimization/__init__.py",
-                "k4opt/optimization/_check.py",
-                "k4opt/optimization/_config.py",
-                "k4opt/optimization/_evaluate.py",
-                "k4opt/optimization/_events.py",
-                "k4opt/optimization/_identity.py",
-                "k4opt/optimization/_show.py",
-                "k4opt/optimization/_spec.py",
-                "k4opt/optimization/cli.py",
-                "k4opt/optimization/studymap.py",
-                "tests/unit/optimization/test_nested.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 338,
-            "title": "Look for secrets inside the binary files of a published patch",
-            "url": "https://github.com/key4hep/k4Opt/pull/338",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\n`k4opt publish` looks for tokens, passwords and private keys in what it would publish, and stops if it finds one. The changes of a local checkout are published as a git patch, and git compresses binary files in it. The scan read only the compressed text, so a token in an SQLite database or a pickle in the checkout was published without a warning, and anyone could recover it by applying the patch.\n\n## Now\n\nThe scan unpacks the binary files of a patch, whether git wrote them whole or as a difference, and looks into them. A binary file it cannot unpack completely, or that is larger than 256 MiB, also stops the publication. Of a difference, only the added parts can be looked into: a token of which a part was already in the old file is not found.\n\nData that is compressed ins\u2026",
-            "diff": {
-                "additions": 149,
-                "deletions": 1,
-                "files": 2
-            },
-            "files": [
-                "k4opt/publication/artifacts.py",
-                "tests/unit/publication/test_artifacts.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 337,
-            "title": "Leave a trial unfinished when what all trials run on changes",
-            "url": "https://github.com/key4hep/k4Opt/pull/337",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\nA study stops if something all its trials run on changes, for example if you install a package while it runs. The trial under way then ended as `error`, although nothing was wrong with its candidate, and an `error` is never evaluated again. After undoing the change and `--resume`:\n\n- a grid had a permanent hole, which a higher `--trials` does not fill;\n- a nested study chose its best setting without that trial. The trial above was `valid` with the wrong setting, and nothing said so. In the test the best value was 1.0 and the study reported 1.5.\n\n## Now\n\nThe study still stops, but the trial stays unfinished, as after Ctrl-C:\n\n```\ntrial 2 stops the study (trial-000002 was left running: once that is as it was, k4opt optimize --resume evaluates it again): the software chang\u2026",
-            "diff": {
-                "additions": 163,
-                "deletions": 31,
-                "files": 7
-            },
-            "files": [
-                "docs/reference/statuses.md",
-                "k4opt/execution/_baseline.py",
-                "k4opt/execution/errors.py",
-                "k4opt/optimization/_trials.py",
-                "tests/unit/optimization/test_changed_session.py",
-                "tests/unit/optimization/test_lost_trials.py",
-                "tests/unit/optimization/test_resume.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 335,
-            "title": "Say when a git repository within a checkout is not kept",
-            "url": "https://github.com/key4hep/k4Opt/pull/335",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\nk4opt keeps the state of a local checkout, so that a study can be rebuilt and published. If the checkout holds another git repository (a clone inside it, or a submodule with edited files), git records only that repository's commit. The edited files were neither kept nor mentioned: the study counted as complete, and `k4opt publish` said that the code is available.\n\n## Now\n\nSuch a repository is listed as not kept, as an untracked file that is too large already was. The study then says that its source is incomplete, and why. A submodule without edited files counts as before.\n\nThe files themselves are still not kept. To have them kept, add them to the checkout itself, or commit and push them in the submodule.\n\n## Tests\n\nNew unit tests for a clone inside a checkout and for a\u2026",
-            "diff": {
-                "additions": 70,
-                "deletions": 15,
-                "files": 5
-            },
-            "files": [
-                "k4opt/publication/artifacts.py",
-                "k4opt/software/readiness.py",
-                "k4opt/software/source.py",
-                "tests/unit/software/test_readiness.py",
-                "tests/unit/software/test_source.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 333,
-            "title": "Keep the machine's name and hidden paths out of published CMake options",
-            "url": "https://github.com/key4hep/k4Opt/pull/333",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\n`k4opt publish` publishes, if you agree to it, the CMake options of a local build, \"without its paths\". Two things slipped through:\n\n- `SITE`, which CTest sets to the name of the machine, for example an internal node;\n- a home directory behind a public path, as in `CMAKE_PREFIX_PATH=/cvmfs/a/b:/home/<user>/x`, because only the start of each part between `;` was checked.\n\n## Now\n\n`SITE` and `BUILDNAME` are left out, as `CMAKE_INSTALL_PREFIX` already was. A value is published only if every path in it is public, however they are separated, and also if it leads elsewhere through `..`. The command CTest writes (`MAKECOMMAND`) is still published.\n\nPublications made before this change keep what they published.\n\n## Tests\n\nNew unit test for both cases, and one that lists of publ\u2026",
-            "diff": {
-                "additions": 36,
-                "deletions": 2,
-                "files": 2
-            },
-            "files": [
-                "k4opt/publication/artifacts.py",
-                "tests/unit/publication/test_artifacts.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 332,
-            "title": "Refuse a geometry that takes in a file as an XML entity",
-            "url": "https://github.com/key4hep/k4Opt/pull/332",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\nA compact file can pull in another file as an XML entity instead of with `<include>`:\n\n```xml\n<!DOCTYPE lccdd [<!ENTITY extra SYSTEM \"extra.inc\">]>\n<lccdd> ... &extra; ... </lccdd>\n```\n\nDD4hep reads `extra.inc`. k4opt did not follow it and said nothing, so the copy of the geometry it simulates lacked the file. DD4hep logs one line for that and loads the rest. In a test with CLD_o2_v09 and its yoke endcap moved into such a file, the original has 41 detectors and k4opt's copy 40.\n\n## Now\n\nSuch a geometry is refused when it is read, with the advice to use `<include ref=\"FILE\"/>`. So is one whose `DOCTYPE` names another file. Entities that are plain text still work.\n\nNone of the detectors tried (CLD_o2_v09, ALLEGRO_o1_v03, IDEA_o1_v03, ILD_l5_v02) uses this; it concerns geo\u2026",
-            "diff": {
-                "additions": 65,
-                "deletions": 15,
-                "files": 2
-            },
-            "files": [
-                "k4opt/geometry/xmlio.py",
-                "tests/unit/geometry/test_discovery.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 331,
-            "title": "Say which evaluator classes a study takes from Python",
-            "url": "https://github.com/key4hep/k4Opt/pull/331",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\nThe Python API page says that `optimize(..., implementations=...)` takes an evaluator class defined in a notebook. It always refuses one, because a study can only be resumed if k4opt knows that the evaluator's code is the same. With `workers=2` the message advised `workers='inline'`, which is refused as well.\n\n## Now\n\n- The page shows `load_evaluator(\"evaluators/photon.py:CaloPhoton\")`, and says that a class from a notebook works for a single candidate with `evaluate(...)`.\n- Both messages say to put the class in a file and load it with `load_evaluator`.\n\nOnly texts change.\n\n## Tests\n\nI ran the four cases with the fake ddsim: `optimize` with a notebook class is refused inline and with workers, `optimize` with a loaded class runs, and `evaluate` with a notebook class run\u2026",
-            "diff": {
-                "additions": 14,
-                "deletions": 7,
-                "files": 3
-            },
-            "files": [
-                "docs/reference/python-api.md",
-                "k4opt/execution/_worker.py",
-                "k4opt/optimization/_identity.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 330,
-            "title": "Say at the start when a study without observed files cannot be reused",
-            "url": "https://github.com/key4hep/k4Opt/pull/330",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\n`--reuse OLD` can only use stages of `OLD` for which k4opt recorded every file they read. If `OLD` was run with `--observe libraries` or `--observe none` (the container guide names these for images without `strace`), nothing of it can ever be reused. k4opt then simulated everything again and only said why in each trial's `summary.json`. The docs promise that it says so before it starts.\n\n## Now\n\nThe study warns at the start:\n\n```\nnothing of runs/old can be reused, so every stage runs again: its stage was not observed at the files level, so what it read is not known\n```\n\nThe same warning appears if all stages used the network. What is reused does not change.\n\n## Tests\n\nNew unit test for both levels.",
-            "diff": {
-                "additions": 40,
-                "deletions": 12,
-                "files": 3
-            },
-            "files": [
-                "k4opt/execution/_reuse.py",
-                "k4opt/execution/_session.py",
-                "tests/unit/optimization/test_reuse.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 329,
-            "title": "Say which batch jobs an interrupted command left running",
-            "url": "https://github.com/key4hep/k4Opt/pull/329",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-25",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## What went wrong\n\nCtrl-C stops a study on Slurm or HTCondor and removes its jobs. If the batch system does not answer at that moment, the jobs stay. k4opt noticed this but never printed it, so the message looked like a clean stop while the jobs ran on.\n\n## Now\n\n`k4opt optimize` and `k4opt evaluate` add a warning, also when an error rather than Ctrl-C ended them:\n\n```\nk4opt: interrupted; continue the study with --resume --output runs/my-study\nk4opt: warning: the jobs of ... could not all be removed (...): they may run on; to remove them by hand: condor_rm ...\n```\n\nThe command to remove them is that of the batch system in use. A second Ctrl-C while the jobs are being removed gives the warning too. Resuming a study still removes them first.\n\n## Tests\n\nA new unit test interrupts both command\u2026",
-            "diff": {
-                "additions": 81,
-                "deletions": 20,
-                "files": 6
-            },
-            "files": [
-                "k4opt/cli.py",
-                "k4opt/execution/_session.py",
-                "k4opt/execution/batch/_backend.py",
-                "k4opt/optimization/cli.py",
-                "k4opt/terminal.py",
-                "tests/unit/optimization/test_batch_studies.py"
             ],
             "comments": [],
             "comments_total": 0,
@@ -3122,242 +3441,6 @@
             },
             "files": [
                 "RecCaloCommon/include/RecCaloCommon/IDMap.h"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "AIDASoft",
-            "repo": "podio",
-            "num": 1122,
-            "title": "Fix core library target name in CMake documentation examples",
-            "url": "https://github.com/AIDASoft/podio/pull/1122",
-            "author": "AnmOlGupta9",
-            "mergedAt": "2026-12-20",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "Both CMake examples in `doc/cmake.md` create the core library target `newdm` but pass `newmdm` to `PODIO_ADD_ROOT_IO_DICT`.\n\nThis causes CMake to report a missing dependency target when generating the build files. Correct both examples to reference the existing `newdm` target.\n\nVerified that both corrected examples pass CMake generation in an isolated setup with simulated external dependencies.\n\nBEGINRELEASENOTES\n\n- Correct the core library target name in the CMake documentation examples.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 2,
-                "deletions": 2,
-                "files": 1
-            },
-            "files": [
-                "doc/cmake.md"
-            ],
-            "comments": [
-                {
-                    "author": "AnmOlGupta9",
-                    "body": "I looked into the failing LCG check on `dev3/x86_64-ubuntu2404-gcc13-opt`.\nAll four `write_python_frame_*` tests hit the 600-second timeout, causing their dependent read tests to be skipped.\nI observed the same four timeouts on this configuration during an [earlier investigation](https://github.com/\u2026"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 1
-        },
-        {
-            "org": "iLCSoft",
-            "repo": "DDMarlinPandora",
-            "num": 42,
-            "title": "[CI] Update to latest version of key4hep workflows",
-            "url": "https://github.com/iLCSoft/DDMarlinPandora/pull/42",
-            "author": "tmadlener",
-            "mergedAt": "2026-12-20",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Update key4hep workflows to latest versions\nENDRELEASENOTES",
-            "diff": {
-                "additions": 12,
-                "deletions": 12,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/key4hep.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4geo",
-            "num": 712,
-            "title": "fix: overlap in nozzle cutout (MAIA, MuColl, MUSIC)",
-            "url": "https://github.com/key4hep/k4geo/pull/712",
-            "author": "madbaron",
-            "mergedAt": "2026-12-19",
-            "mergedBy": "jmcarcell",
-            "labels": [
-                "MAIA"
-            ],
-            "body": "To ease the review process, please consider the following before opening a pull request:\n- [x] the code is sufficiently well documented (e.g. inline comments)\n- [ ] the relevant README(s) were updated. See e.g. https://github.com/key4hep/k4geo/blob/main/detector/calorimeter/README.md or https://github.com/key4hep/k4geo/blob/main/FCCee/IDEA/compact/README.md\n- [ ] the code is covered by tests. See https://github.com/key4hep/k4geo/blob/main/test/CMakeLists.txt\n- [x] the PR source branch has been rebased (`--ff-only`) to `k4geo/main`\n- [x] the PR does not contain any additions or modifications that do not belong to it\n- [x] The release notes below contain a succinct and comprehensive description of the changes that are sufficiently self-explanatory\n\nIf you are modifying detector dimensions or\u2026",
-            "diff": {
-                "additions": 38,
-                "deletions": 9,
-                "files": 2
-            },
-            "files": [
-                "MuColl/MAIA/compact/MAIA_v0/HCalEndcap_o1_v01_01.xml",
-                "detector/calorimeter/GenericCalEndcap_o1_v01_geo.cpp"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "I'll trigger it again just in case but if you're happy then we can merge, this also flags issues that are better for other PRs"
-                },
-                {
-                    "author": "madbaron",
-                    "body": "> I'll trigger it again just in case but if you're happy then we can merge, this also flags issues that are better for other PRs\n\nYes, I think I'd be happy to merge this one and then do a dedicated one to fix the new and pre-existing overlaps in MUSIC"
-                }
-            ],
-            "comments_total": 2,
-            "reviews": [
-                {
-                    "author": "key4hep-detective",
-                    "state": "COMMENTED",
-                    "body": "### AI review\n\n**Significant issues found**\n\nThe shared cutout change needs matching compact geometry updates before merge. It enlarges an existing overlap in the active MuSIC v3 yoke and introduces a smaller overlap at the front of several yoke envelopes.\n\nThe nightly build and all 62 tests passed.\u2026"
-                },
-                {
-                    "author": "key4hep-detective",
-                    "state": "COMMENTED",
-                    "body": "### AI review\n\n**Minor issues found**\n\nThe nightly build completed without compiler warnings, and all 62 tests passed. Focused Geant4 checks against the base and PR geometries confirmed the MAIA nozzle fix and found residual Yoke containment problems in MuColl_v1 and MuSIC_v2/v3.\n\nBuilt and tested c\u2026"
-                }
-            ],
-            "reviews_total": 5
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 999,
-            "title": "Bump peter-evans/create-pull-request from 8.1.3 to 8.1.4",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/999",
-            "author": "dependabot",
-            "mergedAt": "2026-12-19",
-            "mergedBy": "jmcarcell",
-            "labels": [
-                "dependencies",
-                "github_actions"
-            ],
-            "body": "Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.3 to 8.1.4.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/peter-evans/create-pull-request/releases\">peter-evans/create-pull-request's releases</a>.</em></p>\n<blockquote>\n<h2>Create Pull Request v8.1.4</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>ci: harden update-major-version workflow inputs by <a href=\"https://github.com/peter-evans\"><code>@\u200bpeter-evans</code></a> in <a href=\"https://redirect.github.com/peter-evans/create-pull-request/pull/4535\">peter-evans/create-pull-request#4535</a></li>\n<li>build(deps-dev): bump prettier from 3.9.10 to 3.10.1 in the npm group by <a href=\"https://github.com/dependabot\"><code>@\u200bdependabot</code></a>[bot] in <a href=\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/new-versions.yaml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4ActsTracking",
-            "num": 170,
-            "title": "Split telescope tracking out of CKFTrackingAlg into TelescopeCKFTrackingAlg",
-            "url": "https://github.com/key4hep/k4ActsTracking/pull/170",
-            "author": "madbaron",
-            "mergedAt": "2026-12-19",
-            "mergedBy": "tmadlener",
-            "labels": [],
-            "body": "(Putting this and its soon-to-be-stacked sibling in before I fully forget what I was doing in June. We can merge after the other CLD/MAIA PRs have been handled)\n\nThe straight-line telescope seeding for field-free planar geometries (LUXE) lived in CKFTrackingAlg behind SeedingMode=\"Telescope\", next to ~55 cylindrical seed-finder properties that do not apply to it. Move it to a dedicated TelescopeCKFTrackingAlg with the same inputs and outputs, sharing the CKF through CKFRunner like CKFTrackingFromSeedsAlg does.\n\n- The new algorithm only carries the options that make sense for a telescope; the Telescope_ prefix is dropped (Telescope_ReferenceZ -> ReferenceZ, ...).\n- Its seed space points keep just the position and source link, so the cylindrical (rho, z) variance computation is no longer don\u2026",
-            "diff": {
-                "additions": 959,
-                "deletions": 597,
-                "files": 8
-            },
-            "files": [
-                "README.md",
-                "k4ActsTracking/CMakeLists.txt",
-                "k4ActsTracking/include/k4ActsTracking/CKFRunner.hxx",
-                "k4ActsTracking/src/CKFRunner.cpp",
-                "k4ActsTracking/src/components/CKFTrackingAlg.cpp",
-                "k4ActsTracking/src/components/TelescopeCKFTrackingAlg.cpp",
-                "test/options/LUXE_CKFTracking.py",
-                "test/options/_ckf_helpers.py"
-            ],
-            "comments": [
-                {
-                    "author": "madbaron",
-                    "body": "> Haven't looked at the code yet, but I like the approach. While we are at it, I think we could also use this as another step towards compile-time and memory usage reduction. The `CKFRunner` code lives entirely in a header at the moment, so with this PR it will have to get built twice, before the li\u2026"
-                },
-                {
-                    "author": "madbaron",
-                    "body": "> We can obviously do this the \"proper\" way, but I think we could also just drop it directly here. I don't think we have that many users that a proper deprecation is necessary(?)\n\nI blew it up"
-                },
-                {
-                    "author": "tmadlener",
-                    "body": "Unless people complain, I will merge this still in 2026."
-                }
-            ],
-            "comments_total": 3,
-            "reviews": [
-                {
-                    "author": "tmadlener",
-                    "state": "COMMENTED",
-                    "body": "Haven't looked at the code yet, but I like the approach. While we are at it, I think we could also use this as another step towards compile-time and memory usage reduction. The `CKFRunner` code lives entirely in a header at the moment, so with this PR it will have to get built twice, before the link\u2026"
-                },
-                {
-                    "author": "tmadlener",
-                    "state": "COMMENTED",
-                    "body": "For my understanding: This does not yet change any of the seeding, right? It's literally just splitting things apart.\n\n> - Deprecate `CKFTrackingAlg.SeedingMode` and the `Telescope_*` options: `SeedingMode=\"Telescope\"` now fails at initialisation with a pointer to `TelescopeCKFTrackingAlg`. They wil\u2026"
-                }
-            ],
-            "reviews_total": 7
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 342,
-            "title": "chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4",
-            "url": "https://github.com/key4hep/k4Bench/pull/342",
-            "author": "dependabot",
-            "mergedAt": "2026-12-19",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "github_actions"
-            ],
-            "body": "Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.3 to 8.1.4.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/peter-evans/create-pull-request/releases\">peter-evans/create-pull-request's releases</a>.</em></p>\n<blockquote>\n<h2>Create Pull Request v8.1.4</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>ci: harden update-major-version workflow inputs by <a href=\"https://github.com/peter-evans\"><code>@\u200bpeter-evans</code></a> in <a href=\"https://redirect.github.com/peter-evans/create-pull-request/pull/4535\">peter-evans/create-pull-request#4535</a></li>\n<li>build(deps-dev): bump prettier from 3.9.10 to 3.10.1 in the npm group by <a href=\"https://github.com/dependabot\"><code>@\u200bdependabot</code></a>[bot] in <a href=\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                ".github/workflows/detector-bump.yml"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Bench",
-            "num": 343,
-            "title": "chore(deps): update pymdown-extensions requirement from >=13.1.2 to >=14.0",
-            "url": "https://github.com/key4hep/k4Bench/pull/343",
-            "author": "dependabot",
-            "mergedAt": "2026-12-19",
-            "mergedBy": "github-actions",
-            "labels": [
-                "dependencies",
-                "python"
-            ],
-            "body": "Updates the requirements on [pymdown-extensions](https://github.com/facelessuser/pymdown-extensions) to permit the latest version.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/facelessuser/pymdown-extensions/releases\">pymdown-extensions's releases</a>.</em></p>\n<blockquote>\n<h2>14.0</h2>\n<ul>\n<li><strong>BREAK</strong>: BetterEm, Caret, Tilde, Mark: When CommonMark punctuation rules are enabled, escaped punctuation is now\ntreated as punctuation, as it is in CommonMark (e.g. <code>**a\\-**b</code> is no longer bold). Escaping punctuation is no\nlonger a way around the rules; disable <code>punctuation</code> instead.</li>\n<li><strong>NEW</strong>: Caret, Tilde: <code>punctuation</code> now defaults to <code>None</code>, which enables CommonMark pun\u2026",
-            "diff": {
-                "additions": 1,
-                "deletions": 1,
-                "files": 1
-            },
-            "files": [
-                "docs/requirements.txt"
             ],
             "comments": [],
             "comments_total": 0,
