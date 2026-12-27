@@ -1,6 +1,761 @@
 {
-    "updated_at": "2026-12-27T12:30:37Z",
+    "updated_at": "2026-12-27T23:36:21Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 421,
+            "title": "Studio: new studies and changes of the Hub show after seconds, not minutes",
+            "url": "https://github.com/key4hep/k4Opt/pull/421",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "After a merge in k4OptHub, the Hub in Studio showed the old state for several minutes more: Studio's server kept `hub.json` for 5 minutes. It now asks for `hub.json` and for the list of published studies (before: 1 minute) again after 10 seconds. A file that did not change is not sent again (`proxy_cache_revalidate`).\n\nAs before, a reader gets the copy at hand at once while the newer one is fetched, so a change shows after a reload, and the last copy stays while the publication does not answer. GitHub Pages may itself give out an old `hub.json` for up to 10 minutes.\n\n**Checked:** `tests/unit/test_deployment.py`, and this configuration in nginx 1.20 in front of a test server: an unchanged file is answered with 304 and kept for another 10 seconds, a changed one shows at the next reload, and \u2026",
+            "diff": {
+                "additions": 5,
+                "deletions": 3,
+                "files": 2
+            },
+            "files": [
+                "studio/nginx.conf",
+                "studio/publication.conf"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 420,
+            "title": "Docs: reuse calo.energy_resolution as the example",
+            "url": "https://github.com/key4hep/k4Opt/pull/420",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The example of reusing an evaluator of k4OptHub was `calo.layer_energies`, which k4OptHub removes because no study uses it. The page now shows `calo.energy_resolution`, set up as in the ALLEGRO study.",
+            "diff": {
+                "additions": 7,
+                "deletions": 5,
+                "files": 1
+            },
+            "files": [
+                "docs/hub/reuse-components.md"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 418,
+            "title": "CI: test k4OptHub with the k4opt of a pull request",
+            "url": "https://github.com/key4hep/k4Opt/pull/418",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A pull request that breaks a study, a problem or an evaluator of k4OptHub now says so before it is merged. Until now that showed only the night after, when k4OptHub tried the new k4opt.\n\n- The new job `k4opthub` runs k4OptHub's quick tests and `k4opt hub export` on k4OptHub's `main`, with the k4opt of the pull request instead of the one k4OptHub pins.\n- It is not a required check. Some changes break k4OptHub on purpose, and then k4OptHub follows; it stays on its pinned k4opt until its tests pass again.\n- The tests that need a real detector and the slow statistical ones stay in k4OptHub's nightly run.\n\n**Checked:** pre-commit with actionlint. This pull request runs the job itself.",
+            "diff": {
+                "additions": 34,
+                "deletions": 0,
+                "files": 2
+            },
+            "files": [
+                ".github/workflows/ci.yml",
+                "docs/contributing/development.md"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 419,
+            "title": "Studio: no green frame around the map of the Hub on a phone",
+            "url": "https://github.com/key4hep/k4Opt/pull/419",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Opening the map of the Hub on a phone could show a green frame around it.\n\nIt is the frame that marks the keyboard focus. Studio sets the focus on the map when it opens, and Safari most likely takes that for the keyboard, because it does not focus a link that is tapped. The frame is now left out where the main pointer is a finger (`pointer: coarse`). With a mouse or trackpad, the keyboard still gets it. A tablet with a keyboard no longer shows it either.\n\n**Tests:** two new browser tests, one for the phone (fails without the fix) and one for the keyboard. All 40 tests of the map pass in Chromium. Not tested in Safari itself: the phone test sets the same focus state in Chromium.",
+            "diff": {
+                "additions": 26,
+                "deletions": 2,
+                "files": 2
+            },
+            "files": [
+                "studio/e2e/atlas.spec.ts",
+                "studio/src/styles/atlas.css"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 417,
+            "title": "Studio: on a phone the footer is below the page, not in the window",
+            "url": "https://github.com/key4hep/k4Opt/pull/417",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "On a phone the footer took about 100 px of the window at all times on the map of the Hub, which fills the window.\n\nIn a window of up to 1000 px the page now fills the window on its own, and the footer comes below it: scrolling to the end leads to it. This holds for all pages of Studio. On the map, where a finger moves the map, the page is scrolled from the header. Wider windows are unchanged.\n\nA new browser test checks that the map reaches the end of the window at 390 \u00d7 800 and that the footer can be scrolled to. One existing test compared the zoom of the map at two window sizes; its limit is lower now, since the map in the smaller window has become larger.\n\nChecked in Chromium: all browser tests, and screenshots of the map and the list of studies at 390 \u00d7 800.",
+            "diff": {
+                "additions": 20,
+                "deletions": 4,
+                "files": 3
+            },
+            "files": [
+                "studio/e2e/atlas.spec.ts",
+                "studio/src/components/Footer.tsx",
+                "studio/src/styles/app.css"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 413,
+            "title": "k4opt hub export: do not say twice what uses an entry",
+            "url": "https://github.com/key4hep/k4Opt/pull/413",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "`k4opt hub export` no longer writes `usedBy`. It repeated, the other way round, what `problem`, `sampleFiles`, `bindings` and `includes` already say. Since #409 Studio works it out from those itself and does not read `usedBy`; nothing else does.\n\n#409 is live since 27 December; an older Studio still needs the field, so going back to one from before #409 is not possible once this is published. The published `hub.json` loses it with the next update of the k4opt version that k4OptHub pins.\n\n**Checked:** `tests/unit/hub` and `tests/unit/docs` (243), and of Studio types, lint, all unit tests and the browser tests of the Hub. The test that compared Studio's connections with `usedBy` compares them with what the entries name now. Not run locally: the other tests of k4opt, the integration tests.",
+            "diff": {
+                "additions": 30,
+                "deletions": 71,
+                "files": 6
+            },
+            "files": [
+                "docs/contributing/documentation.md",
+                "k4opt/hub/catalog.py",
+                "k4opt/hub/evaluators.py",
+                "studio/tests/hub.json",
+                "studio/tests/hub.test.ts",
+                "tests/unit/hub/test_export.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 412,
+            "title": "Studio: a published study says whether its recipe in k4OptHub has changed",
+            "url": "https://github.com/key4hep/k4Opt/pull/412",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Beside \"Recipe in k4OptHub\", a published study now says whether that recipe is still the one it was made with: **Same files as this run**, **Different from this run** or **Cannot tell if it changed**. A click lists the files behind it: modified, moved, added, no longer used, the same, or not comparable.\n\n- Every file the run recorded is compared, by path and SHA-256, with every file the same study file uses in k4OptHub now. That finds helpers added since, too.\n- Each input is compared at the path that the recorded problem gives it. Two files that changed places are therefore \"modified\": the content alone never makes a file the same, it only says where one moved.\n- It says \"Same files\" only if every file on both sides has its counterpart. A missing checksum, a study file that is not in the \u2026",
+            "diff": {
+                "additions": 894,
+                "deletions": 21,
+                "files": 16
+            },
+            "files": [
+                "docs/contributing/documentation.md",
+                "docs/contributing/studio.md",
+                "k4opt/hub/catalog.py",
+                "k4opt/hub/checkout.py",
+                "studio/e2e/catalog.spec.ts",
+                "studio/e2e/hub.spec.ts",
+                "studio/src/components/RecipeChange.tsx",
+                "studio/src/components/StudyHeading.tsx",
+                "studio/src/hub/compare.ts",
+                "studio/src/hub/read.ts",
+                "studio/src/hub/recipe.ts",
+                "studio/src/pages/Study.tsx",
+                "studio/src/styles/app.css",
+                "studio/tests/compare.test.ts",
+                "studio/tests/hub.json",
+                "tests/unit/hub/test_export.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 416,
+            "title": "Hub: choose its colors, and a light theme that glows",
+            "url": "https://github.com/key4hep/k4Opt/pull/416",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The reader chooses the colors of the Hub: a \"Colors\" button on the map offers seven sets, and the light theme now glows as the dark one does.\n\n- **Colors:** Graphite (calm grays with a little blue and amber) unless another is chosen; also Silver, Steel, Titanium, Indigo, Mineral and Clear, which has the most color and keeps the four kinds easiest to tell apart. Each row of the menu shows its dots. Every set has a light and a dark version.\n- **Where it applies:** the map, the list and the entry pages. The choice is kept in the browser, not in the address, so a shared link shows everyone their own colors.\n- **Light theme:** entries glow softly, and the areas of the detectors are soft light instead of islands with outlines. Their names, and the letters in the signs of the entries, are dark en\u2026",
+            "diff": {
+                "additions": 588,
+                "deletions": 282,
+                "files": 17
+            },
+            "files": [
+                "docs/contributing/studio.md",
+                "studio/e2e/atlas.spec.ts",
+                "studio/src/hub/Hub.tsx",
+                "studio/src/hub/Item.tsx",
+                "studio/src/hub/atlas/Atlas.tsx",
+                "studio/src/hub/atlas/Colors.tsx",
+                "studio/src/hub/atlas/areas.ts",
+                "studio/src/hub/atlas/engine.ts",
+                "studio/src/hub/atlas/ink.ts",
+                "studio/src/hub/scheme.ts",
+                "studio/src/pages/HubPage.tsx",
+                "studio/src/styles/atlas.css",
+                "studio/src/styles/hub.css",
+                "studio/src/styles/schemes.css",
+                "studio/src/theme.ts",
+                "studio/tests/atlas.test.ts",
+                "studio/tests/scheme.test.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 415,
+            "title": "Hub map: search by kind, a panel with a picture, lines that shoot out on the timeline",
+            "url": "https://github.com/key4hep/k4Opt/pull/415",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The map of the Hub keeps its design and gets nicer dots, a better search, a panel that says more, and smoother movement.\n\n- **Search:** a small field that grows when it is used; matches by kind, with the words found in bold; the map points out the one the arrow keys are on. \"All matches\" opens the list; on an earlier day it says that the list is of today's Hub.\n- **Panel of an entry:** a small picture of its connections, whose entries can be clicked, and the connected entries by kind with their number.\n- **Timeline:** the lines of a new entry shoot out from it.\n- **Movement:** far entries are flown to in an arc, the map can be thrown, the mouse wheel zooms softly, and pressing the map stops it. It stands still where less motion is wanted.\n- **High contrast:** what is chosen can be seen.\n- \u2026",
+            "diff": {
+                "additions": 1542,
+                "deletions": 324,
+                "files": 17
+            },
+            "files": [
+                "studio/e2e/atlas.spec.ts",
+                "studio/src/hub/Connected.tsx",
+                "studio/src/hub/atlas/Atlas.tsx",
+                "studio/src/hub/atlas/Find.tsx",
+                "studio/src/hub/atlas/Panel.tsx",
+                "studio/src/hub/atlas/Picture.tsx",
+                "studio/src/hub/atlas/engine.ts",
+                "studio/src/hub/atlas/ink.ts",
+                "studio/src/hub/atlas/motion.ts",
+                "studio/src/hub/atlas/names.ts",
+                "studio/src/hub/parts.tsx",
+                "studio/src/hub/search.ts",
+                "studio/src/styles/atlas.css",
+                "studio/src/styles/hub.css",
+                "studio/tests/atlas.test.ts",
+                "studio/tests/hub.test.ts",
+                "studio/tests/motion.test.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 414,
+            "title": "Map of the Hub: see it as it was on any day",
+            "url": "https://github.com/key4hep/k4Opt/pull/414",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A strip below the map of the Hub shows when entries were added, by kind. Drag it, scroll over it, use the arrow keys or press play, and the map shows the Hub as it was on that day.\n\n- **Nothing moves:** entries appear where they are today, so what changes is only growth.\n- The search finds an entry by what it was used with on that day. The panel names the detector of that day, and the area of a detector appears with its first problem.\n- On a phone, playing stops when the panel of an entry covers the strip.\n- Areas, connections, the counts, \"Not used yet\" and the panel all describe the chosen day. Two entries are connected once both are there. An entry that was not there yet is no longer chosen.\n- **With today's k4OptHub the strip is hidden**, as all six entries were added on the same day. \u2026",
+            "diff": {
+                "additions": 892,
+                "deletions": 59,
+                "files": 13
+            },
+            "files": [
+                "docs/contributing/studio.md",
+                "studio/e2e/atlas.spec.ts",
+                "studio/src/hub/atlas/Atlas.tsx",
+                "studio/src/hub/atlas/Timeline.tsx",
+                "studio/src/hub/atlas/areas.ts",
+                "studio/src/hub/atlas/camera.ts",
+                "studio/src/hub/atlas/engine.ts",
+                "studio/src/hub/atlas/time.ts",
+                "studio/src/hub/place.ts",
+                "studio/src/hub/read.ts",
+                "studio/src/styles/atlas.css",
+                "studio/tests/atlas.test.ts",
+                "studio/tests/many.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 410,
+            "title": "Hub in Studio: a map of how the entries are connected",
+            "url": "https://github.com/key4hep/k4Opt/pull/410",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "k4OptHub's entries and their connections are now shown on a map: the Hub opens with the map, offers **Map | Columns | Groups | List** in the same place on every view, and every entry page has \"Show on the map\".\n\n- **Map:** each detector is an area, what several detectors share lies between them, and what no problem uses lies apart. **Columns** puts studies, problems and parts side by side, **Groups** each problem with its own studies and parts. Entries glide between the three.\n- **Themes:** the dark theme shows the areas as glowing clouds, the light one as a printed map: islands with a border, height lines and a shadow. The list has the same background.\n- **Choosing an entry** highlights everything it is made of and everything that uses it. The panel beside the map lists the same as links,\u2026",
+            "diff": {
+                "additions": 4151,
+                "deletions": 71,
+                "files": 31
+            },
+            "files": [
+                "docs/contributing/studio.md",
+                "docs/hub/contribute/add-a-study.md",
+                "docs/hub/run-a-study.md",
+                "studio/README.md",
+                "studio/e2e/atlas.spec.ts",
+                "studio/e2e/hub.spec.ts",
+                "studio/src/hub/Connected.tsx",
+                "studio/src/hub/Hub.tsx",
+                "studio/src/hub/Item.tsx",
+                "studio/src/hub/Views.tsx",
+                "studio/src/hub/atlas/Atlas.tsx",
+                "studio/src/hub/atlas/Sky.tsx",
+                "studio/src/hub/atlas/areas.ts",
+                "studio/src/hub/atlas/camera.ts",
+                "studio/src/hub/atlas/dust.ts",
+                "studio/src/hub/atlas/engine.ts",
+                "studio/src/hub/atlas/ink.ts",
+                "studio/src/hub/atlas/names.ts",
+                "studio/src/hub/atlas/network.ts",
+                "studio/src/hub/atlas/places.ts",
+                "studio/src/hub/link.ts",
+                "studio/src/hub/place.ts",
+                "studio/src/hub/read.ts",
+                "studio/src/links.ts",
+                "studio/src/pages/HubPage.tsx",
+                "studio/src/styles/app.css",
+                "studio/src/styles/atlas.css",
+                "studio/src/styles/hub.css",
+                "studio/tests/atlas.test.ts",
+                "studio/tests/hub.test.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 411,
+            "title": "Hub in Studio: the list says how much uses an entry",
+            "url": "https://github.com/key4hep/k4Opt/pull/411",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The rows of problems, samples and evaluators in Studio's Hub now say how much uses them, for example \"Used in 1 problem, 1 study\", \"Studied in 2 studies\" or \"Not used in a problem yet\". An unused evaluator can be told without opening it.\n\nThe words and the counts are those of the entry's page (`connectedText`), and a search changes neither. The order of the search results is the same as before.\n\nOn its own on `main`, without the map of #410. Merging deploys Studio.\n\n**Checked:** types, lint, all 692 unit tests of Studio and the browser tests of the Hub and of Results (112), with new ones that compare a row with its page and look for the count below a very long title at 390 px. Not run locally: the integration tests.",
+            "diff": {
+                "additions": 40,
+                "deletions": 1,
+                "files": 4
+            },
+            "files": [
+                "docs/contributing/studio.md",
+                "studio/e2e/hub.spec.ts",
+                "studio/src/hub/Hub.tsx",
+                "studio/src/styles/hub.css"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 409,
+            "title": "Hub in Studio: entry pages say how things are connected",
+            "url": "https://github.com/key4hep/k4Opt/pull/409",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The page of an entry in Studio's Hub now says how it is connected.\n\n- **Below the title**, one line such as \"Used in 1 problem, 1 study\" or \"Not used in a problem yet\". It leads to the section on it.\n- **Evaluators and samples:** the problems that use them, each with its studies and their runs. Samples say if a problem uses them through another sample file.\n- **Problems:** the studies with their runs, and what the problem is made of. An evaluator says whose results it reads there.\n- **Studies:** each problem with its samples and evaluators.\n- **Unused or missing entries** are said to be so. The link to published results of an unused evaluator says that they come from another problem.\n- **Source code** says which other evaluators import the same helper file.\n- **Back** returns to the link t\u2026",
+            "diff": {
+                "additions": 827,
+                "deletions": 110,
+                "files": 12
+            },
+            "files": [
+                "docs/contributing/studio.md",
+                "studio/e2e/hub.spec.ts",
+                "studio/src/hub/Connected.tsx",
+                "studio/src/hub/Item.tsx",
+                "studio/src/hub/connections.ts",
+                "studio/src/hub/place.ts",
+                "studio/src/hub/read.ts",
+                "studio/src/hub/recipe.ts",
+                "studio/src/hub/search.ts",
+                "studio/src/hub/words.ts",
+                "studio/src/styles/hub.css",
+                "studio/tests/hub.test.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 408,
+            "title": "k4opt hub export: what includes what, the files of a recipe, and since when an entry is there",
+            "url": "https://github.com/key4hep/k4Opt/pull/408",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Adds to `hub.json` what a map of the Hub needs. Studio does not show the new fields yet.\n\n| Field | Holds |\n| --- | --- |\n| `sampleFiles` of a problem, `includes` of a sample file | The sample files it includes itself, also through files that are no entries (fragments) |\n| `files` of a problem and of a configuration | Every file it is made of, to compare a published run with today's recipe |\n| `added` of every entry | The day it was first committed, also under an earlier name; a file that was deleted counts from its return; `null` without the whole Git history |\n\n`usedBy` of a sample file now follows from the includes. If a problem includes A, and A includes B, then A is used by the problem and B by A. Before, B was listed as used by the problem and A as unused. Studio's search follows thi\u2026",
+            "diff": {
+                "additions": 303,
+                "deletions": 34,
+                "files": 9
+            },
+            "files": [
+                "docs/contributing/documentation.md",
+                "k4opt/hub/catalog.py",
+                "k4opt/hub/checkout.py",
+                "k4opt/yamlio.py",
+                "studio/src/hub/search.ts",
+                "studio/tests/hub.json",
+                "studio/tests/hub.test.ts",
+                "tests/unit/hub/test_export.py",
+                "tests/unit/test_yamlio.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 407,
+            "title": "Guide to k4OptHub: say how an evaluator measures and what its metrics are",
+            "url": "https://github.com/key4hep/k4Opt/pull/407",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The guide to adding an evaluator now asks for the `about` of the evaluator and of its metrics, which Studio shows with the results. A test of k4OptHub asks for them from key4hep/k4OptHub's pull request \"Evaluators say how they measure and what each metric is\" on, so merge that one first.",
+            "diff": {
+                "additions": 6,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "docs/hub/contribute/add-an-evaluator.md"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 406,
+            "title": "Studio gives one colored command to run a trial again",
+            "url": "https://github.com/key4hep/k4Opt/pull/406",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "\"Run this trial yourself\" gave four steps to copy, and files to download by hand and put in the right place. For a published study it is now **one command to paste**:\n\n- It sets up the Key4hep build, makes the folder, copies the job files and the detector, downloads the files k4Opt changed from the study's published commands and checks their SHA-256, then simulates and reconstructs. It stops at the first step that fails.\n- Nothing has to be published again: the files are already in `commands/`.\n- The separate steps remain where one command would not do: for a study opened from the reader's own file if k4Opt changed files, which are then downloaded from the page; where something is left to set by hand; and where a step has no command.\n\nCommands are also easier to read, in Results and on the\u2026",
+            "diff": {
+                "additions": 475,
+                "deletions": 113,
+                "files": 15
+            },
+            "files": [
+                "docs/guides/share-and-reproduce.md",
+                "studio/e2e/commands.spec.ts",
+                "studio/src/code.ts",
+                "studio/src/components/Colored.tsx",
+                "studio/src/components/RunAgain.tsx",
+                "studio/src/hub/Item.tsx",
+                "studio/src/pages/Local.tsx",
+                "studio/src/pages/Study.tsx",
+                "studio/src/publication.ts",
+                "studio/src/results/commands.ts",
+                "studio/src/styles/app.css",
+                "studio/src/styles/hub.css",
+                "studio/src/styles/tokens.css",
+                "studio/tests/commands.test.ts",
+                "studio/tests/hub.test.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 405,
+            "title": "Studio's server passes on the commands of a publication",
+            "url": "https://github.com/key4hep/k4Opt/pull/405",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "On the live site, **Run this trial yourself** says \"Commands not shown: the publication holds no such commands\". The commands are published, but Studio's nginx passes on only `snapshots` and `effects` of a study and answers 404 for `commands`, which #402 added.\n\nIt now passes them on, and keeps them as long: like the others, they are named by their checksum. The container test asks for a file of each kind; the browser tests could not notice, as they do not go through this server.\n\nThe container test passed here. The `container` check failed after it: it asked GitHub for a schema of the OpenShift Route, which does not exist, and the download failed (\"giving up after 3 attempts\") instead of saying so. It no longer asks for that schema.",
+            "diff": {
+                "additions": 10,
+                "deletions": 6,
+                "files": 3
+            },
+            "files": [
+                ".github/workflows/studio.yml",
+                "studio/nginx.conf",
+                "tests/unit/test_studio_container.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 404,
+            "title": "Commands of a trial: the name of a detector is no private path",
+            "url": "https://github.com/key4hep/k4Opt/pull/404",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "CLD's main compact file names a detector as `value=\"/InnerTrackerEndcap/\"`. The check for private paths took that for a directory, so a study that changes the ECAL layers of CLD lost this public file from **Run this trial yourself**, and nobody could prepare its trials by hand.\n\nAn absolute path now counts as private from two parts on (`/data/x`), as the comment already said. Places where people keep their files (`/home/`, `/afs/`, `/eos/`, ...) still count alone.\n\nFound while publishing `cld-ecal-photons`, where it withheld one file of each of the 512 runs. The tests of the commands pass, with new cases for both.",
+            "diff": {
+                "additions": 6,
+                "deletions": 2,
+                "files": 2
+            },
+            "files": [
+                "k4opt/optimization/commands.py",
+                "tests/unit/optimization/test_commands.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 403,
+            "title": "Evaluators say what they measure, and Studio shows it",
+            "url": "https://github.com/key4hep/k4Opt/pull/403",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Stacked on #402.\n\nOn the study map, an objective such as `pi0.resolved` says its unit but not what it is. Evaluators can now say it themselves:\n\n```python\nabout = \"Uses the pions that decayed into two photons, neither converted in the tracker ...\"\nmetrics = {\n    \"pi0.resolved\": Metric(\"1\", about=\"Share of these pions with a reconstructed photon for each of the two photons\"),\n    \"pi0.photons\": \"1\",  # the unit alone is still enough\n}\n```\n\n- **Study map.** The evaluator's panel shows its text and that of each metric; an objective or constraint shows the text of its metric. Where the author wrote nothing, nothing is shown: Studio never guesses a meaning from a name.\n- **k4OptHub.** The Hub page shows the texts of the evaluator and its metrics, and the search finds them. An evaluator's panel\u2026",
+            "diff": {
+                "additions": 997,
+                "deletions": 135,
+                "files": 34
+            },
+            "files": [
+                "docs/guides/write-an-evaluator.md",
+                "docs/reference/evaluator-api.md",
+                "examples/workspace/evaluators/calo_photon.py",
+                "examples/workspace/evaluators/ecal_channels.py",
+                "examples/workspace/evaluators/hottest_cell.py",
+                "examples/workspace/evaluators/pfo_pi0.py",
+                "examples/workspace/evaluators/separation.py",
+                "examples/workspace/evaluators/shower_shape.py",
+                "k4opt/evaluation/__init__.py",
+                "k4opt/evaluation/declaration.py",
+                "k4opt/hub/evaluators.py",
+                "k4opt/hub/maps.py",
+                "k4opt/optimization/_identity.py",
+                "k4opt/optimization/_study.py",
+                "studio/e2e/hub.spec.ts",
+                "studio/src/components/StudyView.tsx",
+                "studio/src/hub/Item.tsx",
+                "studio/src/hub/link.ts",
+                "studio/src/hub/read.ts",
+                "studio/src/hub/recipe.ts",
+                "studio/src/hub/search.ts",
+                "studio/src/map/EndDetails.tsx",
+                "studio/src/map/TaskDetails.tsx",
+                "studio/src/map/model.ts",
+                "studio/src/map/trials.ts",
+                "studio/src/pages/Study.tsx",
+                "studio/src/styles/hub.css",
+                "studio/src/styles/map.css",
+                "studio/tests/details.test.ts",
+                "studio/tests/hub.json"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 402,
+            "title": "Studio: the commands to run a trial again by hand",
+            "url": "https://github.com/key4hep/k4Opt/pull/402",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The details of a trial, under Results, now list the steps to run it by hand, without k4opt: **Run this trial yourself**. It names a folder to prepare, the files k4opt changed, and the `ddsim` and `k4run` commands, each to copy. Based on #401.\n\n**How it works**\n\n- `k4opt/optimization/commands.py` makes the commands from the records of a study. The paths k4opt chose (detector, event files, options file) become names in the prepared folder. Every other argument stays as it ran.\n- The detector and job files k4opt changed, and its options file, are downloads. Each is checked against the checksum in the record. A file that was changed since is not offered.\n- A trial that reused a simulation has the command of the run it reused, and says which trial that was.\n- A command or file is left out if it\u2026",
+            "diff": {
+                "additions": 2767,
+                "deletions": 59,
+                "files": 31
+            },
+            "files": [
+                "docs/contributing/studio.md",
+                "docs/guides/inspect-results.md",
+                "docs/guides/share-and-reproduce.md",
+                "docs/reference/cli.md",
+                "docs/reference/outputs.md",
+                "k4opt/execution/_reconstruction.py",
+                "k4opt/optimization/_export.py",
+                "k4opt/optimization/_results.py",
+                "k4opt/optimization/cli.py",
+                "k4opt/optimization/commands.py",
+                "k4opt/publication/catalog.py",
+                "k4opt/publication/cli.py",
+                "k4opt/publication/write.py",
+                "studio/e2e/commands.spec.ts",
+                "studio/src/catalog/entry.ts",
+                "studio/src/components/Explorer.tsx",
+                "studio/src/components/Inspector.tsx",
+                "studio/src/components/RunAgain.tsx",
+                "studio/src/components/StudyView.tsx",
+                "studio/src/pages/Local.tsx",
+                "studio/src/pages/Study.tsx",
+                "studio/src/publication.ts",
+                "studio/src/results/commands.ts",
+                "studio/src/results/read.ts",
+                "studio/src/styles/app.css",
+                "studio/tests/catalog.json",
+                "studio/tests/commands.json",
+                "studio/tests/commands.test.ts",
+                "tests/unit/optimization/test_commands.py",
+                "tests/unit/optimization/test_json_form.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 401,
+            "title": "Studio: the study map shows the study, not one trial of it",
+            "url": "https://github.com/key4hep/k4Opt/pull/401",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The simulation and reconstruction cards of the study map had a trial menu with the values, outcome and time of that trial. **Results** already shows trials, so the map no longer does.\n\n- The cards keep the stage's settings, the execution statistics of the whole study, and what it depends on and influences.\n- **View in Results** still opens an objective or constraint at the trial selected in Results.\n- The code that let the map select trials is gone, and the guide is updated.\n\n**Tested:** type check, Biome, all 630 unit tests, and the whole browser suite in Chromium (207 tests).\n\nMerging deploys Studio.",
+            "diff": {
+                "additions": 69,
+                "deletions": 469,
+                "files": 13
+            },
+            "files": [
+                "docs/guides/inspect-results.md",
+                "studio/e2e/map.spec.ts",
+                "studio/src/components/StudyView.tsx",
+                "studio/src/map/EndDetails.tsx",
+                "studio/src/map/Rows.tsx",
+                "studio/src/map/TaskDetails.tsx",
+                "studio/src/map/trials.ts",
+                "studio/src/pages/Local.tsx",
+                "studio/src/pages/Study.tsx",
+                "studio/src/results/read.ts",
+                "studio/src/styles/map.css",
+                "studio/src/useOpening.ts",
+                "studio/tests/details.test.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 400,
+            "title": "Studio: the cards of the study map show the settings of one trial",
+            "url": "https://github.com/key4hep/k4Opt/pull/400",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Clicking a card on the study map now answers \"what was run here, and with which settings?\" for one trial, from data the exports already hold.\n\n- **Trial:** a stage card has a trial picker and says why the first one is shown. A failed trial stays selected. In a nested study, choosing an outer trial shows that trial's own inner study.\n- **Settings:** tuned values with every digit, whether the stage ran or was reused, time and memory, then the settings of `ddsim` (particle, events, seed, physics list) or `k4run` (options file, arguments).\n- **Execution statistics:** folded, e.g. 4 runs and 8 reuses for the simulation of `cld-pi0-grid`.\n- **View in Results:** an objective opens the scatter plot with the same trial, a constraint opens the trial's constraints. Map, results and address always nam\u2026",
+            "diff": {
+                "additions": 1517,
+                "deletions": 397,
+                "files": 21
+            },
+            "files": [
+                "docs/guides/inspect-results.md",
+                "studio/e2e/hub.spec.ts",
+                "studio/e2e/map.spec.ts",
+                "studio/src/components/Explorer.tsx",
+                "studio/src/components/Inspector.tsx",
+                "studio/src/components/StudyView.tsx",
+                "studio/src/map/Details.tsx",
+                "studio/src/map/EndDetails.tsx",
+                "studio/src/map/Rows.tsx",
+                "studio/src/map/SetupDetails.tsx",
+                "studio/src/map/StudyMap.tsx",
+                "studio/src/map/TaskDetails.tsx",
+                "studio/src/map/model.ts",
+                "studio/src/map/trials.ts",
+                "studio/src/pages/Local.tsx",
+                "studio/src/pages/Study.tsx",
+                "studio/src/results/read.ts",
+                "studio/src/styles/map.css",
+                "studio/src/useOpening.ts",
+                "studio/tests/details.test.ts",
+                "studio/tests/map.test.ts"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4Opt",
@@ -142,6 +897,207 @@
         {
             "org": "key4hep",
             "repo": "k4OptHub",
+            "num": 31,
+            "title": "Remove calo.layer_energies, which no study uses",
+            "url": "https://github.com/key4hep/k4OptHub/pull/31",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "No problem or study uses `calo.layer_energies` since `calo.energy_resolution` reads the simulated hits itself (#17). This removes it. The code that reads the layers (`calo_layers.py`) stays: `calo.energy_resolution` uses it.\n\nThe test on the real detector ran `calo.layer_energies` on five photons. It now runs `calo.energy_resolution` on ALLEGRO with its absorbers read out, with 100 photons each at 1, 2 and 5 GeV, and checks the sampling fraction and the response.\n\n**Checked:** unit tests and lint; `k4opt explain` of the test study. On random sets of 100 photons per energy from an earlier scan, the calibration and the widths never failed, and the sampling fraction and the response near the nominal inclination stay within the limits of the test.\n\n**Not run yet:** the test on the real detecto\u2026",
+            "diff": {
+                "additions": 40,
+                "deletions": 129,
+                "files": 6
+            },
+            "files": [
+                "evaluators/calorimetry/layer_energies.py",
+                "pyproject.toml",
+                "tests/integration/allegro_photons.yaml",
+                "tests/integration/allegro_photons_study.yaml",
+                "tests/integration/test_allegro.py",
+                "tests/unit/calorimetry/test_calo_layers.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 30,
+            "title": "k4opt update: no CI runs that wait for an approval",
+            "url": "https://github.com/key4hep/k4OptHub/pull/30",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The pull request of the nightly update still starts CI and Publish. They wait for an approval and show up as failed once the pull request is merged, two red runs for every update (#29). `[skip ci]` in its commit keeps them from starting. Every test ran before, and the update starts CI and Publish on `main` by name, which `[skip ci]` does not stop.\n\n**Checked:** actionlint. The effect shows with the next update.",
+            "diff": {
+                "additions": 2,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/k4opt-update.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 29,
+            "title": "Update k4opt to k4Opt's newest main",
+            "url": "https://github.com/key4hep/k4OptHub/pull/29",
+            "author": "github-actions",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "github-actions",
+            "labels": [],
+            "body": "Every test of k4OptHub passed with this k4opt, in the workflow `k4opt update`, which merges this.",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 28,
+            "title": "k4opt update: merge by itself once every test passed",
+            "url": "https://github.com/key4hep/k4OptHub/pull/28",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The nightly k4opt update now needs nobody: if every test passes on k4Opt's newest `main`, the workflow merges its own pull request and starts `Publish` and `CI` on `main`. If a test fails, the run fails and nothing changes, as before.\n\n- GitHub holds back CI on pull requests of its own bot until someone approves it. That approval is no longer needed: every test ran in the workflow before it opens the pull request, and this repository requires no checks.\n- `Publish` and `CI` are started by name, because what a workflow merges starts no other workflow by itself.\n- The tests and the merge are two jobs now. The tested code runs in one that can only read; only the other, from a new checkout, can write.\n\n**What this means:** a new k4opt reaches k4OptHub without anyone looking at it. The tests do\u2026",
+            "diff": {
+                "additions": 45,
+                "deletions": 12,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/k4opt-update.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 27,
+            "title": "Update k4opt to k4Opt's newest main",
+            "url": "https://github.com/key4hep/k4OptHub/pull/27",
+            "author": "github-actions",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Every test of k4OptHub passed with this k4opt, in the workflow `k4opt update`. Until this is merged, every newer version that passes replaces it here.",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 26,
+            "title": "Update k4opt to k4Opt's newest main",
+            "url": "https://github.com/key4hep/k4OptHub/pull/26",
+            "author": "github-actions",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Every test of k4OptHub passed with this k4opt, in the workflow `k4opt update`. Until this is merged, every newer version that passes replaces it here.",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 25,
+            "title": "CI: export hub.json with the whole Git history",
+            "url": "https://github.com/key4hep/k4OptHub/pull/25",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "The export will say since when each entry is in the Hub (`added`, key4hep/k4Opt#408). It reads that from the Git history, and the workflow fetched only the last commit.\n\nCan be merged in any order: without the new k4opt nothing changes, and without the history the dates are `null`.",
+            "diff": {
+                "additions": 2,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                ".github/workflows/publish.yml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 24,
+            "title": "Evaluators say how they measure and what each metric is",
+            "url": "https://github.com/key4hep/k4OptHub/pull/24",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "Each evaluator now says in a sentence or two how it measures, and what each of its metrics is. k4Opt Studio shows these texts on the evaluator's page in the Hub, and with the results of studies that are run from now on.\n\n- `about` for `calo.energy_resolution`, `calo.layer_energies` and `geometry.check`, and for each of their metrics, `resolution_at_\u2026` included. No code that measures has changed, so no result and no version does.\n- A test asks for these texts from every evaluator.\n- k4opt is pinned to k4Opt's newest main (key4hep/k4Opt@8078a6c1): the older pin does not know `Metric(unit, about=...)`.\n\nThe metrics that `geometry.check` reports for the `quantities` of a problem have no text: only the problem knows what they are.\n\n**Checked** with that k4opt: the tests without the integration \u2026",
+            "diff": {
+                "additions": 63,
+                "deletions": 12,
+                "files": 5
+            },
+            "files": [
+                "evaluators/calorimetry/energy_resolution.py",
+                "evaluators/calorimetry/layer_energies.py",
+                "evaluators/geometry/dd4hep_check.py",
+                "requirements.txt",
+                "tests/test_evaluators.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
             "num": 23,
             "title": "ALLEGRO plate inclination: explain what changes with the inclination",
             "url": "https://github.com/key4hep/k4OptHub/pull/23",
@@ -159,6 +1115,79 @@
                 "problems/allegro/o1_v03/ecal_plate_inclination.yaml",
                 "requirements.txt",
                 "studies/allegro/o1_v03/ecal_plate_inclination/README.md"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 86,
+            "title": "direction: install mplhep in setup.sh",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/86",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "`direction/setup.sh` did not install `mplhep`, which `hist` needs to draw histograms (`Hist.plot`, used in `s-shape-correction-2d.py` and `s-shape-decomposition.py`): with a venv made by `setup.sh` the main script stopped with `ModuleNotFoundError: No module named 'mplhep'`.\n\nTested with a fresh venv from `setup.sh` (plus this package) on a clean copy of the repository: a full training and evaluation of `s-shape-correction-2d.py` (LKrW, `runTag = 'ref_linw'`) runs and gives results identical to the reference ones.",
+            "diff": {
+                "additions": 1,
+                "deletions": 0,
+                "files": 1
+            },
+            "files": [
+                "direction/setup.sh"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "hep-fcc",
+            "repo": "ALLEGRO",
+            "num": 85,
+            "title": "Photon direction reconstruction in the ECAL barrel",
+            "url": "https://github.com/HEP-FCC/ALLEGRO/pull/85",
+            "author": "giovannimarchiori",
+            "mergedAt": "2026-12-27",
+            "mergedBy": "giovannimarchiori",
+            "labels": [],
+            "body": "Adds the folder `direction/` with the code for the polar-angle S-curve (position-in-cell) correction and the photon direction reconstruction in the ECAL barrel, for LAr/Pb and LKr/W. The code was developed in a standalone repository (https://gitlab.cern.ch/gmarchio/fcc-scurve) and is moved here.\nThe results were described in this talk at the ALLEGRO ECAL meeting: https://indico.cern.ch/event/1675094/contributions/7351229/attachments/3376118/6061083/2026_11_05%20-%20ALLEGRO%20ECAL%20barycenter%20reconstruction.pdf\n\nContents (see `direction/README.md`):\n- `s-shape-correction-2d.py`: 2D spline and NN corrections of the cluster theta and phi, with per-layer inputs, optional training up to 200 GeV;\n- studies of the S-curve: per layer (`s-shape-layers.py`), decomposition into layer contributions\u2026",
+            "diff": {
+                "additions": 8893,
+                "deletions": 0,
+                "files": 26
+            },
+            "files": [
+                "direction/.gitignore",
+                "direction/README.md",
+                "direction/compare_results.py",
+                "direction/direction-attention.py",
+                "direction/direction-data.py",
+                "direction/direction-frame-sketch.py",
+                "direction/direction-mlp.py",
+                "direction/direction-origin-test.py",
+                "direction/direction-summary-plots.py",
+                "direction/direction-transformer.py",
+                "direction/direction_common.py",
+                "direction/env.sh",
+                "direction/phi-layers.py",
+                "direction/phi-resolution.py",
+                "direction/plot_paper.py",
+                "direction/plot_raw_spline_nn.py",
+                "direction/pointing.py",
+                "direction/position-window-study.py",
+                "direction/s-shape-cells.py",
+                "direction/s-shape-correction-2d.py",
+                "direction/s-shape-decomposition.py",
+                "direction/s-shape-layer-fit.py",
+                "direction/s-shape-layers.py",
+                "direction/s-shape-recentring.py",
+                "direction/scurve_common.py",
+                "direction/setup.sh"
             ],
             "comments": [],
             "comments_total": 0,
@@ -916,595 +1945,6 @@
                 "tests/unit/execution/test_attempts.py",
                 "tests/unit/optimization/test_lock.py",
                 "tests/unit/software/test_keep.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 373,
-            "title": "Resume a killed study whose process id is the resumed one's",
-            "url": "https://github.com/key4hep/k4Opt/pull/373",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## Problem\n\nA study that was killed leaves the `owner.json` of the trial it worked on. The resumed study takes that trial over once the process named there no longer runs. In a container with process ids of its own, the resumed study often has the same id as the killed one, so it found itself running and refused:\n\n> trial 1 cannot be evaluated again: output .../trial-000001 is in use: .../owner.json names process 2 on ..., which is still running.\n\nProcess 2 was the resumed study itself. A person had to find and remove the file of every such trial, on a message that is wrong.\n\n## Solution\n\nUnder the study's lock, an `owner.json` that names this very process is a killed one's, and the trial is taken over. Without the lock nothing changes, and another process that runs still keeps its trial.\n\u2026",
-            "diff": {
-                "additions": 21,
-                "deletions": 2,
-                "files": 2
-            },
-            "files": [
-                "k4opt/execution/_attempts.py",
-                "tests/unit/execution/test_attempts.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 374,
-            "title": "Report a damaged copy of an input as altered",
-            "url": "https://github.com/key4hep/k4Opt/pull/374",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## Problem\n\nA study keeps copies of its inputs, compressed, and checks them on every read. A damaged copy is meant to be reported as altered. Damage inside the compressed data raises `zlib.error`, which is no `OSError` and was not handled: `k4opt study show` and `k4opt publish` of a finished study ended in a traceback. In a test that changed one byte of a copy at a time, this happened for about 3% of the bytes.\n\n## Solution\n\n`Store.get` handles `zlib.error` too, so such a copy is altered like any other. `gzip.BadGzipFile` is an `OSError` and need not be named.\n\n## Tests\n\n- Extended in `test_keep.py`: a copy with a damaged block. Fails on main with `zlib.error`. The file passes (34).\n- Each single changed byte and each truncation of a copy of 2 kB: all are reported as altered, except six by\u2026",
-            "diff": {
-                "additions": 5,
-                "deletions": 1,
-                "files": 2
-            },
-            "files": [
-                "k4opt/software/keep.py",
-                "tests/unit/software/test_keep.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 369,
-            "title": "Correct examples and statements of the docs that fail when followed",
-            "url": "https://github.com/key4hep/k4Opt/pull/369",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Following the documentation word for word failed or misled in these places:\n\n- **Paths of examples.** The snippets in `reference/outputs.md` and `reference/python-api.md` and the `publish --about` command in `guides/share-and-reproduce.md` named files that do not exist where the other commands of the documentation run (the repository). They stopped with \"file not found\". They now name the files under `examples/workspace/`.\n- **`study check`.** `guides/nested-optimization.md` showed `problem: problems/cld-pi0.yaml`. The written file names the study's copy of the workspace by its absolute path, so the check needs `runs/.k4opt/`.\n- **`explain` of a grid.** `guides/scan-a-parameter.md` said that it prints how many simulations the grid needs (4). It prints an upper limit of one per point (12).\n\u2026",
-            "diff": {
-                "additions": 32,
-                "deletions": 16,
-                "files": 7
-            },
-            "files": [
-                "docs/guides/nested-optimization.md",
-                "docs/guides/scan-a-parameter.md",
-                "docs/guides/share-and-reproduce.md",
-                "docs/reference/evaluator-api.md",
-                "docs/reference/outputs.md",
-                "docs/reference/python-api.md",
-                "docs/reference/study.md"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 367,
-            "title": "Drop the branches for a launch without a copy of its code",
-            "url": "https://github.com/key4hep/k4Opt/pull/367",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Since #343 and #344 every launch, on this machine or as batch jobs, names a copy of the study's workspace. The code around it still allowed for a launch without one: `Copied` without a workspace or an origin, `launch_of` without a copy or a directory, and checks for `None` in `cli.py`, `_placement.py` and `_entry.py`. No command reaches these branches, but anyone who changes this code has to work out what they would mean, and the tests built launches that k4opt never writes.\n\nThey are gone, and the types say what is there. Also removed, as leftovers of the same changes:\n\n- `_unreachable(profile)`, which ignored its argument and only wrapped `local_paths`\n- the second value of `shared_home`, which every caller threw away\n- `_snapshot.PAYLOAD_MARKER`, which only `_entry.py` uses, under anoth\u2026",
-            "diff": {
-                "additions": 86,
-                "deletions": 105,
-                "files": 9
-            },
-            "files": [
-                "k4opt/execution/_entry.py",
-                "k4opt/execution/_placement.py",
-                "k4opt/execution/_snapshot.py",
-                "k4opt/execution/cli.py",
-                "tests/support/batch.py",
-                "tests/unit/execution/test_entry.py",
-                "tests/unit/execution/test_relay.py",
-                "tests/unit/execution/test_snapshot.py",
-                "tests/unit/optimization/test_placement.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 371,
-            "title": "Say where a mistake in metrics_for or check of an evaluator is",
-            "url": "https://github.com/key4hep/k4Opt/pull/371",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Three common mistakes in an evaluator of one's own gave messages that do not help to find them. `docs/getting-started/help.md` promises the file and the line.\n\n| Mistake | On main | With this change |\n| --- | --- | --- |\n| `metrics_for` reads `settings[\"energies\"]`, which is not set | Python traceback through k4opt | `PhotonShower.metrics_for() failed: KeyError: 'energies' (file:line)` |\n| `check` reads `settings[\"threshold\"]`, which is not set | `trial 0 stops the study: KeyError: 'threshold'` | `evaluator 'x': check() failed: KeyError: 'threshold' (file:line)` |\n| `version = 1` | refused after the simulation of trial 0: `evaluator_version must be a string, got int` | refused when the class is loaded: `PhotonShower.version must be a text in quotes that is not blank, got 1` |\n\nRejections, \u2026",
-            "diff": {
-                "additions": 67,
-                "deletions": 4,
-                "files": 5
-            },
-            "files": [
-                "k4opt/evaluation/declaration.py",
-                "k4opt/execution/_preflight.py",
-                "tests/unit/evaluation/test_declaration.py",
-                "tests/unit/execution/session/test_session.py",
-                "tests/unit/execution/session/test_settings_metrics.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 370,
-            "title": "Ask again for a job whose request never reached the login node",
-            "url": "https://github.com/key4hep/k4Opt/pull/370",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "In a container, a request to the login node first waits for the answer that is still due from the one before (#362). If that takes too long, the new request is not sent. k4opt treated a job submission that ended so as one without an answer: it looked for the job, found none, and gave the attempt up, although nothing had been submitted.\n\nIt is now treated like any other submission that was never made (#356, #364): asked for again, for as long as a batch system that does not answer is waited for. A request that was sent and had no answer stays uncertain and is never repeated.\n\nTests: `test_relay.py` checks both cases and fails without the change. With the fake Slurm, a submission after a stalled `squeue` now reports that no job was asked for, and `sbatch` was not run. Ran `test_relay.py`, `t\u2026",
-            "diff": {
-                "additions": 20,
-                "deletions": 9,
-                "files": 2
-            },
-            "files": [
-                "k4opt/execution/batch/_relay.py",
-                "tests/unit/execution/test_relay.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 366,
-            "title": "Print no traceback when a worker dies while it is sent something",
-            "url": "https://github.com/key4hep/k4Opt/pull/366",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "If a worker process dies while k4opt sends it something, the terminal shows a traceback of Python's own: `Exception ignored in: <_io.BytesIO object ...> ... BufferError: Existing exports of data: object cannot be re-sized`. k4opt handles the loss and goes on, so the message is only confusing.\n\nThe error that is kept held the message through its traceback. It is now kept without it. What k4opt says of the lost worker does not change.\n\nTests: a new test in `test_parallel.py` fails without the change. Ran it with `test_workers.py` and `test_lifecycle.py`.",
-            "diff": {
-                "additions": 30,
-                "deletions": 1,
-                "files": 2
-            },
-            "files": [
-                "k4opt/execution/_process.py",
-                "tests/unit/execution/test_parallel.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 365,
-            "title": "Read a relative PKG_CONFIG_PATH from where k4opt was started",
-            "url": "https://github.com/key4hep/k4Opt/pull/365",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A study runs in another directory than the one it was started in, so the relative entries of search paths are made absolute first. `PKG_CONFIG_PATH` was left out: with `PKG_CONFIG_PATH=install/lib/pkgconfig`, an evaluator that builds against a local package finds it in the shell, but in the study finds the stack's package of that name, or none.\n\nWhich variables are search paths was written down twice. #348 added `PKG_CONFIG_PATH` to one of the lists (`_builds.searched`) and not to the other (`_environment._absolute`). The second list is gone, and `_absolute` asks the first. For every other variable the two say the same, so nothing else changes.\n\nReproduced with a real `pkg-config`: a package that `pkg-config --modversion` finds in the shell is not found in the frozen environment on `main`,\u2026",
-            "diff": {
-                "additions": 2,
-                "deletions": 4,
-                "files": 2
-            },
-            "files": [
-                "k4opt/execution/_environment.py",
-                "tests/unit/execution/test_environment.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 364,
-            "title": "Ask Slurm again for a job it was never asked for",
-            "url": "https://github.com/key4hep/k4Opt/pull/364",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Before k4opt asks Slurm for a job, it reads the cluster's name and writes the job script and the log directory. If one of these failed for a moment (a stalled shared filesystem, a controller that does not answer), the attempt was treated as a submission without an answer: looked for in the queue, not found, and lost after a minute, although nothing had been submitted. Three such losses stop the study.\n\nSuch a submission is now asked for again, for as long as a batch system that does not answer is waited for (`patience`, 30 minutes). #356 did the same for HTCondor. A failure of `sbatch` itself is still never repeated, since its job may be there.\n\nAlso corrects a sentence in the docstring of `check_ready`: opening a session does not check the programs again.\n\nTests: `test_slurm.py` (its new \u2026",
-            "diff": {
-                "additions": 27,
-                "deletions": 6,
-                "files": 3
-            },
-            "files": [
-                "k4opt/execution/_session.py",
-                "k4opt/execution/batch/slurm.py",
-                "tests/unit/execution/test_slurm.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 362,
-            "title": "Ask the login node again after an answer that came late",
-            "url": "https://github.com/key4hep/k4Opt/pull/362",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A k4opt in a container asks the login node that started it to run the batch system's commands. If one answer took longer than the command's time limit plus 30 s, k4opt closed that connection and never asked again. One stall of a busy login node, or of the home directory there, thus cost a study its batch system for the rest of the session: jobs could not be seen, submitted or removed, every evaluation under way was lost once `patience` ran out, and the study stopped. Outside a container the same stall is one failed call, and the next look at the jobs goes on.\n\nThe connection was given up so that the late answer would not be taken for the next one's. That cannot happen: each answer carries the number of its request, and one with another number is skipped.\n\nNow a late answer is one failed ca\u2026",
-            "diff": {
-                "additions": 59,
-                "deletions": 23,
-                "files": 2
-            },
-            "files": [
-                "k4opt/execution/batch/_relay.py",
-                "tests/unit/execution/test_relay.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 363,
-            "title": "Let the opt-in tests on a real batch system pass again",
-            "url": "https://github.com/key4hep/k4Opt/pull/363",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The two opt-in tests that run the CLD study on a real batch system (`-m \"integration and slurm\"` and `\"... and htcondor\"`) fail even where the batch system works. CI skips them, so nothing shows it.\n\n- They compare the batch study with the same study run by two local workers from the batch study's copy. `k4opt optimize` now makes copies there too, so the reference runs from copies of copies and its software differs. It now runs in place.\n- `K4OPT_SLURM_PROFILE=perlmutter`, as the docstring says, finds no such profile: the tests hide the user's profiles file. The submitting command now gets it.\n\nThe \"verify by hand\" line of `test_evaluate_ddsim.py` named a directory that does not exist.\n\nTests: the same steps with the fake Slurm and a small study. The identity and the software of the two st\u2026",
-            "diff": {
-                "additions": 13,
-                "deletions": 5,
-                "files": 2
-            },
-            "files": [
-                "tests/integration/execution/test_batch_cld.py",
-                "tests/integration/execution/test_evaluate_ddsim.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 360,
-            "title": "Go on when a worker cannot be stopped",
-            "url": "https://github.com/key4hep/k4Opt/pull/360",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A process that waits for a network filesystem which stopped responding (a stalled EOS or AFS mount) cannot be killed: SIGKILL takes effect only when that wait ends. k4opt waited without limit for the workers it had killed. One evaluation that read such a file therefore stopped the whole study at its time limit, and neither `timeout` nor Ctrl-C ended it: k4opt stayed, with the study's lock, until it was killed by hand.\n\nReproduced with a six point grid, `timeout: 3`, and a FUSE mount that never answers the read of one file: the five other trials ended after 4 s, then the study hung and ignored Ctrl-C. With this change the study goes on and Ctrl-C ends it.\n\nA killed worker now has 10 s to be gone, then it is left behind. It does nothing more, since it dies as soon as its wait ends. Its evalu\u2026",
-            "diff": {
-                "additions": 101,
-                "deletions": 44,
-                "files": 3
-            },
-            "files": [
-                "docs/guides/large-studies.md",
-                "k4opt/execution/_process.py",
-                "tests/unit/execution/test_timeouts.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 361,
-            "title": "Let fixtures shared by a module run k4opt in the test process",
-            "url": "https://github.com/key4hep/k4Opt/pull/361",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The integration tests that call `k4opt evaluate` in the test process die on main: `worker 'gw1' crashed`, ten of them in `tests/integration/execution` ([run](https://github.com/key4hep/k4Opt/actions/runs/51870835262)). Since #344 the command restarts itself from copies, in place of the running process. `tests/conftest.py` prevents that, but only within a test. A fixture that a module shares runs before, so its `k4opt evaluate` replaced pytest.\n\nThe restart is now taken out for the whole session, and a test marked `copies` gets it back.\n\nTests: `tests/unit/test_cli.py` has a test that fails without the change. Ran it and the files that start studies from copies (`test_frozen_studies.py`, `test_entry.py`, `test_profiles.py`, `test_kerberos.py`, `test_cli.py`, `test_batch.py`, `test_builds.py\u2026",
-            "diff": {
-                "additions": 37,
-                "deletions": 4,
-                "files": 2
-            },
-            "files": [
-                "tests/conftest.py",
-                "tests/unit/test_cli.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 347,
-            "title": "Say that an update leaves a running study alone",
-            "url": "https://github.com/key4hep/k4Opt/pull/347",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The installation page says not to update k4opt while a study is running. Since #344, `k4opt optimize` runs a study from copies of k4opt, the packages and the workspace, so an update does not reach it ([Run large studies](https://key4hep.github.io/k4Opt/guides/large-studies/#keep-working-while-it-runs) says so already). The page now says that. It keeps the advice to finish an interrupted study first: the updated k4opt has to read what the study was started with, and may refuse to.\n\n\"Strict resume\" in Reproducibility says what is copied and what must still be unchanged.\n\nTests: `tests/unit/docs`, a strict build of the site, and `test_frozen_studies.py`, which changes and then deletes the packages and code of a running study. Only documentation changes.",
-            "diff": {
-                "additions": 12,
-                "deletions": 5,
-                "files": 3
-            },
-            "files": [
-                "docs/concepts/reproducibility.md",
-                "docs/getting-started/installation.md",
-                "docs/guides/large-studies.md"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 357,
-            "title": "Say what a study misses before its code is copied",
-            "url": "https://github.com/key4hep/k4Opt/pull/357",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## Problem\n\nA study or evaluation started without the Key4hep stack copies its code first (thousands of files, minutes on EOS) and only then says `$K4GEO is not set; source the Key4hep stack`. The same holds for a geometry that is not there, a missing evaluator or data file, an input file of a stage that does not exist, and an XPath that finds nothing in a job's file. Without `ddsim` on `PATH` the study even starts, and every trial fails.\n\nThese are the usual mistakes of a first study.\n\n## Solution\n\n`check_ready` finds what shows without executing the code of the study: it resolves the geometry and its parameters, checks the files and options of the stages that run, and looks for the programs these run. `k4opt optimize` and `k4opt evaluate` call it where they already check the study file, \u2026",
-            "diff": {
-                "additions": 116,
-                "deletions": 9,
-                "files": 6
-            },
-            "files": [
-                "k4opt/execution/__init__.py",
-                "k4opt/execution/_session.py",
-                "k4opt/optimization/cli.py",
-                "tests/unit/execution/session/test_programs.py",
-                "tests/unit/optimization/test_frozen_studies.py",
-                "tests/unit/optimization/test_placement.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 358,
-            "title": "Say in one line that a study's code is copied, where there is no terminal",
-            "url": "https://github.com/key4hep/k4Opt/pull/358",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## Problem\n\nWhen its output goes to a file or a pipe, a study that starts prints two lines for each part it copies, each with the full path of the copies: nine lines or more before anything of the study is said.\n\n## Solution\n\nOne line, as the first part is copied: `k4opt: copying what the study runs to ~/runs/.k4opt/snapshots`. Nothing is said if everything is there already. A terminal shows its progress bars as before.\n\n## Tests\n\n- The test of the progress output expects one line for several parts. It fails on main.\n- Run: `tests/unit/execution/test_snapshot.py`, `test_placement.py` and `tests/unit/optimization/test_frozen_studies.py`.\n- Not run: integration tests.\n\nOne test fails in my environment with and without this change: `test_a_study_of_a_local_workspace_is_started_from_a_copy_the\u2026",
-            "diff": {
-                "additions": 13,
-                "deletions": 12,
-                "files": 2
-            },
-            "files": [
-                "k4opt/execution/_placement.py",
-                "tests/unit/execution/test_snapshot.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 356,
-            "title": "Wait for HTCondor's credential service as for HTCondor itself",
-            "url": "https://github.com/key4hep/k4Opt/pull/356",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## Problem\n\nk4opt gives HTCondor the user's Kerberos ticket before it submits a job, at most hourly and whenever the ticket is new. If the service that takes the ticket did not answer, k4opt treated the submission as one whose job might exist. It looked for the job, did not find it, and gave the attempt up after a minute. With the default settings all three attempts of a task were gone after about five minutes, and its candidate was lost.\n\nk4opt waits 30 minutes for each attempt when HTCondor itself does not answer. The same short wait applied when the directory for HTCondor's logs could not be made.\n\n## Solution\n\nA submission that was never asked for says so (`NotSubmittedError`). The attempt then stays deferred: k4opt asks again at each look, for the same 30 minutes, and says why it wait\u2026",
-            "diff": {
-                "additions": 83,
-                "deletions": 11,
-                "files": 4
-            },
-            "files": [
-                "k4opt/execution/batch/__init__.py",
-                "k4opt/execution/batch/_backend.py",
-                "k4opt/execution/batch/htcondor.py",
-                "tests/unit/execution/test_batch.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 355,
-            "title": "Show a value with as many digits as its uncertainty resolves",
-            "url": "https://github.com/key4hep/k4Opt/pull/355",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Studio and the hover texts of `k4opt.visualization` round every value to four significant digits, also where its uncertainty is much smaller. A trial that measured 125.123 \u00b1 0.002 GeV reads `125.1 \u00b1 0.002 GeV`, more than ten uncertainties away from its result, and another one at 125.087 reads exactly the same. In the table, trials that differ by many uncertainties look equal, and 123456.7 \u00b1 0.5 mm reads `1.235e5 \u00b1 0.5 mm`. Only the \"Exact values\" of a selected trial tell the truth.\n\nA value with an uncertainty is now shown with at least four digits, and with more where the uncertainty resolves them: down to its second digit, as the uncertainty itself is shown. Values without an uncertainty, whole numbers and values whose uncertainty is in the first digits read as before. The cost is a wide\u2026",
-            "diff": {
-                "additions": 136,
-                "deletions": 18,
-                "files": 7
-            },
-            "files": [
-                "k4opt/visualization/text.py",
-                "studio/e2e/map.spec.ts",
-                "studio/src/results/format.ts",
-                "studio/src/styles/map.css",
-                "studio/tests/expected.json",
-                "tests/unit/visualization/test_studio.py",
-                "tests/unit/visualization/test_text.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 352,
-            "title": "Predict averages of unevenly listed numbers by their order",
-            "url": "https://github.com/key4hep/k4Opt/pull/352",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "The predicted averages of a parameter that lists numbers over decades, like `values: [0.001, 0.01, 0.1, 1, 10]`, are wrong and yet called \"well supported\". The model places each listed number by its value, so the first four are at 0, 0.001, 0.01 and 0.1 of the range: it cannot tell them apart, and trials at 1 count as evidence for 0.001.\n\nWith `f = log10(a) + g(b)` and 60 trials, the averages the export calls well supported are off by up to 0.35 of the spread of the function (0.54 with 25 trials), and 0.56 for `[0, 0.001, ..., 10]`, there under the label \"Predicted averages\".\n\nListed numbers are now even steps in their order, which is also how the Optuna strategy searches them. The same errors become 0.02, 0.03 and 0.03. Studio's list of the trials nearest to a point uses the same distance\u2026",
-            "diff": {
-                "additions": 50,
-                "deletions": 7,
-                "files": 5
-            },
-            "files": [
-                "docs/guides/inspect-results.md",
-                "k4opt/optimization/effects.py",
-                "studio/src/figure/effects.ts",
-                "studio/tests/effects.test.ts",
-                "tests/unit/optimization/test_effects.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 359,
-            "title": "Copy a directory of one's own that holds a summary.json",
-            "url": "https://github.com/key4hep/k4Opt/pull/359",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "k4opt runs a study from a copy of its workspace, without the outputs of earlier studies. It took any directory with a file named `study.json` or `summary.json` for such an output. A directory of one's own that holds one, for example `calib/summary.json` beside a calibration table, was left out whole, also where git tracks it. The first trial then stopped with `FileNotFoundError`, and the message blamed git or credentials.\n\nk4opt now looks at how the file begins: both start with their schema, `\"schema\": \"k4opt.\u2026\"`. The same holds for the directories on `PYTHONPATH`, local builds and k4geo that are copied.\n\nTrade-off: a directory whose `study.json` k4opt cannot read is now copied like any other, and the copy then says which file cannot be read.\n\nTests: a new test with such files, in a git ch\u2026",
-            "diff": {
-                "additions": 41,
-                "deletions": 13,
-                "files": 5
-            },
-            "files": [
-                "k4opt/execution/_snapshot.py",
-                "tests/unit/execution/test_builds.py",
-                "tests/unit/execution/test_environment.py",
-                "tests/unit/execution/test_snapshot.py",
-                "tests/unit/optimization/test_frozen_studies.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 353,
-            "title": "Show the values of a parameter as recorded, within its card",
-            "url": "https://github.com/key4hep/k4Opt/pull/353",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "On the study map, the card of a parameter that is chosen from a list has two faults:\n\n- Its values are rounded to six digits. The choices 1234567 and 1234568 (seeds, for example) both read 1234570, a value the study never tried. The results beside the map write them in full. Booleans read `true` here and `True` there.\n- Its height does not follow its values. Five materials with ordinary names already need three lines, and the last ones lie outside of the card, on the arrows. One long name runs across the whole map.\n\nChoices and fixed values are now written by the same function as in the results, also in the table of recorded trials in the details; only values of a range are rounded there. The card is as high as the lines its values take, measured in the way the map already measures titles.\u2026",
-            "diff": {
-                "additions": 101,
-                "deletions": 18,
-                "files": 6
-            },
-            "files": [
-                "studio/src/map/Cards.tsx",
-                "studio/src/map/Details.tsx",
-                "studio/src/map/layout.ts",
-                "studio/src/map/model.ts",
-                "studio/src/styles/map.css",
-                "studio/tests/map.test.ts"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 348,
-            "title": "Lead PKG_CONFIG_PATH to the copy of a local build",
-            "url": "https://github.com/key4hep/k4Opt/pull/348",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "`k4_local_repo` puts `<install>/lib/pkgconfig` and `<install>/lib64/pkgconfig` on `PKG_CONFIG_PATH`, whether or not the package installs anything there. An entry that does not exist was taken for a place the study may write to, so it kept pointing into the original build, although a study's environment should lead to the copy only. `PKG_CONFIG_PATH` is a search path like `PATH` and `CMAKE_PREFIX_PATH`, and is now treated as one.\n\nThe effect on a study is small, since the directory does not exist: it matters if a later rebuild of the original creates it. It also makes `tests/integration/optimization/test_local_builds.py::test_an_algorithm_of_ones_own_runs_from_its_copy` fail on `main` (run 51864799766), and so the nightly.\n\nTests: the helper that sets up a build as `k4_local_repo` does now \u2026",
-            "diff": {
-                "additions": 4,
-                "deletions": 1,
-                "files": 2
-            },
-            "files": [
-                "k4opt/execution/_builds.py",
-                "tests/unit/execution/test_builds.py"
             ],
             "comments": [],
             "comments_total": 0,
@@ -3420,30 +3860,6 @@
                 }
             ],
             "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4RecCalorimeter",
-            "num": 310,
-            "title": "Use type trait that has not been deprecated and removed",
-            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/310",
-            "author": "tmadlener",
-            "mergedAt": "2026-12-20",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "result_of_t has been removed with c++20 and apples libc++ removed it already, use the non-deprecated invoke_result_t\n\n\n\nBEGINRELEASENOTES\n- Use the non-deprecated `invoke_result_t` type trait instead of `result_of_t`.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 3,
-                "deletions": 3,
-                "files": 1
-            },
-            "files": [
-                "RecCaloCommon/include/RecCaloCommon/IDMap.h"
-            ],
-            "comments": [],
-            "comments_total": 0,
             "reviews": [],
             "reviews_total": 0
         }
