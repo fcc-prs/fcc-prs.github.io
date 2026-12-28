@@ -1,6 +1,217 @@
 {
-    "updated_at": "2026-12-27T23:36:21Z",
+    "updated_at": "2026-12-28T15:20:33Z",
     "data": [
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 426,
+            "title": "Add k4opt optimize --dry-run",
+            "url": "https://github.com/key4hep/k4Opt/pull/426",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-28",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "`k4opt optimize STUDY --dry-run` checks that a study can start here, and runs nothing. Until now the only way to find out was to start it.\n\n```bash\nk4opt optimize studies/scan.yaml --dry-run\n```\n\nIt prints the same outline as a start, then checks the geometry, the evaluators with their settings and metrics, the strategy, the software (such as `ddsim` on `PATH`) and whether the stages can be observed as `--observe` asks. A mistake gives the same message as a start would. No `--output` is needed and nothing is written.\n\n- **Same checks by construction:** the part of a start that comes before anything is created is now in functions that both use (`_opened`, `_identified`, `_new` in `_run.py`).\n- **`evaluate` and `optimize` share one rule** for what goes with `--dry-run`: exactly one of `--out\u2026",
+            "diff": {
+                "additions": 266,
+                "deletions": 72,
+                "files": 6
+            },
+            "files": [
+                "docs/getting-started/help.md",
+                "docs/reference/cli.md",
+                "k4opt/optimization/_run.py",
+                "k4opt/optimization/cli.py",
+                "tests/unit/optimization/test_cli.py",
+                "tests/unit/optimization/test_file_targets.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 425,
+            "title": "Resolve each evaluator of a problem once, when a study starts",
+            "url": "https://github.com/key4hep/k4Opt/pull/425",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-28",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "What a problem says of an evaluator is now worked out once, when a study starts, and kept in its binding.\n\n**Metrics that would change during a study are refused at the start.** `metrics_for` declares metrics that depend on settings. If a parameter sets such a setting, candidates would measure different things. k4opt noticed that only at the first candidate that differed, which can be after hours of simulation. It now says so before anything runs:\n\n```\nevaluator 'test.length': metrics_for reads the setting 'unit', which parameters.length_unit sets: every candidate must be measured by the same metrics. Give the setting one value in the problem, or do not read it there\n```\n\nThis also holds if the evaluator catches the error, reads a copy of the settings, returns a mapping that reads them onl\u2026",
+            "diff": {
+                "additions": 263,
+                "deletions": 169,
+                "files": 8
+            },
+            "files": [
+                "docs/reference/evaluator-api.md",
+                "k4opt/evaluation/declaration.py",
+                "k4opt/execution/_binding.py",
+                "k4opt/execution/_instances.py",
+                "k4opt/execution/_preflight.py",
+                "k4opt/execution/_session.py",
+                "tests/unit/execution/session/test_settings_metrics.py",
+                "tests/unit/execution/test_stages.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 424,
+            "title": "One entry for each evaluator of a problem",
+            "url": "https://github.com/key4hep/k4Opt/pull/424",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-28",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A binding of a problem could give single samples settings or collections of their own:\n\n```yaml\nphoton:\n  implementation: evaluators/photon.py:Photon\n  stage: simulation\n  samples: {gamma_1gev: {settings: {threshold: 1}}, gamma_50gev: {settings: {threshold: 5}}}\n```\n\nNo example, starter, guide or k4OptHub problem uses this. It still made every binding several entries, with one declaration for each entry, one for the binding and one for each evaluation.\n\n`samples` is now a list. Samples that need other settings get a binding of their own, which also gives the two configurations names a study can refer to:\n\n```yaml\nphoton_low: {implementation: evaluators/photon.py:Photon, stage: simulation, samples: [gamma_1gev], settings: {threshold: 1}}\nphoton_high: {implementation: evaluators/photon.py:Ph\u2026",
+            "diff": {
+                "additions": 163,
+                "deletions": 450,
+                "files": 25
+            },
+            "files": [
+                "docs/contributing/documentation.md",
+                "docs/reference/evaluator-api.md",
+                "docs/reference/problem.md",
+                "k4opt/evaluation/declaration.py",
+                "k4opt/execution/_binding.py",
+                "k4opt/execution/_instances.py",
+                "k4opt/execution/_session.py",
+                "k4opt/hub/catalog.py",
+                "k4opt/optimization/_results.py",
+                "k4opt/problem/_evaluators.py",
+                "k4opt/problem/_parameters.py",
+                "k4opt/problem/contract.py",
+                "k4opt/problem/models.py",
+                "studio/tests/hub.json",
+                "tests/unit/docs/test_docs.py",
+                "tests/unit/evaluation/test_declaration.py",
+                "tests/unit/execution/session/test_command.py",
+                "tests/unit/execution/session/test_samples.py",
+                "tests/unit/execution/session/test_settings_metrics.py",
+                "tests/unit/hub/test_export.py",
+                "tests/unit/init/test_init.py",
+                "tests/unit/problem/test_config.py",
+                "tests/unit/problem/test_config_parameters.py",
+                "tests/unit/problem/test_config_samples.py",
+                "tests/unit/problem/test_models.py"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 423,
+            "title": "Identify a metric by evaluator, sample and name, without a stage",
+            "url": "https://github.com/key4hep/k4Opt/pull/423",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-28",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "A metric had to be named together with a stage, everywhere: in objectives, constraints, measurements and roles. The stage only classified it. Nothing ran by it, and no evaluator here or in k4OptHub needed it to tell two metrics apart.\n\nA metric is now known by its name:\n\n```yaml\nobjectives:\n  - {evaluator: calo.photon, metric: ecal_barrel.fired_cells, direction: minimize}\n```\n\nIts label is `[sample/]evaluator/metric`, such as `gamma_10gev/calo.photon/ecal_barrel.fired_cells`.\n\n- **Names:** a metric name holds letters, digits, `.`, `_` and `-`, as artifact names already did. No part of a label needs escaping any more, so the escaping is gone from Python, the CSV export and Studio.\n- **Python:** `Measurement(metric, value, \u2026)`, `MetricRef(evaluator, metric, sample)`, and `Role(metrics=[\"yiel\u2026",
+            "diff": {
+                "additions": 1210,
+                "deletions": 1800,
+                "files": 169
+            },
+            "files": [
+                "docs/getting-started/adapt.md",
+                "docs/getting-started/first-study.md",
+                "docs/getting-started/quickstart.md",
+                "docs/guides/combine-samples.md",
+                "docs/guides/objectives-and-constraints.md",
+                "docs/guides/write-an-evaluator.md",
+                "docs/reference/evaluator-api.md",
+                "docs/reference/python-api.md",
+                "docs/reference/study.md",
+                "examples/workspace/evaluators/calo_photon.py",
+                "examples/workspace/evaluators/ecal_channels.py",
+                "examples/workspace/evaluators/separation.py",
+                "examples/workspace/evaluators/shower_shape.py",
+                "examples/workspace/strategies/compass.py",
+                "examples/workspace/strategies/compass.yaml",
+                "examples/workspace/studies/cld-ecal-bindings.yaml",
+                "examples/workspace/studies/cld-ecal-cell-size-scan.yaml",
+                "examples/workspace/studies/cld-ecal-granularity.yaml",
+                "examples/workspace/studies/cld-ecal-photon-energies.yaml",
+                "examples/workspace/studies/cld-ecal-pi0-reco.yaml",
+                "examples/workspace/studies/cld-ecal-pi0-rejection.yaml",
+                "examples/workspace/studies/cld-ecal-random-search.yaml",
+                "examples/workspace/studies/cld-pi0-compass.yaml",
+                "examples/workspace/studies/cld-pi0-cost.yaml",
+                "examples/workspace/studies/cld-pi0-evolution.yaml",
+                "examples/workspace/studies/cld-pi0-explore.yaml",
+                "examples/workspace/studies/cld-pi0-focused.yaml",
+                "examples/workspace/studies/cld-pi0-grid.yaml",
+                "examples/workspace/studies/cld-pi0-nested.yaml",
+                "examples/workspace/studies/cld-pi0-pandora.yaml"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4Opt",
+            "num": 422,
+            "title": "Studio: the title of the vertical axis stands beside it",
+            "url": "https://github.com/key4hep/k4Opt/pull/422",
+            "author": "jbeirer",
+            "mergedAt": "2026-12-28",
+            "mergedBy": "jbeirer",
+            "labels": [],
+            "body": "In the scatter plot, the title of the vertical axis was in the toolbar, between the tabs and the key of the marks, so it did not read as the title of an axis.\n\nIt is now written upwards beside the axis, in the middle of its height, as the horizontal one is below the plot. It is still the menu that chooses what the axis shows. The toolbar gets shorter and needs one line less in some windows, which the plot gains in height.\n\n- A title longer than the plot is high is cut; pointing at it shows it in full.\n- In a narrow window the plot is 36 pixels narrower, for the title.\n- The other views and the downloaded image are unchanged.\n\nTested: the browser tests of the figure, nested studies and parameter effects in Chromium, with a new one for the place of the titles; looked at in Chromium and Firef\u2026",
+            "diff": {
+                "additions": 161,
+                "deletions": 34,
+                "files": 3
+            },
+            "files": [
+                "studio/e2e/studio.spec.ts",
+                "studio/src/components/FigurePanel.tsx",
+                "studio/src/styles/app.css"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
+        {
+            "org": "key4hep",
+            "repo": "k4OptHub",
+            "num": 32,
+            "title": "Update k4opt to k4Opt's newest main",
+            "url": "https://github.com/key4hep/k4OptHub/pull/32",
+            "author": "github-actions",
+            "mergedAt": "2026-12-28",
+            "mergedBy": "github-actions",
+            "labels": [],
+            "body": "Every test of k4OptHub passed with this k4opt, in the workflow `k4opt update`, which merges this.",
+            "diff": {
+                "additions": 1,
+                "deletions": 1,
+                "files": 1
+            },
+            "files": [
+                "requirements.txt"
+            ],
+            "comments": [],
+            "comments_total": 0,
+            "reviews": [],
+            "reviews_total": 0
+        },
         {
             "org": "key4hep",
             "repo": "k4Opt",
@@ -1822,137 +2033,6 @@
         },
         {
             "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 372,
-            "title": "Let a study in a container clean up when its terminal closes",
-            "url": "https://github.com/key4hep/k4Opt/pull/372",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## Problem\n\n`k4opt` runs a container below a small host process and a reaper, all in one process group. The host passed on every `SIGTERM` and `SIGHUP` it got, also those that the whole group had got already, and the reaper counted each as another request to stop.\n\n- **A terminal that closes** sends `SIGHUP` from both the kernel and the shell. The reaper counted up to four requests, and the third kills: the container was killed about 30 ms later (\"the container did not stop: killed\", 4 of 4 runs on a pseudo-terminal). The study in it had no time to clean up.\n- **One `SIGTERM` to the group** (`timeout`, `kill %1`) reached the container three times within about 130 ms. A second signal interrupts a study that cleans up.\n- **`nohup k4opt ...`** with a container was stopped by the closing termi\u2026",
-            "diff": {
-                "additions": 177,
-                "deletions": 49,
-                "files": 3
-            },
-            "files": [
-                "k4opt/execution/_supervise.py",
-                "tests/unit/execution/test_entry.py",
-                "tests/unit/execution/test_kerberos.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 378,
-            "title": "Keep one core busy with the parameter effects, not all of them",
-            "url": "https://github.com/key4hep/k4Opt/pull/378",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "`k4opt study export --format json` and `k4opt publish` fit a model for the parameter effects. NumPy and SciPy use one thread for each core for that. The matrices are too small for it: every core of the machine is busy, and it takes as long as with one. On a shared machine such as lxplus that takes the cores from everyone else.\n\nThe model now runs on one thread. `threadpoolctl`, which scikit-learn requires, sets that for the model alone and restores it after.\n\nFitting one objective, on a machine with 256 cores:\n\n| Configurations, parameters | Before: time, processor time | One thread: time, processor time |\n| --- | --- | --- |\n| 200, 5 | 5.5 s, 323 s | 5.6 s, 22 s |\n| 1,000, 10 | 18.0 s, 1,145 s | 16.4 s, 33 s |\n| 5,000, 20 | 49.3 s, 2,648 s | 46.8 s, 46 s (*) |\n\n(*) measured with `OPENBLAS\u2026",
-            "diff": {
-                "additions": 28,
-                "deletions": 1,
-                "files": 3
-            },
-            "files": [
-                "k4opt/optimization/_surrogate.py",
-                "pyproject.toml",
-                "tests/unit/optimization/test_effects.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 379,
-            "title": "Start a study whose output goes to a file in its workspace",
-            "url": "https://github.com/key4hep/k4Opt/pull/379",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "A study whose output goes to a file in its own workspace does not start:\n\n```\n$ k4opt optimize studies/scan.yaml --output runs/scan > scan.log 2>&1\nk4opt: error: .../scan.log changed while it was copied; start again once nothing writes it\n```\n\nThe same happens with `| tee scan.log`, and starting again does not help. k4opt copies the workspace and prints a line as the first file is copied. That line changes the log after it was hashed, and a file that changes under the copy refuses the study. It only depends on the log not being ignored by Git, and on something being left to copy.\n\nFiles that are written while they are copied are copied again, up to three times in all. The line is printed once, so the second copy holds. A file that keeps changing is still refused with the same message. I di\u2026",
-            "diff": {
-                "additions": 53,
-                "deletions": 3,
-                "files": 2
-            },
-            "files": [
-                "k4opt/execution/_snapshot.py",
-                "tests/unit/execution/test_snapshot.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 376,
-            "title": "Read the revision of a checkout without locking its index",
-            "url": "https://github.com/key4hep/k4Opt/pull/376",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "## Problem\n\nk4opt runs `git status` and `git diff` in the checkouts of the user: of k4opt itself, of the evaluators and of the geometry. By default these commands also refresh the index of the repository, for which they take its `index.lock`.\n\n- A `git commit` made at that moment fails with \"Unable to create '.../index.lock': File exists\". With four threads that read the revision in a loop, 25 of 60 commits of a 3000-file repository failed.\n- If k4opt is killed at that moment, the lock stays, and every later commit fails until a person removes it. This happened in 7 of 150 kills timed around the start of `git status`, and once to me while I tested something else.\n\n## Solution\n\n`git status` runs with `--no-optional-locks`, which git has for programs that run in the background. `git diff` ta\u2026",
-            "diff": {
-                "additions": 74,
-                "deletions": 13,
-                "files": 2
-            },
-            "files": [
-                "k4opt/revision.py",
-                "tests/unit/test_revision.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4Opt",
-            "num": 377,
-            "title": "Leave out a damaged footprint, and name this process as itself",
-            "url": "https://github.com/key4hep/k4Opt/pull/377",
-            "author": "jbeirer",
-            "mergedAt": "2026-12-26",
-            "mergedBy": "jbeirer",
-            "labels": [],
-            "body": "Two cases that #373 and #374 left.\n\n**A damaged footprint.** `load` in `k4opt/software/observe.py` did not handle `zlib.error`, which damage inside the compressed data raises. `keep_used` leaves out a footprint that cannot be read, but failed on this one. It is now no footprint, like any other that cannot be read.\n\n**A process id that is this process's own.** The messages about a study or a run directory in use said \"process 2 ..., which is still running\" when 2 was the process that printed the message, as after a killed study in a container. They say \"which is also the id of this process\". The same text fits a Python session that opened the study twice, so it does not claim that the other process is gone. Whether a lock is taken over does not change.\n\nTests: `test_keep.py`, `test_lock.py`\u2026",
-            "diff": {
-                "additions": 24,
-                "deletions": 8,
-                "files": 6
-            },
-            "files": [
-                "k4opt/execution/_attempts.py",
-                "k4opt/optimization/_lock.py",
-                "k4opt/software/observe.py",
-                "tests/unit/execution/test_attempts.py",
-                "tests/unit/optimization/test_lock.py",
-                "tests/unit/software/test_keep.py"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
             "repo": "k4OptHub",
             "num": 22,
             "title": "Link to the published results and to the Hub in Studio",
@@ -3725,143 +3805,6 @@
                 }
             ],
             "reviews_total": 2
-        },
-        {
-            "org": "key4hep",
-            "repo": "EDM4hep",
-            "num": 570,
-            "title": "Do not regenerate the dictionary every time CMake runs",
-            "url": "https://github.com/key4hep/EDM4hep/pull/570",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-21",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Only write `merged_selection.xml` when its content changes, so that the dictionary is not regenerated, compiled and linked again every time CMake runs.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 9,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "edm4hep/schema_evolution/merge_selection_xml.py"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "I'm merging this non-controversial change"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [
-                {
-                    "author": "key4hep-detective",
-                    "state": "COMMENTED",
-                    "body": "### AI review\n\n**No significant issues found**\n\nNo issues found. I verified that reconfiguring preserves the XML timestamp and leaves Ninja with no dictionary rebuild, and that changing an input updates the output. All 40 tests passed in the supplied logs, with no compiler warnings.\n\nBuilt and teste\u2026"
-                }
-            ],
-            "reviews_total": 1
-        },
-        {
-            "org": "key4hep",
-            "repo": "key4hep-spack",
-            "num": 995,
-            "title": "Remove support for Ubuntu 24 in the nightlies setup script",
-            "url": "https://github.com/key4hep/key4hep-spack/pull/995",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-21",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "Ubuntu 24.04 nightlies are no longer built, see #948.",
-            "diff": {
-                "additions": 7,
-                "deletions": 31,
-                "files": 1
-            },
-            "files": [
-                "scripts/cvmfs/setup-nightlies.sh"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4RecCalorimeter",
-            "num": 311,
-            "title": "Link RecCaloCommon to k4geo::detectorCommon",
-            "url": "https://github.com/key4hep/k4RecCalorimeter/pull/311",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-21",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Link `RecCaloCommon` to `k4geo::detectorCommon`, since it includes `detectorCommon/DetUtils_k4geo.h`. Fixes the build when k4geo is not installed in the same prefix (e.g. when building it in the same CMake project):\n```\nRecCaloCommon/src/ReadNoiseFromFileBaseTool.cpp:12:10: fatal error: 'detectorCommon/DetUtils_k4geo.h' file not found\n```\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 1,
-                "deletions": 0,
-                "files": 1
-            },
-            "files": [
-                "RecCaloCommon/CMakeLists.txt"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "key4hep",
-            "repo": "k4EDM4hep2LcioConv",
-            "num": 140,
-            "title": "Fix the RecDqdx test data and the comparison of its type",
-            "url": "https://github.com/key4hep/k4EDM4hep2LcioConv/pull/140",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-21",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n - Fix the RecDqdx test data, where the index was never incremented so all values were 0, and compare the `type` of the dQ/dx quantity with `type` instead of with `value` in the roundtrip test.\n\nENDRELEASENOTES",
-            "diff": {
-                "additions": 2,
-                "deletions": 1,
-                "files": 2
-            },
-            "files": [
-                "tests/src/CompareEDM4hepEDM4hep.cc",
-                "tests/src/EDM4hep2LCIOUtilities.cc"
-            ],
-            "comments": [],
-            "comments_total": 0,
-            "reviews": [],
-            "reviews_total": 0
-        },
-        {
-            "org": "iLCSoft",
-            "repo": "DDMarlinPandora",
-            "num": 43,
-            "title": "Fix out of bounds access in getTrackingRegionExtent",
-            "url": "https://github.com/iLCSoft/DDMarlinPandora/pull/43",
-            "author": "jmcarcell",
-            "mergedAt": "2026-12-21",
-            "mergedBy": "jmcarcell",
-            "labels": [],
-            "body": "BEGINRELEASENOTES\n- Fix an out of bounds access in `getTrackingRegionExtent`: the vector was reserved but never resized before writing to it, same as in k4GaudiPandora.\n\nENDRELEASENOTES\n\nWith assertions enabled (e.g. the debug nightlies):\n```\nstl_vector.h:1253: constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = double; ...]: Assertion '__n < this->size()' failed.\n```\nSee https://github.com/key4hep/key4hep-spack/issues/998",
-            "diff": {
-                "additions": 1,
-                "deletions": 3,
-                "files": 1
-            },
-            "files": [
-                "src/DDPandoraPFANewProcessor.cc"
-            ],
-            "comments": [
-                {
-                    "author": "jmcarcell",
-                    "body": "I think returning directly the vector would be better but since this is how it is in k4GaudiPandora I'll leave it like this"
-                }
-            ],
-            "comments_total": 1,
-            "reviews": [],
-            "reviews_total": 0
         }
     ]
 }
