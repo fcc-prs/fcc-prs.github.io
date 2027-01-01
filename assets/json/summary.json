@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-31T07:45:31Z",
-  "period_start": "2026-12-24",
-  "period_end": "2026-12-31",
+  "updated_at": "2027-01-01T07:56:19Z",
+  "period_start": "2026-12-25",
+  "period_end": "2027-01-01",
   "summary": [
-    "- **[key4hep/k4Opt#436](https://github.com/key4hep/k4Opt/pull/436)** — Removes the name and version attributes from evaluator classes. Each use is named by its binding in the problem, and the code is identified by content hashes, so existing evaluators must be updated.",
-    "- **[key4hep/k4Opt#423](https://github.com/key4hep/k4Opt/pull/423)** — Identifies metrics by evaluator, sample and name without a stage in objectives, constraints, measurements and roles, which changes study files, labels, CSV exports and the Python API.",
-    "- **[key4hep/k4Opt#441](https://github.com/key4hep/k4Opt/pull/441)** — Fires particle guns by momentum through ddsim momentumMin/momentumMax, because ddsim treats gun energy as momentum. Energy is accepted only for photons, and non-photon problems must switch to momentum.",
-    "- **[HEP-FCC/ALLEGRO#85](https://github.com/HEP-FCC/ALLEGRO/pull/85)** — Adds photon direction reconstruction for the ALLEGRO ECAL barrel, for LAr/Pb and LKr/W. It covers S-curve position corrections, spline and neural-network theta/phi corrections, and MLP and transformer regression.",
-    "- **[key4hep/k4Opt#446](https://github.com/key4hep/k4Opt/pull/446)** — Lets samples read events from existing simulation or reconstruction files, such as central FCC productions, using paths, patterns or lists. Replicates and nested levels consume successive events across files.",
-    "- **[key4hep/k4SimGeant4#100](https://github.com/key4hep/k4SimGeant4/pull/100)** — Fixes duplicated property names in SimG4FastSimCalorimeterRegion so that maxEnergy and energyToKill can be set independently. It also corrects the name of the default SimG4GflashHomoCalo parametrisation tool.",
-    "- **[key4hep/k4GaudiPandora#73](https://github.com/key4hep/k4GaudiPandora/pull/73)** — Fixes a double loop increment in DDTrackCreatorBase that stored parent tracks of prongs and splits as daughters and skipped every second track in Pandora track creation.",
-    "- **[HEP-FCC/FCC-config#431](https://github.com/HEP-FCC/FCC-config/pull/431)** — Aligns ALLEGRO muon-tagger sliding-window cluster towers with the actual muon tagger cell segmentation in theta and phi, so cluster windows no longer cut through cells.",
-    "- **[key4hep/k4RecCalorimeter#313](https://github.com/key4hep/k4RecCalorimeter/pull/313)** — Stops CaloFilter from truncating its sampling interval to an integer, so filter templates match CaloDigitizer pulses when the interval is not a whole number of nanoseconds.",
-    "- **[key4hep/k4geo#726](https://github.com/key4hep/k4geo/pull/726)** — Fixes loading of the FCCee_o2_v04 CLD geometry by including the missing detector_types definitions, which unknown-variable errors had previously blocked."
+    "- **[key4hep/k4Opt#431](https://github.com/key4hep/k4Opt/pull/431)** — Evaluators declare their inputs (Events, Results, Geometry) as class attributes and read them from self, and check() and evaluate() take no arguments, so existing evaluators must be rewritten.",
+    "- **[key4hep/k4Opt#441](https://github.com/key4hep/k4Opt/pull/441)** — Particle-gun samples take a momentum, passed to ddsim as equal momentumMin/Max, and energy is accepted only for photons, correcting non-photon guns that ddsim fired by momentum.",
+    "- **[hep-fcc/ALLEGRO#85](https://github.com/HEP-FCC/ALLEGRO/pull/85)** — Adds photon direction reconstruction in the ALLEGRO ECAL barrel, with S-curve position-in-cell corrections and MLP/transformer direction regression for both the LAr/Pb and LKr/W variants.",
+    "- **[key4hep/k4Opt#446](https://github.com/key4hep/k4Opt/pull/446)** — Samples can read existing simulated or reconstructed event files given as paths, patterns or lists, and studies consume successive events across files, enabling optimisation on central FCC productions.",
+    "- **[hep-fcc/FCC-config#431](https://github.com/HEP-FCC/FCC-config/pull/431)** — ALLEGRO muon-tagger sliding-window clusters use towers matching the muon tagger cell segmentation in theta and phi, so cluster windows no longer cut through cells.",
+    "- **[key4hep/k4SimGeant4#100](https://github.com/key4hep/k4SimGeant4/pull/100)** — Fixes the SimG4FastSimCalorimeterRegion properties maxEnergy and energyToKill, which were both registered as minEnergy, and corrects the default SimG4GflashHomoCalo parametrisation tool name.",
+    "- **[key4hep/k4RecCalorimeter#313](https://github.com/key4hep/k4RecCalorimeter/pull/313)** — CaloFilter keeps the fractional sampling interval, so filter templates match CaloDigitizer pulses when the interval is not a whole number of nanoseconds.",
+    "- **[key4hep/k4GaudiPandora#73](https://github.com/key4hep/k4GaudiPandora/pull/73)** — Fixes a doubled loop increment in DDTrackCreatorBase that stored the parent tracks of prongs and splits as daughters and skipped every second track.",
+    "- **[key4hep/k4RecTracker#135](https://github.com/key4hep/k4RecTracker/pull/135)** — Fixes an out-of-bounds read in DCHdigi_v01 cluster counting for delta electrons above 9 MeV produced inside the IDEA drift chamber when dN/dx calculation is enabled.",
+    "- **[key4hep/k4geo#726](https://github.com/key4hep/k4geo/pull/726)** — Restores loading of the CLD FCCee_o2_v04 compact description by including detector_types.xml, which defines the detector-type variables the geometry references."
   ],
   "omitted": [
     {
@@ -28,12 +28,7 @@
     {
       "pr": "key4hep/k4EDM4hep2LcioConv#142",
       "url": "https://github.com/key4hep/k4EDM4hep2LcioConv/pull/142",
-      "reason": "Avoids adding ReconstructedParticle daughters twice when they appear in both the particle and its decay vertex; lower priority."
-    },
-    {
-      "pr": "key4hep/k4RecTracker#135",
-      "url": "https://github.com/key4hep/k4RecTracker/pull/135",
-      "reason": "Fixes an out-of-bounds read in DCHdigi_v01 cluster counting for delta electrons above 9 MeV; lower priority."
+      "reason": "Avoids adding ReconstructedParticle daughters twice when converting to LCIO; lower priority."
     },
     {
       "pr": "key4hep/k4GaudiPandora#74",
@@ -43,52 +38,52 @@
     {
       "pr": "key4hep/k4Opt#447",
       "url": "https://github.com/key4hep/k4Opt/pull/447",
-      "reason": "Allows sample files to be read from XRootD servers via root:// URLs; lower priority."
+      "reason": "Lets sample files be read from XRootD servers via root:// URLs; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#445",
       "url": "https://github.com/key4hep/k4Opt/pull/445",
-      "reason": "Makes the Hub list the samples that problems simulate instead of sample files; lower priority."
+      "reason": "Hub lists simulated samples from problems instead of sample files; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#448",
       "url": "https://github.com/key4hep/k4Opt/pull/448",
-      "reason": "Lets a problem pass crossingAngleBoost to ddsim; lower priority."
+      "reason": "Allows passing ddsim crossingAngleBoost in simulation settings; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#444",
       "url": "https://github.com/key4hep/k4Opt/pull/444",
-      "reason": "Adds value lists for scanning particle-gun settings; lower priority."
+      "reason": "Adds value lists to scan particle-gun parameters as a single sample; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#442",
       "url": "https://github.com/key4hep/k4Opt/pull/442",
-      "reason": "Seeds stages by a sample's gun or file instead of its name; lower priority."
+      "reason": "Seeds stages by the sample's gun or file rather than its name; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#443",
       "url": "https://github.com/key4hep/k4Opt/pull/443",
-      "reason": "Repairs integration tests after the evaluator API changes; test infrastructure."
+      "reason": "Repairs integration tests broken by the evaluator API changes; test infrastructure."
     },
     {
       "pr": "key4hep/k4OptHub#34",
       "url": "https://github.com/key4hep/k4OptHub/pull/34",
-      "reason": "Rewrites the ALLEGRO photon energies as a scan; example configuration."
+      "reason": "Rewrites the ALLEGRO photon energies as a scan; configuration update."
     },
     {
       "pr": "key4hep/k4OptHub#35",
       "url": "https://github.com/key4hep/k4OptHub/pull/35",
-      "reason": "Automated k4opt pin update; bot dependency bump."
+      "reason": "Automated k4opt pin update; bot bump."
     },
     {
-      "pr": "HEP-FCC/ALLEGRO#87",
+      "pr": "hep-fcc/ALLEGRO#87",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/87",
-      "reason": "Integrates the photon direction scripts into the snakemake workflow; lower priority."
+      "reason": "Integrates the photon-direction scripts into the snakemake workflow; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#440",
       "url": "https://github.com/key4hep/k4Opt/pull/440",
-      "reason": "Restricts stage signatures to stage-relevant code so simulations can be reused; lower priority."
+      "reason": "Limits the stage-signature hash to code that affects stage outputs, enabling reuse; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#439",
@@ -98,12 +93,17 @@
     {
       "pr": "key4hep/k4Opt#438",
       "url": "https://github.com/key4hep/k4Opt/pull/438",
-      "reason": "Shows all of an evaluator's measured values and diagnostics in Studio; UI change."
+      "reason": "Studio shows all metrics and diagnostics an evaluator measured; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#437",
       "url": "https://github.com/key4hep/k4Opt/pull/437",
       "reason": "Adds the k4opt evaluator show command; lower priority."
+    },
+    {
+      "pr": "key4hep/k4Opt#436",
+      "url": "https://github.com/key4hep/k4Opt/pull/436",
+      "reason": "Removes evaluator class name and version, naming evaluators by their binding; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#435",
@@ -113,22 +113,17 @@
     {
       "pr": "key4hep/k4Opt#434",
       "url": "https://github.com/key4hep/k4Opt/pull/434",
-      "reason": "Adds measure() for calling evaluators in tests; lower priority."
+      "reason": "Adds measure() for calling evaluators in tests and notebooks; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#433",
       "url": "https://github.com/key4hep/k4Opt/pull/433",
-      "reason": "Makes files read by an evaluator ordinary typed settings; lower priority."
+      "reason": "Makes files read by an evaluator ordinary Path settings; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#432",
       "url": "https://github.com/key4hep/k4Opt/pull/432",
-      "reason": "Infers the stage an evaluator reads from its class; lower priority."
-    },
-    {
-      "pr": "key4hep/k4Opt#431",
-      "url": "https://github.com/key4hep/k4Opt/pull/431",
-      "reason": "Declares evaluator inputs as class attributes, replacing request objects; lower priority."
+      "reason": "Takes an evaluator's stage from its class instead of the problem file; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#430",
@@ -138,17 +133,17 @@
     {
       "pr": "key4hep/k4Opt#428",
       "url": "https://github.com/key4hep/k4Opt/pull/428",
-      "reason": "Requires evaluators to state how values are combined (Mean, Efficiency, Value); lower priority."
+      "reason": "Evaluators state how values are combined (Mean, Efficiency, Value); lower priority."
     },
     {
       "pr": "key4hep/k4Opt#429",
       "url": "https://github.com/key4hep/k4Opt/pull/429",
-      "reason": "Fixes the Studio evaluator snippet table asking for a sample where none is needed; UI fix."
+      "reason": "Studio no longer asks for a sample where the evaluator snippet has none; minor UI fix."
     },
     {
       "pr": "key4hep/k4Opt#427",
       "url": "https://github.com/key4hep/k4Opt/pull/427",
-      "reason": "Lets combined evaluators read other evaluators to any depth; lower priority."
+      "reason": "Lets combined evaluators read other candidate-level evaluators to any depth; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#426",
@@ -158,142 +153,147 @@
     {
       "pr": "key4hep/k4Opt#425",
       "url": "https://github.com/key4hep/k4Opt/pull/425",
-      "reason": "Resolves evaluators once at study start and refuses parameter-dependent metrics; lower priority."
+      "reason": "Resolves evaluators once at study start and refuses parameter-dependent metrics early; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#424",
       "url": "https://github.com/key4hep/k4Opt/pull/424",
-      "reason": "Restricts per-sample binding settings, making samples a list; lower priority."
+      "reason": "Removes per-sample binding settings, making samples a list; lower priority."
+    },
+    {
+      "pr": "key4hep/k4Opt#423",
+      "url": "https://github.com/key4hep/k4Opt/pull/423",
+      "reason": "Identifies metrics by evaluator, sample and name without a stage; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#422",
       "url": "https://github.com/key4hep/k4Opt/pull/422",
-      "reason": "Places the vertical axis title beside the axis in the Studio scatter plot; UI change."
+      "reason": "Places the vertical-axis title beside the Studio scatter plot axis; UI cosmetic."
     },
     {
       "pr": "key4hep/k4OptHub#33",
       "url": "https://github.com/key4hep/k4OptHub/pull/33",
-      "reason": "Migrates k4OptHub evaluators to the new k4opt API; mechanical migration."
+      "reason": "Migrates k4OptHub evaluators and the ALLEGRO study to the new evaluator API; mechanical migration."
     },
     {
       "pr": "key4hep/k4OptHub#32",
       "url": "https://github.com/key4hep/k4OptHub/pull/32",
-      "reason": "Automated k4opt pin update; bot dependency bump."
+      "reason": "Automated k4opt pin update; bot bump."
     },
     {
       "pr": "key4hep/k4Opt#421",
       "url": "https://github.com/key4hep/k4Opt/pull/421",
-      "reason": "Shortens Studio server caching of hub.json; deployment configuration."
+      "reason": "Shortens Studio server caching of hub.json and study lists; deployment configuration."
     },
     {
       "pr": "key4hep/k4Opt#420",
       "url": "https://github.com/key4hep/k4Opt/pull/420",
-      "reason": "Updates a documentation example to calo.energy_resolution; documentation."
+      "reason": "Uses calo.energy_resolution as the documentation reuse example; documentation."
     },
     {
       "pr": "key4hep/k4Opt#418",
       "url": "https://github.com/key4hep/k4Opt/pull/418",
-      "reason": "Adds a CI job that tests k4OptHub against pull requests; CI change."
+      "reason": "Adds a CI job testing k4OptHub against the PR's k4opt; CI change."
     },
     {
       "pr": "key4hep/k4Opt#419",
       "url": "https://github.com/key4hep/k4Opt/pull/419",
-      "reason": "Removes the focus frame around the Hub map on phones; UI change."
+      "reason": "Removes the focus frame around the Hub map on touch devices; UI cosmetic."
     },
     {
       "pr": "key4hep/k4Opt#417",
       "url": "https://github.com/key4hep/k4Opt/pull/417",
-      "reason": "Moves the footer below the page on phones; UI change."
+      "reason": "Moves the Studio footer below the page on phones; UI cosmetic."
     },
     {
       "pr": "key4hep/k4Opt#413",
       "url": "https://github.com/key4hep/k4Opt/pull/413",
-      "reason": "Drops the redundant usedBy field from the hub export; minor cleanup."
+      "reason": "Drops the redundant usedBy field from hub export; minor cleanup."
     },
     {
       "pr": "key4hep/k4Opt#412",
       "url": "https://github.com/key4hep/k4Opt/pull/412",
-      "reason": "Makes published studies show whether their recipe in k4OptHub has changed; UI feature, lower priority."
+      "reason": "Studio reports whether a published study's k4OptHub recipe changed; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#416",
       "url": "https://github.com/key4hep/k4Opt/pull/416",
-      "reason": "Adds color schemes and a glowing light theme to the Hub; UI change."
+      "reason": "Adds selectable colour schemes and a glowing light theme to the Hub; UI cosmetic."
     },
     {
       "pr": "key4hep/k4Opt#415",
       "url": "https://github.com/key4hep/k4Opt/pull/415",
-      "reason": "Improves Hub map search, panel and motion; UI change."
+      "reason": "Improves Hub map search, entry panel and motion; UI change."
     },
     {
       "pr": "key4hep/k4Opt#414",
       "url": "https://github.com/key4hep/k4Opt/pull/414",
-      "reason": "Adds a timeline for viewing the Hub map on any day; UI change."
+      "reason": "Adds a timeline to view the Hub map on any past day; UI change."
     },
     {
       "pr": "key4hep/k4Opt#410",
       "url": "https://github.com/key4hep/k4Opt/pull/410",
-      "reason": "Adds a connection map of Hub entries in Studio; UI change."
+      "reason": "Adds a map view of Hub entries and their connections in Studio; UI change."
     },
     {
       "pr": "key4hep/k4Opt#411",
       "url": "https://github.com/key4hep/k4Opt/pull/411",
-      "reason": "Shows usage counts in the Hub list; UI change."
+      "reason": "Hub list rows show how many problems and studies use each entry; UI change."
     },
     {
       "pr": "key4hep/k4Opt#409",
       "url": "https://github.com/key4hep/k4Opt/pull/409",
-      "reason": "Makes Hub entry pages describe their connections; UI change."
+      "reason": "Hub entry pages describe how entries are connected; UI change."
     },
     {
       "pr": "key4hep/k4Opt#408",
       "url": "https://github.com/key4hep/k4Opt/pull/408",
-      "reason": "Adds includes, files and added-date fields to the hub export; lower priority."
+      "reason": "Adds includes, files and added-date fields to hub export; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#407",
       "url": "https://github.com/key4hep/k4Opt/pull/407",
-      "reason": "Updates the evaluator contribution guide; documentation."
+      "reason": "Evaluator contribution guide asks for about texts; documentation."
     },
     {
       "pr": "key4hep/k4Opt#406",
       "url": "https://github.com/key4hep/k4Opt/pull/406",
-      "reason": "Gives a single command in Studio for re-running a trial; UI change."
+      "reason": "Studio gives a single command to rerun a published trial; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#405",
       "url": "https://github.com/key4hep/k4Opt/pull/405",
-      "reason": "Makes the Studio nginx server pass on publication commands; deployment configuration."
+      "reason": "Studio nginx serves published trial commands; deployment configuration."
     },
     {
       "pr": "key4hep/k4Opt#404",
       "url": "https://github.com/key4hep/k4Opt/pull/404",
-      "reason": "Fixes the private-path detection that withheld CLD compact files; minor fix."
+      "reason": "Stops treating CLD detector names like /InnerTrackerEndcap/ as private paths; minor fix."
     },
     {
       "pr": "key4hep/k4Opt#403",
       "url": "https://github.com/key4hep/k4Opt/pull/403",
-      "reason": "Lets evaluators describe their metrics and shows the texts in Studio; lower priority."
+      "reason": "Evaluators describe their metrics and Studio displays the text; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#402",
       "url": "https://github.com/key4hep/k4Opt/pull/402",
-      "reason": "Shows the commands for re-running a trial by hand in Studio; lower priority."
+      "reason": "Studio lists ddsim and k4run commands to rerun a trial by hand; lower priority."
     },
     {
       "pr": "key4hep/k4Opt#401",
       "url": "https://github.com/key4hep/k4Opt/pull/401",
-      "reason": "Removes per-trial selection from the study map; UI change."
+      "reason": "Removes the trial picker from the Studio study map; UI change."
     },
     {
       "pr": "key4hep/k4Opt#400",
       "url": "https://github.com/key4hep/k4Opt/pull/400",
-      "reason": "Shows one trial's settings on study map cards; UI change."
+      "reason": "Study-map cards show one trial's settings; UI change, superseded by #401."
     },
     {
       "pr": "key4hep/k4Opt#399",
       "url": "https://github.com/key4hep/k4Opt/pull/399",
-      "reason": "Marks the ALLEGRO reference example as an excerpt; documentation."
+      "reason": "Marks the ALLEGRO geometry.changes reference example as an excerpt; documentation."
     },
     {
       "pr": "key4hep/k4OptHub#31",
@@ -303,47 +303,47 @@
     {
       "pr": "key4hep/k4OptHub#30",
       "url": "https://github.com/key4hep/k4OptHub/pull/30",
-      "reason": "Skips CI on update pull requests; CI change."
+      "reason": "Skips CI on automated update commits; CI change."
     },
     {
       "pr": "key4hep/k4OptHub#29",
       "url": "https://github.com/key4hep/k4OptHub/pull/29",
-      "reason": "Automated k4opt pin update; bot dependency bump."
+      "reason": "Automated k4opt pin update; bot bump."
     },
     {
       "pr": "key4hep/k4OptHub#28",
       "url": "https://github.com/key4hep/k4OptHub/pull/28",
-      "reason": "Lets the nightly k4opt update auto-merge; CI change."
+      "reason": "Auto-merges the nightly k4opt update when tests pass; CI change."
     },
     {
       "pr": "key4hep/k4OptHub#27",
       "url": "https://github.com/key4hep/k4OptHub/pull/27",
-      "reason": "Automated k4opt pin update; bot dependency bump."
+      "reason": "Automated k4opt pin update; bot bump."
     },
     {
       "pr": "key4hep/k4OptHub#26",
       "url": "https://github.com/key4hep/k4OptHub/pull/26",
-      "reason": "Automated k4opt pin update; bot dependency bump."
+      "reason": "Automated k4opt pin update; bot bump."
     },
     {
       "pr": "key4hep/k4OptHub#25",
       "url": "https://github.com/key4hep/k4OptHub/pull/25",
-      "reason": "Fetches full Git history for the hub export; CI change."
+      "reason": "Fetches full Git history when exporting hub.json; CI change."
     },
     {
       "pr": "key4hep/k4OptHub#24",
       "url": "https://github.com/key4hep/k4OptHub/pull/24",
-      "reason": "Adds descriptive about-texts to evaluators and their metrics; documentation."
+      "reason": "Adds about texts to k4OptHub evaluators and metrics; documentation."
     },
     {
       "pr": "key4hep/k4OptHub#23",
       "url": "https://github.com/key4hep/k4OptHub/pull/23",
-      "reason": "Explains the ALLEGRO plate-inclination geometry changes; documentation."
+      "reason": "Documents the ALLEGRO plate-inclination geometry changes; documentation."
     },
     {
-      "pr": "HEP-FCC/ALLEGRO#86",
+      "pr": "hep-fcc/ALLEGRO#86",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/86",
-      "reason": "Installs mplhep in direction/setup.sh; packaging fix."
+      "reason": "Installs mplhep in the direction setup script; packaging fix."
     },
     {
       "pr": "key4hep/k4OptHub#22",
@@ -353,97 +353,97 @@
     {
       "pr": "key4hep/k4OptHub#20",
       "url": "https://github.com/key4hep/k4OptHub/pull/20",
-      "reason": "Marks geometry.check as required; minor change."
+      "reason": "Marks geometry.check as required by default; minor change."
     },
     {
       "pr": "key4hep/k4OptHub#19",
       "url": "https://github.com/key4hep/k4OptHub/pull/19",
-      "reason": "Makes the CI read hub.json alone and retry the cvmfs-venv download; CI change."
+      "reason": "Simplifies hub.json publishing and retries the cvmfs-venv download; CI change."
     },
     {
       "pr": "key4hep/k4OptHub#18",
       "url": "https://github.com/key4hep/k4OptHub/pull/18",
-      "reason": "Publishes hub.json from CI; CI change."
+      "reason": "Publishes hub.json for Studio and documentation; CI change."
     },
     {
       "pr": "key4hep/k4OptHub#17",
       "url": "https://github.com/key4hep/k4OptHub/pull/17",
-      "reason": "Makes calo.energy_resolution standalone, with encoding and layers read from the simulation; lower priority."
+      "reason": "Makes calo.energy_resolution self-contained and reads cell encoding from simulation; lower priority."
     },
     {
       "pr": "key4hep/k4OptHub#16",
       "url": "https://github.com/key4hep/k4OptHub/pull/16",
-      "reason": "Documents the ALLEGRO ECAL scan and adds catalog titles; documentation."
+      "reason": "Documents the published ALLEGRO ECAL scan and adds catalog titles; documentation."
     },
     {
       "pr": "key4hep/k4OptHub#14",
       "url": "https://github.com/key4hep/k4OptHub/pull/14",
-      "reason": "Automated k4opt pin update; bot dependency bump."
+      "reason": "Automated k4opt pin update; bot bump."
     },
     {
-      "pr": "HEP-FCC/ALLEGRO#84",
+      "pr": "hep-fcc/ALLEGRO#84",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/84",
-      "reason": "Makes getGeometryNumbers read the solenoid field and its extent from the DD4hep field object; lower priority."
+      "reason": "getGeometryNumbers reads the solenoid field and its extent from the DD4hep field object; lower priority."
     },
     {
-      "pr": "HEP-FCC/ALLEGRO#83",
+      "pr": "hep-fcc/ALLEGRO#83",
       "url": "https://github.com/HEP-FCC/ALLEGRO/pull/83",
       "reason": "Adds ALLEGRO style and multi-file options to plot_paper.py; plotting script."
     },
     {
       "pr": "key4hep/k4Bench#376",
       "url": "https://github.com/key4hep/k4Bench/pull/376",
-      "reason": "Dependabot streamlit bump; bot dependency bump."
+      "reason": "Bumps streamlit to 1.69.0; bot dependency bump."
     },
     {
       "pr": "key4hep/k4Bench#378",
       "url": "https://github.com/key4hep/k4Bench/pull/378",
-      "reason": "Dependabot streamlit bump; bot dependency bump."
+      "reason": "Bumps streamlit to 1.69.0 in dashboard; bot dependency bump."
     },
     {
       "pr": "key4hep/k4Bench#375",
       "url": "https://github.com/key4hep/k4Bench/pull/375",
-      "reason": "Dependabot authlib bump; bot dependency bump."
+      "reason": "Bumps authlib to 1.10.0; bot dependency bump."
     },
     {
       "pr": "key4hep/k4OptHub#13",
       "url": "https://github.com/key4hep/k4OptHub/pull/13",
-      "reason": "Automated k4opt pin update; bot dependency bump."
+      "reason": "Automated k4opt pin update; bot bump."
     },
     {
       "pr": "key4hep/k4Bench#374",
       "url": "https://github.com/key4hep/k4Bench/pull/374",
-      "reason": "Refocuses the docs on reading one's own results; documentation."
+      "reason": "Replaces measured examples in docs with guidance on reading results; documentation."
     },
     {
       "pr": "key4hep/k4Bench#371",
       "url": "https://github.com/key4hep/k4Bench/pull/371",
-      "reason": "Rewrites the documentation and moves it to Zensical; documentation."
+      "reason": "Rewrites documentation around user tasks and moves it to Zensical; documentation."
     },
     {
       "pr": "key4hep/k4Bench#372",
       "url": "https://github.com/key4hep/k4Bench/pull/372",
-      "reason": "Dependabot authlib bump; bot dependency bump."
+      "reason": "Bumps authlib to 1.9.12; bot dependency bump."
     },
     {
       "pr": "key4hep/k4Bench#369",
       "url": "https://github.com/key4hep/k4Bench/pull/369",
-      "reason": "Halves the per-step cost of the region timing plugin; lower priority."
+      "reason": "Halves the per-step overhead of the region timing plugin; lower priority."
     },
     {
       "pr": "key4hep/k4Bench#359",
       "url": "https://github.com/key4hep/k4Bench/pull/359",
-      "reason": "Fixes the region timing plugin charging steps to the wrong detector; lower priority."
+      "reason": "Charges each Geant4 step to the correct detector in region timing; lower priority."
     },
     {
       "pr": "key4hep/k4Bench#368",
       "url": "https://github.com/key4hep/k4Bench/pull/368",
-      "reason": "Handles oversized numbers in expressions gracefully; edge-case guard."
+      "reason": "Reports oversized numbers in expressions as a message instead of a traceback; minor fix."
     },
     {
       "pr": "key4hep/k4Bench#367",
       "url": "https://github.com/key4hep/k4Bench/pull/367",
-      "reason": "Judges continued series from one window without a gap; lower priority."
+      "reason": "Judges continued regression series from one gap-free window; lower priority."
     },
     {
       "pr": "key4hep/k4Bench#366",
@@ -458,107 +458,67 @@
     {
       "pr": "key4hep/k4Bench#364",
       "url": "https://github.com/key4hep/k4Bench/pull/364",
-      "reason": "Bounds the dashboard caches; internal implementation."
+      "reason": "Bounds dashboard cache sizes; internal fix."
     },
     {
       "pr": "key4hep/k4Bench#363",
       "url": "https://github.com/key4hep/k4Bench/pull/363",
-      "reason": "Fixes the dashboard showing the wrong night or run; UI fix."
+      "reason": "Dashboard offers missed report nights and draws flagged runs; lower priority."
     },
     {
       "pr": "key4hep/k4Bench#362",
       "url": "https://github.com/key4hep/k4Bench/pull/362",
-      "reason": "Bounds chat query memory and handles malformed gateway replies; internal fix."
+      "reason": "Bounds chat query columns and handles SQL memory and malformed gateway replies; internal fix."
     },
     {
       "pr": "key4hep/k4Bench#361",
       "url": "https://github.com/key4hep/k4Bench/pull/361",
-      "reason": "Fixes .env writing and the cvmfs-venv download in setup.sh; setup script."
+      "reason": "Fixes .env value truncation and cvmfs-venv download in setup.sh; setup fix."
     },
     {
       "pr": "key4hep/k4Bench#360",
       "url": "https://github.com/key4hep/k4Bench/pull/360",
-      "reason": "Fixes steering-file selection and symlinked temp directories in sweeps; lower priority."
+      "reason": "Patches the steering file ddsim actually uses in sweeps and handles symlinked temp dirs; lower priority."
     },
     {
       "pr": "key4hep/k4Bench#358",
       "url": "https://github.com/key4hep/k4Bench/pull/358",
-      "reason": "Uploads nightly report files atomically; CI change."
+      "reason": "Uploads nightly report files atomically to EOS; CI change."
     },
     {
       "pr": "key4hep/k4Bench#357",
       "url": "https://github.com/key4hep/k4Bench/pull/357",
-      "reason": "Hardens EOS key handling and workflow permissions; CI change."
+      "reason": "Writes the EOS key privately and narrows workflow permissions; CI change."
     },
     {
       "pr": "key4hep/k4Bench#355",
       "url": "https://github.com/key4hep/k4Bench/pull/355",
-      "reason": "Links recipes for windows spanning a detector version switch; lower priority."
+      "reason": "Links reproduction recipes for windows spanning detector version switches; lower priority."
     },
     {
       "pr": "key4hep/k4Bench#354",
       "url": "https://github.com/key4hep/k4Bench/pull/354",
-      "reason": "Treats failed PR lookups as incomplete in blame; lower priority."
+      "reason": "Retries failed GitHub lookups in blame attribution and recognises web-edited comments; lower priority."
     },
     {
       "pr": "key4hep/k4Bench#353",
       "url": "https://github.com/key4hep/k4Bench/pull/353",
-      "reason": "Corrects evidence in the blame ranking prompts; lower priority."
+      "reason": "Corrects evidence used in blame ranking and review prompts; lower priority."
     },
     {
       "pr": "key4hep/k4Bench#356",
       "url": "https://github.com/key4hep/k4Bench/pull/356",
-      "reason": "Fixes dashboard deployment and the OpenShift login; CI change."
+      "reason": "Fixes dashboard deployment rollout and OpenShift login handling; CI change."
     },
     {
       "pr": "key4hep/k4Bench#352",
       "url": "https://github.com/key4hep/k4Bench/pull/352",
-      "reason": "Keeps the setup.sh environment and plugins up to date; setup script."
-    },
-    {
-      "pr": "key4hep/k4Bench#351",
-      "url": "https://github.com/key4hep/k4Bench/pull/351",
-      "reason": "Runs dashboard tests in CI with pinned requirements; CI change."
-    },
-    {
-      "pr": "key4hep/k4Bench#350",
-      "url": "https://github.com/key4hep/k4Bench/pull/350",
-      "reason": "Updates dashboard tests for Streamlit 1.68; test change."
-    },
-    {
-      "pr": "key4hep/k4Bench#349",
-      "url": "https://github.com/key4hep/k4Bench/pull/349",
-      "reason": "Marks regression steps that no pull request explains as likely external; lower priority."
-    },
-    {
-      "pr": "key4hep/k4Bench#348",
-      "url": "https://github.com/key4hep/k4Bench/pull/348",
-      "reason": "Counts earlier confirmations and rules out packages in blame attribution; lower priority."
-    },
-    {
-      "pr": "key4hep/k4Bench#347",
-      "url": "https://github.com/key4hep/k4Bench/pull/347",
-      "reason": "Skips Zenodo in the link check and clears deprecation warnings; CI change."
-    },
-    {
-      "pr": "key4hep/k4Bench#344",
-      "url": "https://github.com/key4hep/k4Bench/pull/344",
-      "reason": "Uses FCC-config's ALLEGRO_o1_v04 files in benchmarks; benchmark configuration."
-    },
-    {
-      "pr": "key4hep/k4Bench#345",
-      "url": "https://github.com/key4hep/k4Bench/pull/345",
-      "reason": "Drops backup conformal tracking from the ALLEGRO reco benchmarks; benchmark configuration."
-    },
-    {
-      "pr": "key4hep/k4Bench#346",
-      "url": "https://github.com/key4hep/k4Bench/pull/346",
-      "reason": "Disables the crossing-angle boost for single-electron benchmark samples; benchmark configuration."
+      "reason": "setup.sh keeps environment, dependencies and plugins current; setup change."
     },
     {
       "pr": "key4hep/k4OptHub#12",
       "url": "https://github.com/key4hep/k4OptHub/pull/12",
-      "reason": "Makes the nightly update propose the new pin via a pull request; CI change."
+      "reason": "Nightly k4opt update opens a pull request instead of pushing; CI change."
     },
     {
       "pr": "key4hep/k4OptHub#11",
@@ -571,12 +531,12 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
     "inference_geo": "us",
-    "input_tokens": 71297,
-    "output_tokens": 9915,
-    "output_tokens_details": "OutputTokensDetails(thinking_tokens=1660)",
+    "input_tokens": 65448,
+    "output_tokens": 10233,
+    "output_tokens_details": "OutputTokensDetails(thinking_tokens=2419)",
     "server_tool_use": null,
     "service_tier": "standard",
     "speed": "standard"
   },
-  "cost_usd": 0.483488
+  "cost_usd": 0.466452
 }
